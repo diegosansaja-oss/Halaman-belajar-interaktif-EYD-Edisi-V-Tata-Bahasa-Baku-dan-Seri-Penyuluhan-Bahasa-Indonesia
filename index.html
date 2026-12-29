@@ -240,6 +240,43 @@ code{font-family:ui-monospace,Menlo,monospace;background:var(--surface2);border:
 .coverage ul{margin:0;padding-left:19px;display:grid;gap:5px;font-size:.94rem}
 .coverage .tagline{font-family:var(--font-playful);font-size:.98rem;font-weight:600;letter-spacing:.01em;line-height:1.45;color:var(--accent)}
 
+/* peta cakupan per modul */
+.coverage-summary{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.coverage-summary span{background:var(--surface);border:1.5px solid var(--line);border-radius:99px;padding:7px 13px;font-size:.88rem;font-weight:600}
+.coverage-summary b{color:var(--accent)}
+.coverage-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
+@media(max-width:760px){.coverage-grid{grid-template-columns:1fr}}
+.coverage-card{background:var(--surface);border:1.5px solid var(--line);border-radius:16px;padding:18px}
+.coverage-card h3{font-size:1.18rem;margin:6px 0 4px}
+.coverage-card h3 a{color:var(--ink);text-decoration:none}
+.coverage-card h3 a:hover{color:var(--teal2);text-decoration:underline}
+.coverage-card p{font-size:.94rem;margin-top:8px}
+.coverage-card p b{color:var(--teal2)}
+.coverage-counts{color:var(--muted);font-size:.9rem;font-weight:600}
+.deep-badge{display:inline-block;background:var(--good-soft);color:var(--good);border:1px solid var(--good);
+  border-radius:99px;padding:2px 11px;font-size:.8rem;font-weight:700}
+.coverage-note{margin-top:16px;background:var(--accent-soft);border-radius:12px;padding:13px 16px;font-size:.95rem}
+.coverage-note strong{color:var(--accent)}
+
+/* glosarium: penanda modul + saringan */
+.gloss-count{color:var(--muted);font-size:.92rem;font-weight:600;margin-top:12px}
+.gloss-meta{display:block;margin-top:5px}
+.gloss-badge{display:inline-block;background:var(--surface2);border:1px solid var(--line);color:var(--teal2);
+  border-radius:99px;padding:1px 9px;font-size:.76rem;font-weight:700;margin-right:6px}
+.gloss-src{color:var(--muted);font-size:.8rem}
+
+/* kuis campuran: sesi acak + ulang yang salah */
+.session-meta{color:var(--muted);font-size:.94rem;font-weight:600}
+.quiz-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.quiz-actions button:disabled{opacity:.45;cursor:default}
+.legacy-note{margin-top:14px;background:var(--surface2);border-radius:12px;padding:11px 14px;font-size:.92rem;color:var(--muted)}
+.wrong-list{margin-top:14px;display:none}
+.wrong-list.show{display:block}
+.wrong-list p{font-weight:600;font-size:.94rem}
+.wrong-chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:8px}
+.wrong-chips span{background:var(--bad-soft);color:var(--bad);border:1px solid var(--bad);
+  border-radius:99px;padding:3px 11px;font-size:.82rem;font-weight:700}
+
 /* generic section */
 section.block{margin-top:20px;scroll-margin-top:72px}
 section.block>h2{font-size:clamp(1.6rem,4.5vw,2.2rem)}
@@ -320,7 +357,7 @@ footer .hand{font-family:var(--font-playful);font-size:1.02rem;font-weight:600;l
   <span class="kicker">catatan belajar, bukan fotokopi buku</span>
   <h1>Belajar Bahasa Indonesia, <em>pelan-pelan tapi nempel</em></h1>
   <svg class="squiggle" width="220" height="10" viewBox="0 0 220 10" aria-hidden="true"><path d="M2 7 Q 30 1, 58 6 T 114 6 T 170 5 T 218 6" fill="none" stroke="var(--accent)" stroke-width="3" stroke-linecap="round"/></svg>
-  <p class="lede">Halaman ini adalah <strong>ringkasan dan redesain belajar</strong> dari tujuh PDF rujukan yang kamu kirim, total <strong>1.155 halaman</strong>. Isinya tidak dimuat kata demi kata. Materi dipadatkan menjadi <strong>delapan modul</strong> yang bisa dipelajari bertahap, dan kini <strong>kedelapan modul</strong> sama-sama dilengkapi <strong>laboratorium pendalaman berkartu interaktif</strong> serta <strong>klinik sunting</strong>: dari ejaan, bentuk kata, istilah, kalimat, paragraf, dan peta Tata Bahasa Baku, sampai <strong>Laboratorium Tanda Baca</strong> dan <strong>Pendalaman EYD</strong> untuk kaidah yang sering terlewat. Semuanya dilengkapi contoh yang tepat, contoh yang perlu diperbaiki, glosarium, latihan, dan daftar periksa menulis. Untuk kaidah yang meragukan, <strong>buku aslinya tetap rujukan terakhir</strong>.</p>
+  <p class="lede">Halaman ini adalah <strong>ringkasan dan redesain belajar</strong> dari tujuh PDF rujukan yang kamu kirim, total <strong>1.155 halaman</strong>. Isinya tidak dimuat kata demi kata. Materi dipadatkan menjadi <strong>delapan modul</strong> yang bisa dipelajari bertahap, dan kini <strong>kedelapan modul</strong> sama-sama dilengkapi <strong>laboratorium pendalaman berkartu interaktif</strong> serta <strong>klinik sunting</strong>: dari ejaan, bentuk kata, istilah, kalimat, paragraf, dan peta Tata Bahasa Baku, sampai <strong>Laboratorium Tanda Baca</strong> dan <strong>Pendalaman EYD</strong> untuk kaidah yang sering terlewat. Semuanya dilengkapi contoh yang tepat, contoh yang perlu diperbaiki, glosarium berpenanda modul yang bisa disaring, kuis campuran bersesi acak, peta cakupan per modul, dan daftar periksa menulis. Untuk kaidah yang meragukan, <strong>buku aslinya tetap rujukan terakhir</strong>.</p>
 
   <div class="howto">
     <h2>Cara memakai halaman ini</h2>
@@ -328,9 +365,9 @@ footer .hand{font-family:var(--font-playful);font-size:1.02rem;font-weight:600;l
       <li><strong>Satu modul, satu halaman.</strong> Pindah lewat nomor 1–8 di atas atau tombol Sebelumnya/Berikutnya di bawah layar.</li>
       <li>Baca tujuan modul, buka lipatan materinya, lalu pada <strong>kartu bolak-balik</strong> pilih contoh yang tepat dulu sebelum melihat jawaban.</li>
       <li><strong>Boleh lanjut kapan pun</strong> — tidak harus menyelesaikan modul dulu. “Tandai selesai” hanya catatan kemajuan.</li>
-      <li>Kuis, glosarium, daftar periksa, dan kawan-kawannya ada di menu <strong>Latihan &amp; alat</strong>. Kemajuan dan halaman terakhirmu tersimpan otomatis di browser ini.</li>
+      <li>Kuis campuran (sesi 15 soal acak dari bank 48 soal), glosarium berpenanda modul, peta cakupan, daftar periksa, dan kawan-kawannya ada di menu <strong>Latihan &amp; alat</strong>. Kemajuan, sesi kuis, dan halaman terakhirmu tersimpan otomatis di browser ini.</li>
     </ol>
-    <div class="stat-row" aria-label="Isi halaman"><span><b>8</b> modul</span><span><b>144</b> kartu laboratorium</span><span><b>85</b> soal latihan</span><span><b>8</b> klinik sunting</span><span><b>64</b> istilah glosarium</span><span><b>30</b> poin daftar periksa</span></div>
+    <div class="stat-row" aria-label="Isi halaman"><span><b>8</b> modul diperdalam</span><span><b>144</b> kartu laboratorium</span><span><b>123</b> soal latihan</span><span><b>8</b> klinik sunting</span><span><b>103</b> istilah glosarium</span><span><b>30</b> poin daftar periksa</span></div>
     <p class="rule"><strong>Aturan main soal ejaan:</strong> bila ada perbedaan kaidah ejaan antar-sumber, <strong>EYD Edisi V yang menang</strong>. Buku Seri Penyuluhan dan Tata Bahasa Baku dipakai untuk penjelasan dan pendalaman, bukan untuk mengalahkan EYD V.</p>
     <p class="start-row"><a class="btn-start" href="#modul-1">Mulai dari Modul 1 →</a><span>atau lompat ke modul mana pun lewat nomor 1–8 di menu atas. Urutannya bebas.</span></p>
   </div>
@@ -373,7 +410,8 @@ footer .hand{font-family:var(--font-playful);font-size:1.02rem;font-weight:600;l
 
 <section class="save-panel" id="kemajuan" aria-labelledby="kemajuan-judul">
   <h2 id="kemajuan-judul">Kemajuan tersimpan</h2>
-  <p><strong>Tersimpan otomatis di browser ini</strong> — modul selesai, jawaban dan skor, centang, filter, dan halaman terakhir. Materi tidak terkunci; yang sudah selesai tetap bisa dibaca ulang.</p>
+  <p><strong>Tersimpan otomatis di browser ini</strong> — modul selesai, jawaban dan skor, sesi kuis campuran yang sedang berjalan, centang, filter, dan halaman terakhir. Materi tidak terkunci; yang sudah selesai tetap bisa dibaca ulang.</p>
+  <p>Isi terbaru sesudah kedelapan modul diperdalam: <strong>144 kartu laboratorium, 75 soal latihan modul, bank kuis campuran 48 soal (sesi 15 soal acak), 8 klinik sunting, glosarium 103 istilah, dan 30 poin daftar periksa</strong>.</p>
   <p>Ini <strong>bukan akun/server</strong>: tidak sinkron antarperangkat dan bisa hilang bila data browser dibersihkan. Pakai <strong>ekspor JSON</strong> untuk cadangan atau pindah perangkat, <strong>impor</strong> untuk memulihkannya.</p>
   <p id="resume-row" hidden>Terakhir kamu berada di <a class="resume-link" id="resume-link" href="#modul-1">Modul 1</a>. Halaman itu dibuka lagi otomatis saat kamu kembali.</p>
   <div class="save-actions">
@@ -3151,70 +3189,113 @@ footer .hand{font-family:var(--font-playful);font-size:1.02rem;font-weight:600;l
 <!-- ============ PETA CAKUPAN ============ -->
 <section class="block" id="peta">
   <h2>Peta cakupan: sudah sampai mana?</h2>
-  <p class="sub"><strong>Instruksi:</strong> pilih bacaan berikutnya dari tiga kolom: fondasi, pendalaman, dan yang perlu buku asli.</p>
-  <div class="coverage">
-    <div>
-      <p class="tagline">fondasi dulu</p>
-      <h3>Materi dasar (Modul 1–8)</h3>
-      <ul>
-        <li>Ejaan inti: <em>di-/di</em>, <em>pun</em>, koma dasar, kapital, gabungan kata</li>
-        <li>Bentuk dan pilihan kata, pleonasme, <em>daripada</em></li>
-        <li>Tata istilah: terjemahan, serapan, konsistensi</li>
-        <li>Kalimat lengkap, kesejajaran, keefektifan</li>
-        <li>Paragraf: kesatuan, kepaduan, pola pengembangan</li>
-        <li>Peta Tata Bahasa Baku dan ragam baku</li>
-        <li>15 tanda baca: fungsi dan cara membedakan pasangan yang mirip</li>
-        <li>Pemenggalan, singkatan dan akronim, angka, kata ganti terikat, kata sandang</li>
-      </ul>
+  <p class="sub"><strong>Instruksi:</strong> kedelapan modul sudah diperdalam. Untuk tiap modul, baca apa yang dibahas tuntas di halaman ini dan apa yang tetap perlu dibuka di buku aslinya, lalu ketuk judul modul untuk masuk.</p>
+  <div class="coverage-summary" aria-label="Ringkasan isi halaman">
+    <span><b>8</b> modul diperdalam</span><span><b>144</b> kartu laboratorium</span><span><b>75</b> soal latihan modul</span>
+    <span><b>48</b> soal bank kuis campuran</span><span><b>8</b> klinik sunting</span><span><b>103</b> istilah glosarium</span>
+  </div>
+  <div class="coverage-grid">
+    <div class="coverage-card">
+      <span class="deep-badge">✓ Sudah diperdalam</span>
+      <h3><a href="#modul-1">Modul 1 · Ejaan dan tanda baca</a></h3>
+      <p class="coverage-counts">8 kartu laboratorium · 5 soal · 1 klinik sunting poster</p>
+      <p><b>Dibahas tuntas di halaman:</b> kapital jabatan, lembaga, dan geografi; huruf miring dan tebal; kata depan <em>di/ke/dari</em>; partikel <em>pun</em> dan <em>per</em>; bilangan; singkatan gelar; kata serapan dasar.</p>
+      <p><b>Tetap buka buku asli untuk:</b> daftar lengkap nama diri, lembaga, dan geografi berkapital; seluruh pengecualian singkatan; rincian unsur serapan yang dilanjutkan di Modul 8.</p>
     </div>
-    <div>
-      <p class="tagline">laboratorium pendalaman</p>
-      <h3>Pendalaman Modul 1–8</h3>
-      <ul>
-        <li>Lab Ejaan: kapital jabatan/lembaga/geografi, miring dan tebal, kata depan dan partikel, bilangan, singkatan gelar, kata serapan (8 kartu, 5 soal, 1 klinik sunting poster)</li>
-        <li>Lab Bentuk dan Pilihan Kata: imbuhan kompleks, -kan dan -i, bentuk baku, pleonasme, pasangan tertukar, register (20 kartu, 10 soal, 1 klinik sunting tugas/caption/pengumuman)</li>
-        <li>Lab Tata Istilah: sumber, pemadanan, bentuk, relasi makna, sistem istilah, konsistensi dan definisi operasional (20 kartu, 10 soal, 1 klinik sunting glosarium mini)</li>
-        <li>Lab Kalimat: unsur, jenis, kalimat efektif, subjek menggantung, aktif dan pasif, kalimat ambigu (20 kartu, 10 soal, 1 klinik sunting kalimat akademik)</li>
-        <li>Lab Paragraf: kalimat topik dan pengembang, transisi antarkalimat, kesatuan dan kepaduan, pembuka/isi/penutup, memadatkan paragraf (20 kartu, 10 soal, 1 klinik sunting paragraf rusak)</li>
-        <li>Lab Peta TBBI: kelas kata, morfologi, frasa dan klausa, sintaksis, semantik, pragmatik, ragam baku, peta rujukan masalah ke bab (21 kartu, 10 soal, 1 klinik sunting memilih rujukan)</li>
-        <li>Lab Tanda Baca: 15 tanda baca inti plus koma kompleks, aposisi versus pewatas, titik koma versus titik dua, hubung versus pisah, petik di dalam petik, elipsis, kurung dan kurung siku, garis miring, apostrof (25 kartu, 15 soal, 1 klinik sunting pengumuman)</li>
-        <li>Lab Pendalaman EYD: pemenggalan, gabungan kata dan bentuk ulang, singkatan dan akronim, angka dan bilangan, kata ganti terikat, kata sandang <em>si/sang</em>, pola unsur serapan umum dan khusus, nama diri, judul karya (10 kartu, 5 soal, 1 klinik sunting ujian mini campuran)</li>
-      </ul>
+    <div class="coverage-card">
+      <span class="deep-badge">✓ Sudah diperdalam</span>
+      <h3><a href="#modul-2">Modul 2 · Bentuk dan pilihan kata</a></h3>
+      <p class="coverage-counts">20 kartu laboratorium · 10 soal · 1 klinik sunting tugas/caption/pengumuman</p>
+      <p><b>Dibahas tuntas di halaman:</b> imbuhan kompleks dan gabungan imbuhan, <em>-kan</em> versus <em>-i</em>, bentuk baku, pleonasme, pasangan kata tertukar, dan register formal, akademik, serta santai.</p>
+      <p><b>Tetap buka buku asli untuk:</b> daftar bentuk baku dan pasangan kata yang lebih lengkap, serta seluruh pola imbuhan dan pengecualiannya.</p>
     </div>
-    <div>
-      <p class="tagline">buka bukunya</p>
-      <h3>Masih perlu buku asli</h3>
-      <ul>
-        <li>Daftar lengkap unsur serapan per asal bahasa (EYD V Bab IV)</li>
-        <li>Seluruh contoh dan pengecualian tiap kaidah tanda baca</li>
-        <li>Rincian fonologi, morfologi, dan sintaksis TBBI (595 hlm.)</li>
-        <li>Latihan lengkap Seri Penyuluhan tiap topik di luar soal khusus tiap laboratorium</li>
-        <li>Kaidah yang meragukan atau tidak tercakup di halaman ini</li>
-      </ul>
+    <div class="coverage-card">
+      <span class="deep-badge">✓ Sudah diperdalam</span>
+      <h3><a href="#modul-3">Modul 3 · Tata istilah</a></h3>
+      <p class="coverage-counts">20 kartu laboratorium · 10 soal · 1 klinik sunting glosarium mini</p>
+      <p><b>Dibahas tuntas di halaman:</b> sumber istilah berjenjang, penerjemahan konsep, penyerapan, gabungan hukum DM, istilah asing yang dimiringkan, konsistensi satu konsep satu istilah, definisi operasional, dan istilah teknologi informasi bersistem.</p>
+      <p><b>Tetap buka buku asli untuk:</b> daftar istilah bidang tertentu, tata nama ilmiah, dan padanan resmi di luar contoh teknologi informasi di halaman ini.</p>
+    </div>
+    <div class="coverage-card">
+      <span class="deep-badge">✓ Sudah diperdalam</span>
+      <h3><a href="#modul-4">Modul 4 · Kalimat lengkap dan efektif</a></h3>
+      <p class="coverage-counts">20 kartu laboratorium · 10 soal · 1 klinik sunting kalimat akademik</p>
+      <p><b>Dibahas tuntas di halaman:</b> unsur kalimat, subjek hilang dan ganda, objek versus pelengkap, aktif dan pasif, kalimat majemuk dan penghubung ganda, kesejajaran, ambiguitas, dan keefektifan kalimat akademik.</p>
+      <p><b>Tetap buka buku asli untuk:</b> rincian jenis klausa dan kalimat, pola inversi dan topikalisasi, serta contoh lengkap tiap pola.</p>
+    </div>
+    <div class="coverage-card">
+      <span class="deep-badge">✓ Sudah diperdalam</span>
+      <h3><a href="#modul-5">Modul 5 · Paragraf padu</a></h3>
+      <p class="coverage-counts">20 kartu laboratorium · 10 soal · 1 klinik sunting paragraf rusak</p>
+      <p><b>Dibahas tuntas di halaman:</b> kalimat topik dan pengembang, transisi antarkalimat, kesatuan versus kepaduan, pola pengembangan, paragraf pembuka, isi, dan penutup, serta memadatkan paragraf.</p>
+      <p><b>Tetap buka buku asli untuk:</b> latihan paragraf utuh yang panjang, pola pengembangan lain, dan contoh esai lengkap.</p>
+    </div>
+    <div class="coverage-card">
+      <span class="deep-badge">✓ Sudah diperdalam</span>
+      <h3><a href="#modul-6">Modul 6 · Peta Tata Bahasa Baku</a></h3>
+      <p class="coverage-counts">21 kartu laboratorium · 10 soal · 1 klinik sunting memilih rujukan</p>
+      <p><b>Dibahas tuntas di halaman:</b> kelas kata, morfologi, frasa dan klausa, sintaksis, semantik, pragmatik, ragam baku dan variasi bahasa, serta peta rujukan dari masalah bahasa ke bab Tata Bahasa Baku yang tepat.</p>
+      <p><b>Tetap buka buku asli untuk:</b> rincian fonologi, morfologi, dan sintaksis Tata Bahasa Baku (595 halaman), termasuk tabel dan pengecualian tiap bab.</p>
+    </div>
+    <div class="coverage-card">
+      <span class="deep-badge">✓ Sudah diperdalam</span>
+      <h3><a href="#modul-7">Modul 7 · Laboratorium Tanda Baca</a></h3>
+      <p class="coverage-counts">25 kartu laboratorium · 15 soal · 1 klinik sunting pengumuman</p>
+      <p><b>Dibahas tuntas di halaman:</b> 15 tanda baca inti plus koma kompleks, aposisi versus keterangan pewatas, titik koma versus titik dua, tanda hubung versus tanda pisah, petik di dalam petik, elipsis, kurung dan kurung siku, garis miring, dan apostrof.</p>
+      <p><b>Tetap buka buku asli untuk:</b> seluruh contoh dan pengecualian tiap kaidah tanda baca, termasuk pemakaian khusus dalam naskah ilmiah dan hukum.</p>
+    </div>
+    <div class="coverage-card">
+      <span class="deep-badge">✓ Sudah diperdalam</span>
+      <h3><a href="#modul-8">Modul 8 · Pendalaman EYD</a></h3>
+      <p class="coverage-counts">10 kartu laboratorium · 5 soal · 1 klinik sunting ujian mini campuran</p>
+      <p><b>Dibahas tuntas di halaman:</b> pemenggalan kata, gabungan kata dan bentuk ulang, singkatan dan akronim, angka dan bilangan, kata ganti terikat, kata sandang <em>si/sang</em>, pola unsur serapan umum, khusus, dan lazim, nama diri dan nama jenis, serta judul karya.</p>
+      <p><b>Tetap buka buku asli untuk:</b> daftar lengkap unsur serapan per asal bahasa (EYD Edisi V Bab IV) dan daftar singkatan serta nama diri yang khusus.</p>
     </div>
   </div>
+  <p class="coverage-note"><strong>Cara membaca peta ini:</strong> “dibahas tuntas di halaman” berarti cukup untuk belajar dan berlatih mandiri di sini, bukan pengganti bukunya. Latihan lengkap Seri Penyuluhan tiap topik, di luar soal khusus tiap laboratorium, dan kaidah yang meragukan atau tidak tercakup tetap dirujuk ke buku asli; untuk ejaan, EYD Edisi V yang menang.</p>
 </section>
 
 <!-- ============ GLOSARIUM ============ -->
 <section class="block" id="glosarium">
-  <h2>Glosarium mini</h2>
-  <p class="sub"><strong>Instruksi:</strong> ketik kata untuk menyaring istilah; kosongkan untuk melihat semuanya.</p>
+  <h2>Glosarium: 103 istilah</h2>
+  <p class="sub"><strong>Instruksi:</strong> ketik kata untuk mencari, atau saring per modul asal istilah itu dibahas. Penanda di bawah tiap istilah menunjukkan modul dan sumbernya.</p>
   <div class="panel">
-    <input class="search" id="gloss-search" type="search" placeholder="Cari istilah, misalnya: subjek, imbuhan, kohesi…" aria-label="Cari istilah dalam glosarium">
+    <input class="search" id="gloss-search" type="search" placeholder="Cari istilah, misalnya: register, pragmatik, aposisi…" aria-label="Cari istilah dalam glosarium">
+    <div class="filter-row" id="gloss-filter" role="group" aria-label="Saring glosarium per modul">
+      <button type="button" data-gloss-filter="semua" aria-pressed="true">Semua modul</button>
+      <button type="button" data-gloss-filter="1" aria-pressed="false">Modul 1</button>
+      <button type="button" data-gloss-filter="2" aria-pressed="false">Modul 2</button>
+      <button type="button" data-gloss-filter="3" aria-pressed="false">Modul 3</button>
+      <button type="button" data-gloss-filter="4" aria-pressed="false">Modul 4</button>
+      <button type="button" data-gloss-filter="5" aria-pressed="false">Modul 5</button>
+      <button type="button" data-gloss-filter="6" aria-pressed="false">Modul 6</button>
+      <button type="button" data-gloss-filter="7" aria-pressed="false">Modul 7</button>
+      <button type="button" data-gloss-filter="8" aria-pressed="false">Modul 8</button>
+    </div>
+    <p class="gloss-count" id="gloss-count" aria-live="polite"></p>
     <dl class="gloss" id="gloss-list"></dl>
-    <p class="empty" id="gloss-empty">Tidak ada istilah yang cocok. Coba kata yang lebih pendek, misalnya “kata” atau “kalimat”.</p>
+    <p class="empty" id="gloss-empty">Tidak ada istilah yang cocok. Coba kata yang lebih pendek, misalnya “kata” atau “kalimat”, atau pilih “Semua modul”.</p>
   </div>
 </section>
 
 <!-- ============ KUIS ============ -->
 <section class="block" id="kuis">
-  <h2>Kuis campuran: 10 soal</h2>
-  <p class="sub"><strong>Instruksi:</strong> ketuk satu jawaban; penjelasan langsung muncul, jawaban tidak bisa diubah, skor tersimpan otomatis.</p>
+  <h2>Kuis campuran: sesi 15 soal</h2>
+  <p class="sub"><strong>Instruksi:</strong> tiap sesi mengambil 15 soal acak dari bank 48 soal (6 soal per modul, seimbang dari kedelapan modul). Ketuk satu jawaban; penjelasan langsung muncul dan jawaban tidak bisa diubah. Sesi, skor, dan soal yang salah tersimpan otomatis, jadi aman ditutup lalu dilanjutkan.</p>
   <div class="panel">
+    <p class="session-meta" id="quiz-session-meta" aria-live="polite"></p>
+    <div class="quiz-actions">
+      <button class="btn-save" id="quiz-new" type="button">Sesi baru (15 soal acak)</button>
+      <button class="btn-ghost" id="quiz-retry" type="button" disabled>Ulang yang salah</button>
+    </div>
+    <p class="legacy-note" id="quiz-legacy" hidden></p>
     <div id="quiz"></div>
+    <div class="wrong-list" id="quiz-wrong">
+      <p>Topik yang masih salah pada putaran ini:</p>
+      <div class="wrong-chips" id="quiz-wrong-chips"></div>
+    </div>
     <div class="quiz-foot">
-      <p class="score" id="score">Skor: 0 dari 10 · terjawab 0</p>
-      <button class="btn-ghost" id="quiz-reset" type="button">Ulangi kuis</button>
+      <p class="score" id="score" aria-live="polite">Skor: 0 dari 15 · terjawab 0</p>
     </div>
   </div>
 </section>
@@ -3275,7 +3356,7 @@ footer .hand{font-family:var(--font-playful);font-size:1.02rem;font-weight:600;l
         <tr><td><strong>Seri Penyuluhan: Paragraf</strong><br><span class="fname">Buku_Seri_Penyuluhan_2019_Paragraf__1.pdf</span></td><td class="pages">129</td><td>Kesatuan, kepaduan, dan pola pengembangan paragraf. Dasar Modul 5 dan Laboratorium Paragraf.</td></tr>
         <tr><td><strong>Seri Penyuluhan: Ejaan</strong><br><span class="fname">Seri_Penyuluhan_Bahasa_Indonesia_Ejaan2.pdf</span></td><td class="pages">118</td><td>Penjelasan dan latihan ejaan yang mendampingi EYD V. Pendamping Modul 1, Laboratorium Tanda Baca (Modul 7), dan Pendalaman EYD (Modul 8).</td></tr>
         <tr><td><strong>Seri Penyuluhan: Kalimat</strong><br><span class="fname">Seri_Penyuluhan_Bahasa_Indonesia_Kalimat2__1.pdf</span></td><td class="pages">86</td><td>Unsur kalimat, jenis kalimat, dan keefektifan. Dasar Modul 4 dan Laboratorium Kalimat.</td></tr>
-        <tr class="total-row"><td>Total tujuh sumber</td><td class="pages">1.155</td><td>Diringkas dan didesain ulang menjadi delapan modul belajar di halaman ini, termasuk 144 kartu laboratorium (8 kartu ejaan Modul 1, 101 kartu pendalaman Modul 2–6, 25 kartu tanda baca Modul 7, dan 10 kartu pendalaman EYD Modul 8), 85 soal latihan, dan 8 klinik sunting di Modul 1–8.</td></tr>
+        <tr class="total-row"><td>Total tujuh sumber</td><td class="pages">1.155</td><td>Diringkas dan didesain ulang menjadi delapan modul belajar di halaman ini, termasuk 144 kartu laboratorium (8 kartu ejaan Modul 1, 101 kartu pendalaman Modul 2–6, 25 kartu tanda baca Modul 7, dan 10 kartu pendalaman EYD Modul 8), 123 soal latihan (75 soal modul dan bank kuis campuran 48 soal untuk sesi 15 soal acak), 8 klinik sunting di Modul 1–8, dan glosarium 103 istilah berpenanda modul.</td></tr>
       </tbody>
     </table>
   </div>
@@ -3318,7 +3399,7 @@ function emptyState(){
   Object.keys(QUIZ_LENGTHS).forEach(function(k){ quizzes[k] = new Array(QUIZ_LENGTHS[k]).fill(null); });
   return { app:'halaman-belajar-bahasa-indonesia', version:1, savedAt:null,
            done:{}, quizzes:quizzes, checklist:new Array(30).fill(false),
-           filters:{}, lastModule:null, lastPage:null };
+           filters:{}, lastModule:null, lastPage:null, mixed:null };
 }
 function sanitizeState(raw){
   if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return null;
@@ -3349,6 +3430,36 @@ function sanitizeState(raw){
   if (typeof raw.lastModule === 'string' && MODULE_NAMES[raw.lastModule]) st.lastModule = raw.lastModule;
   if (typeof raw.lastPage === 'string' && PAGE_IDS.indexOf(raw.lastPage) > -1) st.lastPage = raw.lastPage;
   if (typeof raw.savedAt === 'string') st.savedAt = raw.savedAt;
+  // Sesi kuis campuran (bank 48 soal). Data lama tanpa field ini tetap terbaca;
+  // jawaban kuis campuran versi lama tetap tersimpan di quizzes.campuran.
+  if (raw.mixed && typeof raw.mixed === 'object' && !Array.isArray(raw.mixed)){
+    var mx = raw.mixed, ids = [];
+    if (Array.isArray(mx.ids)){
+      mx.ids.forEach(function(id){
+        if (typeof id === 'string' && /^m[1-8]-[1-6]$/.test(id) && ids.indexOf(id) < 0 && ids.length < 15) ids.push(id);
+      });
+    }
+    if (ids.length){
+      var ans = {};
+      if (mx.answers && typeof mx.answers === 'object'){
+        ids.forEach(function(id){
+          var v = mx.answers[id];
+          if (Number.isInteger(v) && v >= 0 && v <= 2) ans[id] = v;
+        });
+      }
+      function clampInt(v, lo, hi){ return Number.isInteger(v) ? Math.max(lo, Math.min(hi, v)) : lo; }
+      st.mixed = {
+        mode: mx.mode === 'ulang-salah' ? 'ulang-salah' : 'acak',
+        ids: ids, answers: ans,
+        seed: (typeof mx.seed === 'string' || typeof mx.seed === 'number') ? String(mx.seed).slice(0, 40) : 'awal',
+        round: clampInt(mx.round, 1, 9999),
+        completed: clampInt(mx.completed, 0, 9999),
+        best: (Number.isInteger(mx.best) && mx.best >= 0 && mx.best <= 15) ? mx.best : null,
+        lastScore: (Number.isInteger(mx.lastScore) && mx.lastScore >= 0 && mx.lastScore <= 15) ? mx.lastScore : null,
+        counted: mx.counted === true
+      };
+    }
+  }
   return st;
 }
 var storageOK = true;
@@ -3379,6 +3490,7 @@ function saveState(note){
 function hasProgress(st){
   if (Object.keys(st.done).length) return true;
   if (st.checklist.some(Boolean)) return true;
+  if (st.mixed && Object.keys(st.mixed.answers).length) return true;
   return Object.keys(st.quizzes).some(function(k){ return st.quizzes[k].some(function(v){ return v !== null; }); });
 }
 
@@ -3750,121 +3862,322 @@ document.querySelectorAll('.pair, .mini').forEach(function(box, idx){
   setFace(false);
 });
 
-// ---------- Glosarium ----------
+// ---------- Glosarium (berpenanda modul asal + sumbernya, bisa disaring) ----------
+// Format: [istilah, definisi, [modul tempat istilah itu dibahas]]
+var GLOSS_SOURCES = { 1:'EYD Edisi V · Seri Penyuluhan Ejaan', 2:'Seri Penyuluhan Bentuk dan Pilihan Kata',
+  3:'Seri Penyuluhan Tata Istilah', 4:'Seri Penyuluhan Kalimat', 5:'Seri Penyuluhan Paragraf',
+  6:'Tata Bahasa Baku Edisi IV', 7:'EYD Edisi V · Seri Penyuluhan Ejaan', 8:'EYD Edisi V' };
 var glossary = [
-  ['Afiks (imbuhan)','Unsur yang ditambahkan pada kata dasar: awalan (me-, di-, ber-), akhiran (-kan, -i, -an), sisipan, dan gabungannya.'],
-  ['Anak kalimat','Klausa yang tidak bisa berdiri sendiri dan bergantung pada induk kalimat, misalnya diawali apabila, karena, meskipun.'],
-  ['Baku','Sesuai kaidah resmi yang ditetapkan, dipakai dalam situasi resmi seperti karya ilmiah dan dokumen kedinasan.'],
-  ['Daring','Padanan online: dalam jaringan. Lawannya luring, luar jaringan.'],
-  ['EYD','Ejaan Bahasa Indonesia yang Disempurnakan. Edisi V adalah acuan ejaan tertinggi di halaman ini.'],
-  ['Frasa','Gabungan dua kata atau lebih yang belum memiliki predikat, misalnya perangkat lunak baru.'],
-  ['Induk kalimat','Klausa utama yang bisa berdiri sendiri sebagai kalimat utuh.'],
-  ['Kata depan','Kata seperti di, ke, dari yang menunjukkan hubungan tempat atau arah dan ditulis terpisah dari kata sesudahnya.'],
-  ['Kesejajaran','Kesamaan bentuk unsur-unsur yang dirinci atau disetarakan, misalnya mengumpulkan, menganalisis, menyimpulkan.'],
-  ['Kesatuan paragraf','Syarat bahwa satu paragraf hanya mengembangkan satu gagasan pokok.'],
-  ['Klausa','Satuan yang sudah memiliki subjek dan predikat, tetapi belum tentu merupakan kalimat utuh.'],
-  ['Kohesi (kepaduan)','Keterikatan antar-kalimat dalam paragraf lewat kata kunci, kata ganti, dan penghubung antarkalimat.'],
-  ['Morfologi','Cabang tata bahasa yang mempelajari bentuk kata dan proses pembentukannya.'],
-  ['Partikel pun','Kata tugas bermakna juga atau penguat, ditulis terpisah: siapa pun, apa pun. Bentuk membeku seperti meskipun ditulis serangkai.'],
-  ['Penyerapan','Pembentukan istilah dengan menyesuaikan bentuk asing ke ejaan Indonesia, misalnya komputer dan sistem.'],
-  ['Perangkat lunak','Padanan software. Pasangannya perangkat keras untuk hardware.'],
-  ['Pleonasme','Pemakaian kata berlebih yang maknanya sudah terkandung dalam kata lain, misalnya turun ke bawah.'],
-  ['Predikat','Unsur kalimat yang menyatakan perbuatan, keadaan, atau sifat subjek.'],
-  ['Sintaksis','Cabang tata bahasa yang mempelajari frasa, klausa, dan kalimat.'],
-  ['Subjek','Unsur kalimat yang menjadi pokok pembicaraan, menjawab pertanyaan siapa atau apa.'],
-  ['Subjek menggantung','Kesalahan kalimat yang subjeknya hilang, sering karena diawali kata depan: Dalam penelitian ini membahas…'],
-  ['TBBI','Tata Bahasa Baku Bahasa Indonesia. Edisi IV menjadi peta rujukan di Modul 6.'],
-  ['Unduh','Padanan download. Lawannya unggah untuk upload.'],
-  ['Akronim','Singkatan berupa gabungan huruf dan suku kata yang dibaca sebagai kata. Nama diri berawal kapital (Bappenas), bukan nama diri huruf kecil (pemilu, puskesmas).'],
-  ['Aposisi','Keterangan tambahan yang menjelaskan kata sebelumnya dan diapit koma, misalnya Soekarno, Presiden I Republik Indonesia, …'],
-  ['Apostrof','Tanda (’) penunjuk penghilangan bagian kata atau angka tahun dalam konteks tertentu, lazim dalam ragam nonstandar: ’kan, ’lah.'],
-  ['Bilangan tingkat','Bilangan penunjuk urutan: abad VII, abad ke-7, abad ketujuh.'],
-  ['Elipsis','Tanda tiga titik (…) untuk bagian yang dihilangkan, ujaran tak selesai, atau jeda. Di akhir kalimat diikuti tanda akhir kalimat.'],
-  ['Kata sandang','Kata si dan sang yang mendahului kata benda dan ditulis terpisah: si pengirim, sang kakak, Sang Pencipta.'],
-  ['Kurung siku','Tanda […] untuk koreksi atau tambahan penyunting atas naskah asli orang lain, dan keterangan di dalam tanda kurung.'],
-  ['Pemenggalan kata','Pembagian kata di akhir baris menurut suku kata dan unsur pembentuknya, ditandai tanda hubung.'],
-  ['Petik tunggal','Tanda ‘…’ untuk petikan di dalam petikan dan untuk makna atau padanan kata.'],
-  ['Singkatan','Bentuk pendek kata atau gabungan kata, misalnya Dr., dll., KTP, a.n. Kaidah titiknya bergantung jenisnya.'],
-  ['Tanda hubung','Tanda pendek (-) penyambung unsur bentuk ulang dan unsur berbeda: anak-anak, ke-2, tahun 2000-an.'],
-  ['Tanda pisah','Tanda panjang (—) pengapit keterangan sisipan dan penunjuk rentang ‘sampai dengan’: Senin—Jumat.'],
-  ['Unsur serapan','Unsur bahasa daerah atau asing yang masuk ke bahasa Indonesia, dengan ejaan disesuaikan bila sudah terserap: sistem, analisis, fotografi.'],
-  ['Alomorf','Wujud berbeda dari imbuhan yang sama mengikuti bunyi kata dasar, misalnya me-, mem-, men-, meng-, meny- dari meN-.'],
-  ['Artikula','Kata tugas penanda nomina atau kelompok, misalnya si, sang, para, kaum.'],
-  ['Deiksis','Ungkapan yang acuannya bergantung situasi penuturan: saya, di sini, sekarang, besok, itu.'],
-  ['Diglosia','Keadaan masyarakat memakai dua ragam atau bahasa dengan fungsi berbeda, misalnya bahasa daerah di rumah dan bahasa Indonesia di sekolah.'],
-  ['Elipsis (paragraf)','Pelesapan unsur yang sudah diketahui dari konteks untuk menjaga kepaduan, berbeda dari tanda elipsis tiga titik.'],
-  ['Eufemisme','Penghalusan ungkapan yang dirasa kasar atau menyinggung, misalnya meninggal dunia dan tunawisma.'],
-  ['Fonem','Bunyi terkecil yang membedakan makna, misalnya /p/ dan /b/ pada paku dan baku.'],
-  ['Grafem','Lambang tertulis fonem; satu fonem dapat ditulis gabungan huruf seperti ng.'],
-  ['Hiponim','Kata berjenis khusus di bawah payung kata yang lebih umum: mawar hiponim bunga.'],
-  ['Homofon','Kata berbunyi sama tetapi tulisan dan maknanya berbeda: sanksi dan sangsi.'],
-  ['Homograf','Kata bertulisan sama tetapi bunyi dan maknanya berbeda: teras serambi dan teras inti kayu.'],
-  ['Ineratif','Pola paragraf dengan gagasan utama di tengah, diapit kalimat penjelas.'],
-  ['Kolokasi','Pasangan kata yang lazim berdampingan, misalnya mengambil keputusan dan mengajukan pertanyaan.'],
-  ['Konfiks','Gabungan awalan dan akhiran yang membentuk kata bersama-sama: ke-…-an, per-…-an, ber-…-an.'],
-  ['Meronim','Kata penunjuk bagian dari keseluruhan: roda meronim sepeda.'],
-  ['Metanalisis','Penguraian ulang batas unsur kata sehingga lahir unsur baru yang produktif, misalnya pramu- dan -wan/-wati.'],
-  ['Partisipial','Frasa pembuka seperti setelah membaca… yang subjek tersiratnya harus sama dengan subjek kalimat utama.'],
-  ['Pengacuan','Hubungan antara ungkapan bahasa dan hal yang diacunya dalam konteks.'],
-  ['Perekaciptaan','Penciptaan istilah baru dari unsur bahasa yang ada, misalnya takarir untuk subtitle.'],
-  ['Polisem','Satu kata dengan beberapa makna yang berkaitan: kepala tubuh dan kepala sekolah.'],
-  ['Simpleks','Kalimat berklausa satu, berlawanan dengan kompleks dan majemuk.'],
-  ['Substitusi','Penggantian unsur dengan bentuk sepadan untuk menjaga kepaduan paragraf tanpa pengulangan penuh.'],
-  ['Taksonim','Penggolongan bertingkat dalam klasifikasi, misalnya dari payung besar ke jenis yang makin khusus.'],
-  ['Topikalisasi','Pengedepanan unsur kalimat yang ditopikkan untuk penekanan informasi.'],
-  ['Keterangan pewatas','Keterangan yang membatasi atau menentukan siapa atau apa yang dimaksud, misalnya yang lulus pada mahasiswa yang lulus. Tidak diapit koma, berbeda dari aposisi.'],
-  ['Bentuk terikat','Unsur yang tidak dapat berdiri sendiri dan ditulis serangkai untuk konsep keilmuan, misalnya pasca- pada pascasarjana dan antar- pada antargolongan. Sebelum huruf kapital dirangkaikan tanda hubung: non-Indonesia.'],
-  ['Nama jenis','Nama umum hasil penurunan nama diri atau nama geografi, ditulis huruf kecil: mesin diesel, ikan mujair, jeruk bali, kunci inggris.'],
-  ['Unsur serapan lazim','Unsur serapan yang sudah lazim digunakan dan tidak sesuai kaidah umum penulisan unsur serapan, sehingga tidak diubah: alamat, kabar, napas, telepon, proyek.']
+  ['Afiks (imbuhan)','Unsur yang ditambahkan pada kata dasar: awalan (me-, di-, ber-), akhiran (-kan, -i, -an), sisipan, dan gabungannya.',[2]],
+  ['Akronim','Singkatan berupa gabungan huruf dan suku kata yang dibaca sebagai kata. Nama diri berawal kapital (Bappenas), bukan nama diri huruf kecil (pemilu, puskesmas).',[8,2]],
+  ['Alomorf','Wujud berbeda dari imbuhan yang sama mengikuti bunyi kata dasar, misalnya me-, mem-, men-, meng-, meny- dari meN-.',[2]],
+  ['Ambiguitas','Keadaan kalimat yang dapat ditafsirkan lebih dari satu cara, misalnya karena pewatas yang dapat menjelaskan dua unsur. Kalimat efektif harus bebas ambiguitas.',[4]],
+  ['Anak kalimat','Klausa yang tidak bisa berdiri sendiri dan bergantung pada induk kalimat, misalnya diawali apabila, karena, meskipun.',[4]],
+  ['Aposisi','Keterangan tambahan yang menjelaskan kata sebelumnya dan diapit koma, misalnya Soekarno, Presiden I Republik Indonesia, …',[7]],
+  ['Apostrof','Tanda (’) penunjuk penghilangan bagian kata atau angka tahun dalam konteks tertentu, lazim dalam ragam nonstandar: ’kan, ’lah.',[7]],
+  ['Artikula','Kata tugas penanda nomina atau kelompok, misalnya si, sang, para, kaum.',[6]],
+  ['Baku','Sesuai kaidah resmi yang ditetapkan, dipakai dalam situasi resmi seperti karya ilmiah dan dokumen kedinasan.',[6,2]],
+  ['Bentuk baku','Bentuk kata yang sesuai kaidah untuk ragam resmi, misalnya aktivitas, analisis, izin, risiko, dan jadwal.',[2]],
+  ['Bentuk terikat','Unsur yang tidak dapat berdiri sendiri dan ditulis serangkai untuk konsep keilmuan, misalnya pasca- pada pascasarjana dan antar- pada antargolongan. Sebelum huruf kapital dirangkaikan tanda hubung: non-Indonesia.',[8,2]],
+  ['Bentuk ulang','Pengulangan kata atau unsur kata untuk menyatakan jamak, menyerupai, atau berulang-ulang: anak-anak, surat-surat kabar. Penanda jamak lain tidak ditumpuk di depannya.',[2,8]],
+  ['Bilangan tingkat','Bilangan penunjuk urutan: abad VII, abad ke-7, abad ketujuh.',[8]],
+  ['Daring','Padanan online: dalam jaringan. Lawannya luring, luar jaringan.',[3]],
+  ['Definisi operasional','Penjelasan makna khusus istilah sebagaimana dipakai dalam satu naskah atau penelitian, ditulis saat istilah pertama muncul agar tidak ditafsirkan lain.',[3]],
+  ['Deiksis','Ungkapan yang acuannya bergantung situasi penuturan: saya, di sini, sekarang, besok, itu.',[6]],
+  ['Denotasi','Makna lugas dan apa adanya yang ditunjuk kata, yang diutamakan dalam tulisan ilmiah. Lawannya konotasi.',[2]],
+  ['Diglosia','Keadaan masyarakat memakai dua ragam atau bahasa dengan fungsi berbeda, misalnya bahasa daerah di rumah dan bahasa Indonesia di sekolah.',[6]],
+  ['Elipsis','Tanda tiga titik (…) untuk bagian yang dihilangkan, ujaran tak selesai, atau jeda. Di akhir kalimat diikuti tanda akhir kalimat.',[7]],
+  ['Elipsis (paragraf)','Pelesapan unsur yang sudah diketahui dari konteks untuk menjaga kepaduan, berbeda dari tanda elipsis tiga titik.',[5]],
+  ['Eufemisme','Penghalusan ungkapan yang dirasa kasar atau menyinggung, misalnya meninggal dunia dan tunawisma.',[2]],
+  ['EYD','Ejaan Bahasa Indonesia yang Disempurnakan. Edisi V adalah acuan ejaan tertinggi di halaman ini.',[1,8]],
+  ['Fonem','Bunyi terkecil yang membedakan makna, misalnya /p/ dan /b/ pada paku dan baku.',[6]],
+  ['Frasa','Gabungan dua kata atau lebih yang belum memiliki predikat, misalnya perangkat lunak baru.',[4,6]],
+  ['Gabungan kata','Gabungan dua kata atau lebih yang membentuk makna baru, umumnya ditulis terpisah (bekerja sama) dan serangkai bila berawalan dan berakhiran sekaligus (disebarluaskan) atau sudah membeku.',[8,2]],
+  ['Grafem','Lambang tertulis fonem; satu fonem dapat ditulis gabungan huruf seperti ng.',[6]],
+  ['Hiponim','Kata berjenis khusus di bawah payung kata yang lebih umum: mawar hiponim bunga.',[3]],
+  ['Homofon','Kata berbunyi sama tetapi tulisan dan maknanya berbeda: sanksi dan sangsi.',[3]],
+  ['Homograf','Kata bertulisan sama tetapi bunyi dan maknanya berbeda: teras serambi dan teras inti kayu.',[3]],
+  ['Hukum DM','Pola diterangkan–menerangkan: unsur yang diterangkan disebut dulu, baru penerangnya. Berlaku pada frasa (buku baru) dan gabungan istilah (sistem tertutup, kepemilikan publik).',[3,6]],
+  ['Huruf miring','Penanda judul buku, film, dan karya lain; kata asing yang belum terserap; serta kata atau istilah yang sedang dibahas.',[1,7]],
+  ['Bilangan','Satuan yang menyatakan jumlah atau urutan. Bilangan satu kata umumnya ditulis huruf (dua berkas), ribuan memakai titik (1.250), dan awal kalimat tidak dimulai angka multi-kata.',[1,8]],
+  ['Huruf tebal','Penegas bagian yang sudah ditulis miring dan penanda judul bab atau subbab. Bukan penekanan bebas untuk kata penting.',[1]],
+  ['Huruf kapital','Huruf besar penanda awal kalimat dan nama tertentu, misalnya jabatan yang diikuti nama instansi (Rektor Universitas Nusantara). Jabatan umum dan nama jenis huruf kecil.',[1,8]],
+  ['Ilokusi','Maksud atau daya tindak tutur di balik ujaran, misalnya permintaan atau peringatan yang tersirat dalam kalimat berita.',[6]],
+  ['Imbuhan kompleks','Rangkaian imbuhan yang maknanya dibaca dari pertalian bentuknya, misalnya pengembangan (proses) versus perkembangan (hal berkembang) dan memper-…-kan.',[2]],
+  ['Implikatur','Makna tersirat yang dipahami mitra tutur dari konteks percakapan, misalnya “Sudah pukul sepuluh” sebagai pengingat untuk pulang.',[6]],
+  ['Induk kalimat','Klausa utama yang bisa berdiri sendiri sebagai kalimat utuh.',[4]],
+  ['Ineratif','Pola paragraf dengan gagasan utama di tengah, diapit kalimat penjelas.',[5]],
+  ['Istilah khusus','Istilah yang maknanya terbatas pada bidang tertentu dan perlu dijelaskan saat pertama muncul, berlawanan dengan istilah umum.',[3]],
+  ['Kalimat majemuk','Kalimat berklausa lebih dari satu: setara bila klausanya sederajat, bertingkat bila ada anak klausa. Penghubung ganda seperti walaupun … tetapi dihindari.',[4]],
+  ['Kalimat pengembang','Kalimat penjelas dalam paragraf. Pengembang langsung menjelaskan kalimat topik; pengembang taklangsung memerinci pengembang langsung.',[5]],
+  ['Kalimat topik','Kalimat yang menyatakan gagasan utama paragraf secara utuh dan dapat dikembangkan, bukan sekadar menyebut topik.',[5]],
+  ['Kata depan','Kata seperti di, ke, dari yang menunjukkan hubungan tempat atau arah dan ditulis terpisah dari kata sesudahnya.',[1]],
+  ['Kata ganti terikat','Bentuk ku-, kau-, -ku, -mu, -nya yang melekat serangkai pada kata lain: kaubaca, bukuku, majalahnya.',[8]],
+  ['Kata sandang','Kata si dan sang yang mendahului kata benda dan ditulis terpisah: si pengirim, sang kakak, Sang Pencipta.',[8]],
+  ['Kelas kata','Golongan kata menurut perilaku dan fungsinya, misalnya verba, adjektiva, adverbia, nomina, pronomina, numeralia, dan kata tugas.',[6]],
+  ['Kepaduan paragraf','Keterpaduan makna antar-kalimat dalam paragraf sehingga alurnya runtut dan tidak melompat, dijaga antara lain lewat kohesi dan transisi yang hubungannya benar.',[5]],
+  ['Kesejajaran','Kesamaan bentuk unsur-unsur yang dirinci atau disetarakan, misalnya mengumpulkan, menganalisis, menyimpulkan.',[4]],
+  ['Kesatuan paragraf','Syarat bahwa satu paragraf hanya mengembangkan satu gagasan pokok. Paragraf yang satu gagasan tetapi penghubungnya salah tetap lemah kepaduannya.',[5]],
+  ['Klausa','Satuan yang sudah memiliki subjek dan predikat, tetapi belum tentu merupakan kalimat utuh.',[4,6]],
+  ['Klinik sunting','Latihan menyunting teks pendek yang sengaja dibuat keliru: memilih versi perbaikan lalu membaca alasan tiap perbaikan, satu di tiap modul halaman ini.',[1,2,3,4,5,6,7,8]],
+  ['Kohesi (alat kepaduan)','Alat pengikat antar-kalimat dalam paragraf: kata kunci, kata ganti yang jelas rujukannya, substitusi, elipsis, dan penghubung antarkalimat.',[5]],
+  ['Kolokasi','Pasangan kata yang lazim berdampingan, misalnya mengambil keputusan dan mengajukan pertanyaan.',[2]],
+  ['Konfiks','Gabungan awalan dan akhiran yang membentuk kata bersama-sama: ke-…-an, per-…-an, ber-…-an.',[2]],
+  ['Konsistensi istilah','Prinsip satu konsep satu istilah dalam satu naskah: bentuk asing cukup disebut sekali saat pertama muncul, sesudahnya istilah pilihan dipakai terus.',[3]],
+  ['Konotasi','Makna tambahan atau rasa yang melekat pada kata di luar makna lugasnya. Dalam tulisan ilmiah denotasi yang diutamakan.',[2]],
+  ['Kurung siku','Tanda […] untuk koreksi atau tambahan penyunting atas naskah asli orang lain, dan keterangan di dalam tanda kurung.',[7]],
+  ['Meronim','Kata penunjuk bagian dari keseluruhan: roda meronim sepeda.',[3]],
+  ['Metanalisis','Penguraian ulang batas unsur kata sehingga lahir unsur baru yang produktif, misalnya pramu- dan -wan/-wati.',[3]],
+  ['Morfem','Satuan bahasa terkecil yang bermakna, misalnya me-, -kan, dan kata dasar pada rangkaian imbuhan.',[6]],
+  ['Morfologi','Cabang tata bahasa yang mempelajari bentuk kata dan proses pembentukannya.',[6,2]],
+  ['Nama diri','Nama khusus orang, lembaga, atau tempat yang ditulis berawal huruf kapital karena menunjuk yang tertentu, berlawanan dengan nama jenis.',[8,1]],
+  ['Nama jenis','Nama umum hasil penurunan nama diri atau nama geografi, ditulis huruf kecil: mesin diesel, ikan mujair, jeruk bali, kunci inggris.',[8]],
+  ['Objek','Unsur kalimat yang dikenai perbuatan predikat aktif dan dapat menjadi subjek kalimat pasif, misalnya kegiatan itu pada membahas kegiatan itu.',[4]],
+  ['Partikel pun','Kata tugas bermakna juga atau penguat, ditulis terpisah: siapa pun, apa pun. Bentuk membeku seperti meskipun ditulis serangkai.',[1]],
+  ['Partisipial','Frasa pembuka seperti setelah membaca… yang subjek tersiratnya harus sama dengan subjek kalimat utama.',[4]],
+  ['Pelengkap','Unsur yang melengkapi predikat tetapi tidak dapat menjadi subjek pasif, misalnya data pada berdasarkan data. Berbeda dari objek.',[4]],
+  ['Pemenggalan kata','Pembagian kata di akhir baris menurut suku kata dan unsur pembentuknya, ditandai tanda hubung. Tidak menyisakan satu huruf dan tidak memenggal singkatan.',[8]],
+  ['Pengacuan','Hubungan antara ungkapan bahasa dan hal yang diacunya dalam konteks.',[6]],
+  ['Penyerapan','Pembentukan istilah dengan menyesuaikan bentuk asing ke ejaan Indonesia, misalnya komputer dan sistem.',[3]],
+  ['Perangkat lunak','Padanan software. Pasangannya perangkat keras untuk hardware.',[3]],
+  ['Perekaciptaan','Penciptaan istilah baru dari unsur bahasa yang ada, misalnya takarir untuk subtitle.',[3]],
+  ['Petik tunggal','Tanda ‘…’ untuk petikan di dalam petikan dan untuk makna atau padanan kata.',[7]],
+  ['Pewatas (keterangan pewatas)','Keterangan yang membatasi atau menentukan siapa atau apa yang dimaksud, misalnya yang lulus pada mahasiswa yang lulus. Tidak diapit koma, berbeda dari aposisi.',[7,6]],
+  ['Pleonasme','Pemakaian kata berlebih yang maknanya sudah terkandung dalam kata lain, misalnya turun ke bawah dan para hadirin.',[2]],
+  ['Polisem','Satu kata dengan beberapa makna yang berkaitan: kepala tubuh dan kepala sekolah.',[3,6]],
+  ['Paragraf penutup','Paragraf akhir yang menegaskan simpulan dan saran dari isi tanpa memperkenalkan gagasan atau data baru.',[5]],
+  ['Pola pengembangan','Cara gagasan utama paragraf dikembangkan, misalnya deduktif (umum ke khusus), induktif (khusus ke umum), dan ineratif (gagasan utama di tengah).',[5]],
+  ['Pragmatik','Cabang tata bahasa yang mempelajari makna ujaran menurut konteks pemakaiannya, termasuk pengacuan, deiksis, ilokusi, dan implikatur.',[6]],
+  ['Predikat','Unsur kalimat yang menyatakan perbuatan, keadaan, atau sifat subjek.',[4]],
+  ['Ragam baku','Ragam bahasa resmi yang mengikuti kaidah baku, dipakai dalam laporan, karya ilmiah, dan dokumen kedinasan secara konsisten.',[6]],
+  ['Register','Pilihan ragam bahasa yang serasi dengan situasi dan mitra tutur: formal untuk pengumuman resmi, akademik untuk tugas, santai untuk caption akrab.',[2]],
+  ['Semantik','Cabang tata bahasa yang mempelajari makna dan relasi makna, misalnya polisemi, homonimi, sinonimi, dan perikutan.',[6]],
+  ['Simpleks','Kalimat berklausa satu, berlawanan dengan kompleks dan majemuk.',[4]],
+  ['Singkatan','Bentuk pendek kata atau gabungan kata, misalnya Dr., dll., KTP, a.n. Kaidah titiknya bergantung jenisnya.',[8]],
+  ['Sintaksis','Cabang tata bahasa yang mempelajari frasa, klausa, dan kalimat.',[6,4]],
+  ['Subjek','Unsur kalimat yang menjadi pokok pembicaraan, menjawab pertanyaan siapa atau apa.',[4]],
+  ['Subjek menggantung','Kesalahan kalimat yang subjeknya hilang, sering karena diawali kata depan: Dalam penelitian ini membahas…',[4]],
+  ['Substitusi','Penggantian unsur dengan bentuk sepadan untuk menjaga kepaduan paragraf tanpa pengulangan penuh.',[5]],
+  ['Taksonim','Penggolongan bertingkat dalam klasifikasi, misalnya dari payung besar ke jenis yang makin khusus.',[3]],
+  ['Tanda koma','Tanda (,) pemisah anak kalimat di depan, unsur perincian, aposisi, dan bagian kalimat yang perlu dipisahkan agar tidak salah tafsir. Keterangan pewatas tidak diapit koma.',[7]],
+  ['Tanda hubung','Tanda pendek (-) penyambung unsur bentuk ulang dan unsur berbeda: anak-anak, ke-2, tahun 2000-an.',[7]],
+  ['Tanda pisah','Tanda panjang (—) pengapit keterangan sisipan dan penunjuk rentang ‘sampai dengan’: Senin—Jumat.',[7]],
+  ['TBBI','Tata Bahasa Baku Bahasa Indonesia. Edisi IV menjadi peta rujukan di Modul 6.',[6]],
+  ['Titik dua','Tanda (:) sesudah pernyataan lengkap yang langsung diikuti perincian atau pemerian, misalnya Ketua: Rani Prameswari.',[7]],
+  ['Titik koma','Tanda (;) pemisah kelompok perincian yang di dalamnya sudah memakai koma, dan pemisah sumber-sumber kutipan.',[7]],
+  ['Topikalisasi','Pengedepanan unsur kalimat yang ditopikkan untuk penekanan informasi.',[4]],
+  ['Transisi antarkalimat','Penghubung atau ungkapan penghubung yang menandai hubungan antar-kalimat, misalnya selain itu (penambahan), dengan demikian (akibat), akan tetapi (pertentangan).',[5]],
+  ['Unduh','Padanan download. Lawannya unggah untuk upload.',[3]],
+  ['Unsur serapan','Unsur bahasa daerah atau asing yang masuk ke bahasa Indonesia, dengan ejaan disesuaikan bila sudah terserap: sistem, analisis, fotografi.',[8,1]],
+  ['Unsur serapan lazim','Unsur serapan yang sudah lazim digunakan dan tidak sesuai kaidah umum penulisan unsur serapan, sehingga tidak diubah: alamat, kabar, napas, telepon, proyek.',[8]],
+  ['Variasi bahasa','Perbedaan ragam bahasa menurut situasi, mitra tutur, dan media. Ragam santai sah pada tempatnya; yang dinilai adalah kesesuaiannya.',[6]]
 ];
 var glossList = document.getElementById('gloss-list');
 var glossEmpty = document.getElementById('gloss-empty');
-function renderGloss(q){
+var glossCount = document.getElementById('gloss-count');
+var glossSearch = document.getElementById('gloss-search');
+var glossFilter = (state.filters && state.filters.glosarium) || 'semua';
+function glossModuleLabel(mods){
+  if (mods.length === 8) return 'Modul 1–8';
+  return mods.map(function(m){ return 'Modul ' + m; }).join(' · ');
+}
+function renderGloss(q, filter){
   q = (q || '').toLowerCase().trim();
+  filter = filter || 'semua';
   var hits = glossary.filter(function(g){
-    return !q || g[0].toLowerCase().indexOf(q) > -1 || g[1].toLowerCase().indexOf(q) > -1;
-  });
+    var inModule = filter === 'semua' || g[2].indexOf(Number(filter)) > -1;
+    var inSearch = !q || g[0].toLowerCase().indexOf(q) > -1 || g[1].toLowerCase().indexOf(q) > -1 ||
+      glossModuleLabel(g[2]).toLowerCase().indexOf(q) > -1;
+    return inModule && inSearch;
+  }).sort(function(a, b){ return a[0].localeCompare(b[0], 'id'); });
   glossList.innerHTML = hits.map(function(g){
-    return '<div><dt>' + g[0] + '</dt><dd>' + g[1] + '</dd></div>';
+    return '<div><dt>' + g[0] + '</dt><dd>' + g[1] +
+      '<span class="gloss-meta"><span class="gloss-badge">' + glossModuleLabel(g[2]) + '</span>' +
+      '<span class="gloss-src">' + GLOSS_SOURCES[g[2][0]] + '</span></span></dd></div>';
   }).join('');
   glossEmpty.style.display = hits.length ? 'none' : 'block';
+  glossCount.textContent = 'Menampilkan ' + hits.length + ' dari ' + glossary.length + ' istilah' +
+    (filter === 'semua' ? ' dari kedelapan modul.' : ' yang dibahas di Modul ' + filter + ' (' + GLOSS_SOURCES[filter] + ').');
+  document.querySelectorAll('[data-gloss-filter]').forEach(function(b){
+    b.setAttribute('aria-pressed', b.getAttribute('data-gloss-filter') === filter ? 'true' : 'false');
+  });
 }
-renderGloss('');
-document.getElementById('gloss-search').addEventListener('input', function(e){ renderGloss(e.target.value); });
+function applyGlossState(){
+  glossFilter = (state.filters && state.filters.glosarium) || 'semua';
+  if (glossFilter !== 'semua' && !GLOSS_SOURCES[glossFilter]) glossFilter = 'semua';
+  renderGloss(glossSearch ? glossSearch.value : '', glossFilter);
+}
+document.querySelectorAll('[data-gloss-filter]').forEach(function(b){
+  b.addEventListener('click', function(){
+    glossFilter = b.getAttribute('data-gloss-filter');
+    state.filters.glosarium = glossFilter;
+    renderGloss(glossSearch.value, glossFilter);
+    saveState();
+  });
+});
+applyGlossState();
+glossSearch.addEventListener('input', function(e){ renderGloss(e.target.value, glossFilter); });
 
-// ---------- Kuis (campuran + latihan tanda baca) ----------
-var quizData = [
-  {mod:'Modul 1 · Ejaan', q:'Penulisan yang tepat adalah…',
-   opts:['Data itu di simpan di server.','Data itu disimpan diserver.','Data itu disimpan di server.'], ans:2,
-   why:'Disimpan adalah kata kerja pasif, awalan di- serangkai. Di server menunjukkan tempat, kata depan di terpisah.'},
-  {mod:'Modul 1 · Ejaan', q:'Pasangan yang sama-sama tepat adalah…',
-   opts:['siapapun dan meski pun','siapa pun dan meskipun','siapa pun dan meski pun'], ans:1,
-   why:'Pun pada siapa pun adalah partikel yang terpisah. Meskipun sudah membeku menjadi satu kata penghubung sehingga serangkai.'},
-  {mod:'Modul 1 · Tanda baca', q:'Kalimat dengan tanda koma yang tepat adalah…',
-   opts:['Apabila hujan turun kegiatan ditunda.','Apabila hujan turun, kegiatan ditunda.','Apabila, hujan turun kegiatan ditunda.'], ans:1,
-   why:'Anak kalimat apabila hujan turun mendahului induk kalimat, sehingga dipisahkan koma.'},
-  {mod:'Modul 2 · Bentuk kata', q:'Kalimat yang hemat dan tepat adalah…',
-   opts:['Para mahasiswa-mahasiswa mengumpulkan dua berkas-berkas.','Para mahasiswa mengumpulkan dua berkas.','Semua para mahasiswa mengumpulkan dua berkas-berkas.'], ans:1,
-   why:'Para dan dua sudah menandai jamak dan jumlah. Pengulangan kata sesudahnya berlebih.'},
-  {mod:'Modul 2 · Pilihan kata', q:'Kata tugas perbandingan yang tepat adalah…',
-   opts:['lebih baik dari metode sebelumnya','lebih baik daripada metode sebelumnya','lebih baik dibanding dari metode sebelumnya'], ans:1,
-   why:'Perbandingan sifat memakai daripada. Dari dipakai untuk asal atau titik awal.'},
-  {mod:'Modul 3 · Tata istilah', q:'Pasangan istilah yang tepat adalah…',
-   opts:['software dan perangkat hitung','perangkat lunak dan komputer','piranti lunak dan komputerisasi'], ans:1,
-   why:'Software diterjemahkan menjadi perangkat lunak, sedangkan komputer adalah serapan yang sudah baku. Dua jalan pembentukan istilah yang sama-sama sah.'},
-  {mod:'Modul 4 · Kalimat', q:'Kalimat yang subjeknya lengkap adalah…',
-   opts:['Dalam penelitian ini membahas pola kalimat efektif.','Penelitian ini membahas pola kalimat efektif.','Di dalam penelitian ini membahas pola kalimat efektif.'], ans:1,
-   why:'Dalam penelitian ini adalah keterangan, bukan subjek. Tanpa kata depan, penelitian ini menjadi subjek yang jelas.'},
-  {mod:'Modul 4 · Kalimat', q:'Pemerincian yang sejajar bentuknya adalah…',
+// ---------- Kuis campuran: bank 48 soal (6 per modul) + sesi acak 15 soal ----------
+// Urutan soal sesi dan urutan pilihan diacak; jawaban benar tidak ditandai
+// penebalan, label, atau posisi tetap pada sisi pertanyaan.
+var mixedBank = [
+  // Modul 1 · Ejaan dan tanda baca
+  {id:'m1-1', mod:'Modul 1 · Kapital', q:'Penulisan jabatan dan lembaga yang tepat adalah…',
+   opts:['Acara dibuka rektor universitas nusantara; para Dekan ikut hadir.','Acara dibuka Rektor Universitas Nusantara; para dekan ikut hadir.','Acara dibuka Rektor universitas Nusantara; para Dekan ikut hadir.'], ans:1,
+   why:'Jabatan yang diikuti nama instansi berkapital karena menunjuk nama tertentu. Dekan sebagai jenis jabatan umum ditulis huruf kecil.'},
+  {id:'m1-2', mod:'Modul 1 · Miring dan tebal', q:'Penulisan judul karya dan kata yang dibahas yang tepat adalah…',
+   opts:['Ia menonton film “Layar Terkembang” dan membahas kata “tetapi”.','Ia menonton film Layar Terkembang (dimiringkan) dan membahas kata tetapi (dimiringkan).','Ia menonton film Layar Terkembang (ditebalkan) dan membahas kata tetapi (ditebalkan).'], ans:1,
+   why:'Judul film dan kata yang dibahas dimiringkan. Huruf tebal hanya menegaskan bagian yang sudah miring dan menandai bab atau subbab.'},
+  {id:'m1-3', mod:'Modul 1 · Kata depan', q:'Kalimat yang tepat adalah…',
+   opts:['Berkas itu di simpan diserver, lalu dikirim kepeserta.','Berkas itu disimpan di server, lalu dikirim ke peserta.','Berkas itu disimpan diserver, lalu dikirim ke peserta.'], ans:1,
+   why:'Disimpan kata kerja pasif sehingga awalan di- serangkai. Di server dan ke peserta menunjukkan tempat dan arah, jadi kata depannya terpisah.'},
+  {id:'m1-4', mod:'Modul 1 · Pun dan per', q:'Pasangan yang sama-sama tepat adalah…',
+   opts:['Siapapun boleh masuk satu persatu, meski pun sibuk.','Siapa pun boleh masuk satu per satu, meskipun sibuk.','Siapa pun boleh masuk satu persatu, meskipun sibuk.'], ans:1,
+   why:'Pun pada siapa pun dan per yang berarti tiap ditulis terpisah. Meskipun kata penghubung yang sudah membeku sehingga serangkai.'},
+  {id:'m1-5', mod:'Modul 1 · Bilangan', q:'Kalimat yang tepat adalah…',
+   opts:['1.250 peserta membawa 2 berkas ke aula utama.','Sebanyak 1.250 peserta membawa dua berkas ke aula utama.','Sebanyak 1250 peserta membawa 2 berkas ke aula utama.'], ans:1,
+   why:'Awal kalimat tidak dimulai angka multi-kata, ribuan memakai titik, dan bilangan satu kata dua ditulis dengan huruf.'},
+  {id:'m1-6', mod:'Modul 1 · Kata serapan', q:'Bentuk serapan yang baku adalah…',
+   opts:['aktifitas, analisa, resiko','aktivitas, analisis, risiko','aktivitas, analisa, risiko'], ans:1,
+   why:'Unsur yang sudah terserap disesuaikan ejaannya: aktivitas, analisis, risiko.'},
+  // Modul 2 · Bentuk dan pilihan kata
+  {id:'m2-1', mod:'Modul 2 · Imbuhan kompleks', q:'Pasangan yang tepat adalah…',
+   opts:['perkembangan aplikasi (proses mengembangkan); pemukiman baru (daerah tempat bermukim)','pengembangan aplikasi (proses mengembangkan); permukiman baru (daerah tempat bermukim)','pengembangan aplikasi (hal berkembang); pemukiman baru (daerah tempat bermukim)'], ans:1,
+   why:'Peng-…-an bertalian dengan meng-…-kan dan menyatakan proses; per-…-an bertalian dengan ber- dan menyatakan hal atau tempat bermukim.'},
+  {id:'m2-2', mod:'Modul 2 · -kan dan -i', q:'Pasangan kalimat yang tepat adalah…',
+   opts:['Menanamkan halaman dengan bunga; membacai cerita kepada anak.','Menanami halaman dengan bunga; membacakan cerita kepada anak.','Menanami bunga di halaman; membacakan anak cerita.'], ans:1,
+   why:'Halaman tempat yang dikenai sehingga memakai -i. Cerita hal yang dibacakan kepada anak sehingga memakai -kan.'},
+  {id:'m2-3', mod:'Modul 2 · Bentuk baku', q:'Kalimat resmi yang baku adalah…',
+   opts:['Peserta meminta ijin mengikuti jadual baru kegiatan itu.','Peserta meminta izin mengikuti jadwal baru kegiatan itu.','Peserta meminta izin mengikuti jadual baru kegiatan itu.'], ans:1,
+   why:'Bentuk bakunya izin dan jadwal untuk ragam resmi.'},
+  {id:'m2-4', mod:'Modul 2 · Pleonasme', q:'Kalimat yang cermat adalah…',
+   opts:['Para hadirin hanya membawa satu berkas saja.','Hadirin hanya membawa satu berkas.','Para hadirin membawa satu berkas saja.'], ans:1,
+   why:'Hadirin sudah jamak sehingga para berlebih, dan hanya tidak ditumpuk dengan saja.'},
+  {id:'m2-5', mod:'Modul 2 · Pasangan tertukar', q:'Kalimat yang tepat adalah…',
+   opts:['Surat itu ditujukan terhadap panitia; sikapnya kepada keputusan itu jelas.','Surat itu ditujukan kepada panitia; sikapnya terhadap keputusan itu jelas.','Surat itu ditujukan kepada panitia; sikapnya kepada keputusan itu jelas.'], ans:1,
+   why:'Kepada menunjuk orang atau pihak yang dituju; terhadap menunjuk hal yang menjadi sasaran sikap.'},
+  {id:'m2-6', mod:'Modul 2 · Register', q:'Pilihan kata yang serasi dengan konteksnya adalah…',
+   opts:['Tugas: “Riset ini pengen ngasih tahu…”; pengumuman: “Buat teman-teman, jangan lupa ya…”','Tugas: “Penelitian ini bertujuan mendeskripsikan…”; pengumuman: “Diberitahukan kepada seluruh pemustaka…”','Caption akrab: “Dengan hormat, kami mengundang Saudara…”; pengumuman: “Yuk, mampir, teman-teman…”'], ans:1,
+   why:'Tugas akademik dan pengumuman resmi memakai ragam baku. Ajakan santai serasi untuk caption akrab, bukan pengumuman resmi.'},
+  // Modul 3 · Tata istilah
+  {id:'m3-1', mod:'Modul 3 · Sumber istilah', q:'Urutan sumber pembentukan istilah yang diutamakan adalah…',
+   opts:['asing, daerah, Indonesia','Indonesia, daerah, asing','daerah, asing, Indonesia'], ans:1,
+   why:'Kosakata bahasa Indonesia didahulukan, lalu bahasa daerah, dan terakhir bahasa asing.'},
+  {id:'m3-2', mod:'Modul 3 · Penerjemahan konsep', q:'Padanan yang tepat untuk bear market adalah…',
+   opts:['pasar beruang','pasar lesu','pasar hewan'], ans:1,
+   why:'Yang diterjemahkan konsepnya: pasar yang lesu karena harga saham jatuh, bukan pasar tempat jual beli hewan.'},
+  {id:'m3-3', mod:'Modul 3 · Hukum DM', q:'Bentukan gabungan istilah yang tepat adalah…',
+   opts:['tertutup sistem dan publik kepemilikan','sistem tertutup dan kepemilikan publik','sistem tutup dan milik publik'], ans:1,
+   why:'Gabungan terjemahan dan serapan mengikuti hukum diterangkan–menerangkan: sistem tertutup, kepemilikan publik.'},
+  {id:'m3-4', mod:'Modul 3 · Istilah asing', q:'Penulisan istilah asing yang dipertahankan yang tepat adalah…',
+   opts:['klausul force majeure (tegak) dan uji in vitro (tegak)','klausul force majeure (miring) dan uji in vitro (miring)','klausul force majeure (tebal) dan uji in vitro (tebal)'], ans:1,
+   why:'Ungkapan asing yang belum terserap ditulis mengikuti cara asing dan dimiringkan.'},
+  {id:'m3-5', mod:'Modul 3 · Konsistensi istilah', q:'Pemakaian istilah dalam satu naskah yang tepat adalah…',
+   opts:['perangkat lunak, lalu software, lalu piranti lunak untuk konsep yang sama','perangkat lunak (software) pada kemunculan pertama, lalu perangkat lunak terus','software, lalu perangkat lunak, lalu software lagi bergantian'], ans:1,
+   why:'Satu konsep satu istilah. Bentuk asing cukup disebut sekali saat pertama muncul.'},
+  {id:'m3-6', mod:'Modul 3 · Definisi operasional', q:'Definisi operasional yang baik adalah…',
+   opts:['“Kecemasan adalah rasa tidak enak yang dialami seseorang.”','“Dalam penelitian ini, kecemasan adalah skor skala kecemasan ujian yang diisi peserta sebelum tes.”','“Kecemasan menurut kamus adalah kegelisahan.”'], ans:1,
+   why:'Definisi operasional mengunci makna khusus istilah sebagaimana dipakai dan diukur dalam penelitian itu, bukan definisi umum kamus.'},
+  // Modul 4 · Kalimat
+  {id:'m4-1', mod:'Modul 4 · Subjek hilang', q:'Kalimat yang subjeknya lengkap adalah…',
+   opts:['Menurut pakar itu menyatakan bahwa pemasaran adalah proses memasarkan barang.','Menurut pakar itu, pemasaran adalah proses memasarkan barang.','Dalam pertemuan itu membahas berbagai masalah murid.'], ans:1,
+   why:'Menurut pakar itu keterangan, pemasaran subjek, adalah predikat. Dua pilihan lain berpola keterangan–predikat–objek tanpa subjek.'},
+  {id:'m4-2', mod:'Modul 4 · Objek dan pelengkap', q:'Unsur data pada “Analisis itu berdasarkan data” adalah…',
+   opts:['objek','pelengkap','keterangan'], ans:1,
+   why:'Berdasarkan berpelengkap; data tidak dapat menjadi subjek pasif seperti objek.'},
+  {id:'m4-3', mod:'Modul 4 · Aktif dan pasif', q:'Kalimat pasif yang tepat adalah…',
+   opts:['Dosen itu diberikan anggaran penelitian oleh pemerintah daerah.','Dosen itu diberi anggaran penelitian oleh pemerintah daerah.','Anggaran penelitian diberi kepada dosen itu oleh pemerintah daerah.'], ans:1,
+   why:'Subjek penerima memakai diberi. Diberikan menuntut subjek berupa hal yang diberikan, yaitu anggaran.'},
+  {id:'m4-4', mod:'Modul 4 · Penghubung ganda', q:'Kalimat majemuk yang tepat adalah…',
+   opts:['Walaupun telah diberi ganti rugi, tetapi masyarakat tetap menderita.','Walaupun telah diberi ganti rugi, masyarakat tetap menderita.','Jika keadaan itu dibiarkan, maka masyarakat kehilangan kesabaran.'], ans:1,
+   why:'Walaupun dan tetapi, juga jika dan maka, adalah penghubung ganda untuk hubungan yang sama. Pilih salah satu.'},
+  {id:'m4-5', mod:'Modul 4 · Kesejajaran', q:'Pemerincian yang sejajar bentuknya adalah…',
    opts:['mengumpulkan, menganalisis, dan menyimpulkan','pengumpulan, menganalisis, dan kesimpulan','mengumpulkan, penganalisisan, dan menyimpulkan'], ans:0,
    why:'Ketiga unsur sama-sama kata kerja berawalan me-. Campuran nomina dan verba melanggar kesejajaran.'},
-  {mod:'Modul 5 · Paragraf', q:'Paragraf disebut padu apabila…',
-   opts:['kalimat-kalimatnya panjang dan resmi','satu gagasan pokok dan kalimatnya terikat penghubung serta kata kunci','terdiri atas minimal lima kalimat'], ans:1,
-   why:'Kepaduan menuntut kesatuan gagasan sekaligus keterikatan antar-kalimat. Jumlah kalimat bukan syaratnya.'},
-  {mod:'Modul 6 · Peta TBBI', q:'Bila kaidah ejaan antar-sumber berbeda, yang dipakai adalah…',
-   opts:['buku yang paling tebal','kebiasaan penulis','EYD Edisi V'], ans:2,
-   why:'EYD Edisi V adalah acuan ejaan tertinggi. Buku lain mendampingi dan memperdalam, bukan mengalahkannya.'}
+  {id:'m4-6', mod:'Modul 4 · Ambiguitas', q:'Kalimat yang tidak ambigu adalah…',
+   opts:['Rumah seniman yang antik itu dijual dengan harga murah.','Rumah antik milik seniman itu dijual dengan harga murah.','Pelatihan karyawan baru dapat dilaksanakan pertengahan Juli.'], ans:1,
+   why:'Pada pilihan lain pewatas yang antik dan baru dapat menjelaskan dua unsur. Susunan rumah antik milik seniman mengunci tafsirnya.'},
+  // Modul 5 · Paragraf
+  {id:'m5-1', mod:'Modul 5 · Kalimat topik', q:'Kalimat topik yang baik adalah…',
+   opts:['Ejaan.','Konsistensi ejaan menumbuhkan kepercayaan pembaca.','Ejaan dibahas dalam banyak buku.'], ans:1,
+   why:'Kalimat topik menyatakan gagasan utuh yang dapat dikembangkan, bukan sekadar menyebut topik.'},
+  {id:'m5-2', mod:'Modul 5 · Transisi antarkalimat', q:'Transisi antarkalimat yang tepat adalah…',
+   opts:['Antrean berkurang sejak pendaftaran dibuka daring. Akan tetapi, petugas dapat menangani kasus rumit.','Antrean berkurang sejak pendaftaran dibuka daring. Dengan demikian, petugas dapat menangani kasus rumit.','Antrean berkurang sejak pendaftaran dibuka daring. Sebaliknya, petugas dapat menangani kasus rumit.'], ans:1,
+   why:'Kalimat kedua adalah akibat yang sejalan, ditandai dengan demikian. Akan tetapi dan sebaliknya menuntut pertentangan.'},
+  {id:'m5-3', mod:'Modul 5 · Referensi', q:'Rujukan yang jelas terdapat pada…',
+   opts:['Panitia membagikan formulir kepada peserta. Ia harus dikembalikan besok.','Panitia membagikan formulir. Formulir itu harus dikembalikan besok.','Panitia membagikan formulir kepada peserta. Itu harus dikembalikan besok.'], ans:1,
+   why:'Pengulangan formulir itu membuat rujukan tunggal dan pasti.'},
+  {id:'m5-4', mod:'Modul 5 · Kesatuan dan kepaduan', q:'Paragraf satu gagasan pokok tetapi penghubung antar-kalimatnya salah hubungan berarti…',
+   opts:['kesatuan dan kepaduannya sama-sama terjaga','kesatuannya terjaga, tetapi kepaduannya lemah','kesatuannya hilang, tetapi kepaduannya terjaga'], ans:1,
+   why:'Kesatuan menyangkut satu gagasan pokok; kepaduan menyangkut keterikatan antar-kalimat. Keduanya kegagalan yang berbeda.'},
+  {id:'m5-5', mod:'Modul 5 · Pembuka dan penutup', q:'Paragraf pembuka yang baik adalah…',
+   opts:['Sejak dahulu kala manusia selalu menghadapi berbagai masalah dalam hidupnya.','Antrean yang panjang membuat warga kehilangan jam kerja. Tulisan ini mengusulkan pendaftaran daring bertahap dan menguji manfaatnya.','Dengan demikian, pendaftaran daring terbukti memangkas waktu tunggu warga.'], ans:1,
+   why:'Pembuka menyebut masalah dan tesis yang akan dibahas. Pilihan pertama terlalu umum, pilihan ketiga adalah simpulan penutup.'},
+  {id:'m5-6', mod:'Modul 5 · Kalimat pengembang', q:'Susunan pengembang yang hierarkis adalah…',
+   opts:['Kalimat topik, pengembang taklangsung, lalu pengembang langsung.','Kalimat topik, pengembang langsung, lalu pengembang taklangsung yang memerinci pengembang langsung.','Pengembang taklangsung berdiri sendiri tanpa kalimat yang dijelaskannya.'], ans:1,
+   why:'Pengembang langsung menjelaskan kalimat topik; pengembang taklangsung menjelaskan pengembang langsung, sehingga urutannya tidak dibalik.'},
+  // Modul 6 · Peta Tata Bahasa Baku
+  {id:'m6-1', mod:'Modul 6 · Peta rujukan', q:'Keraguan tentang pertarafan adjektiva dan ejaan di- dirujuk berturut-turut ke…',
+   opts:['EYD Edisi V dan TBBI Bab V','TBBI Bab V dan EYD Edisi V','TBBI Bab III dan TBBI Bab IX'], ans:1,
+   why:'Pertarafan adjektiva dibahas TBBI Bab V. Ejaan awalan di- adalah wilayah EYD Edisi V sebagai acuan ejaan tertinggi.'},
+  {id:'m6-2', mod:'Modul 6 · Frasa', q:'Frasa nominal yang mengikuti hukum DM adalah…',
+   opts:['itu baru buku','buku baru itu','baru itu buku'], ans:1,
+   why:'Inti frasa nominal disebut dulu, baru pewatasnya: buku baru itu.'},
+  {id:'m6-3', mod:'Modul 6 · Klausa', q:'Satuan yang merupakan anak klausa adalah…',
+   opts:['karena ditemukan celah keamanan','tim menunda rilis','jadwal uji tetap berjalan'], ans:0,
+   why:'Anak klausa sebab tidak dapat berdiri sendiri; ia bergantung pada induk kalimat yang dijelaskannya.'},
+  {id:'m6-4', mod:'Modul 6 · Semantik', q:'Pasangan polisemi dan homonimi yang tepat adalah…',
+   opts:['kepala sekolah (polisemi) dan bisa racun berbanding bisa dapat (homonimi)','bisa racun (polisemi) dan kepala sekolah (homonimi)','keduanya polisemi karena bentuknya sama'], ans:0,
+   why:'Makna kepala masih berkerabat sehingga polisemi. Bisa racun dan bisa dapat tidak berkerabat maknanya sehingga homonimi.'},
+  {id:'m6-5', mod:'Modul 6 · Pragmatik', q:'Ujaran “Sudah pukul sepuluh” yang dimaksudkan sebagai pengingat untuk pulang menunjukkan…',
+   opts:['deiksis tempat','implikatur percakapan','diglosia'], ans:1,
+   why:'Maksud pengingat itu tidak dinyatakan langsung, melainkan dipahami mitra tutur dari konteks: itulah implikatur.'},
+  {id:'m6-6', mod:'Modul 6 · Ragam baku', q:'Pemakaian ragam yang tepat adalah…',
+   opts:['Laporan resmi memakai ragam baku konsisten; obrolan antarteman memakai ragam santai.','Ragam santai selalu salah di semua situasi.','Laporan resmi dicampur nggak dan banget agar terasa akrab.'], ans:0,
+   why:'Ragam dipilih menurut situasi dan dipertahankan konsisten. Ragam santai sah pada tempatnya, tetapi tidak dicampur tanpa sengaja dalam laporan resmi.'},
+  // Modul 7 · Laboratorium Tanda Baca
+  {id:'m7-1', mod:'Modul 7 · Aposisi dan pewatas', q:'Pasangan kalimat yang sama-sama tepat adalah…',
+   opts:['Rektor universitas itu, Prof. Dr. Sari Wulandari, membuka acara. Mahasiswa, yang lulus dengan nilai tinggi, diterima tanpa tes.','Rektor universitas itu Prof. Dr. Sari Wulandari membuka acara. Mahasiswa yang lulus dengan nilai tinggi diterima tanpa tes.','Rektor universitas itu, Prof. Dr. Sari Wulandari, membuka acara. Mahasiswa yang lulus dengan nilai tinggi diterima tanpa tes.'], ans:2,
+   why:'Nama rektor adalah aposisi sehingga diapit koma. Yang lulus dengan nilai tinggi keterangan pewatas yang membatasi mahasiswa mana yang diterima, jadi tanpa koma.'},
+  {id:'m7-2', mod:'Modul 7 · Titik koma dan titik dua', q:'Penulisan yang tepat adalah…',
+   opts:['Ketua; Rani Prameswari. (Rina, 2024, Dimas, 2025)','Ketua: Rani Prameswari. (Rina, 2024; Dimas, 2025)','Ketua: Rani Prameswari. (Rina, 2024: Dimas, 2025)'], ans:1,
+   why:'Ketua memerlukan pemerian sehingga bertitik dua. Sumber-sumber kutipan dipisahkan titik koma.'},
+  {id:'m7-3', mod:'Modul 7 · Hubung dan pisah', q:'Penulisan skor, tanggal, rentang, dan tingkat yang tepat adalah…',
+   opts:['Skor 2—1 pada 11—11—2022; pendaftaran Senin-Jumat; peringkat ke—2.','Skor 2-1 pada 11-11-2022; pendaftaran Senin—Jumat; peringkat ke-2.','Skor 2-1 pada 11—11—2022; pendaftaran Senin-Jumat; peringkat ke 2.'], ans:1,
+   why:'Skor, tanggal berangka, dan ke-2 disambung tanda hubung. Rentang Senin sampai Jumat memakai tanda pisah.'},
+  {id:'m7-4', mod:'Modul 7 · Petik di dalam petik', q:'Penulisan petikan yang tepat adalah…',
+   opts:['“Kita bangga karena lagu ‘Indonesia Raya’ berkumandang,” kata ketua panitia. “Di mana Saudara tinggal?” tanya petugas itu.','‘Kita bangga karena lagu “Indonesia Raya” berkumandang,’ kata ketua panitia. “Di mana Saudara tinggal?”, tanya petugas itu.','“Kita bangga karena lagu “Indonesia Raya” berkumandang,” kata ketua panitia. “Di mana Saudara tinggal?” tanya petugas itu.'], ans:0,
+   why:'Petikan langsung memakai petik ganda dan judul lagu di dalamnya petik tunggal. Petikan yang berakhir tanda tanya tidak dipisahkan koma dari pengiringnya.'},
+  {id:'m7-5', mod:'Modul 7 · Kurung dan kurung siku', q:'Penulisan yang tepat adalah…',
+   opts:['Uji Kemahiran Berbahasa Indonesia [UKBI] diadakan dua kali setahun. Persamaan itu (perbedaannya dibahas di Bab II (lihat hlm. 35—38)) perlu dijelaskan.','Uji Kemahiran Berbahasa Indonesia (UKBI) diadakan dua kali setahun. Persamaan itu (perbedaannya dibahas di Bab II [lihat hlm. 35—38]) perlu dijelaskan.','Uji Kemahiran Berbahasa Indonesia (UKBI) diadakan dua kali setahun. Persamaan itu [perbedaannya dibahas di Bab II (lihat hlm. 35—38)] perlu dijelaskan.'], ans:1,
+   why:'Singkatan tambahan penulis memakai kurung biasa. Keterangan di dalam kalimat penjelas yang sudah bertanda kurung memakai kurung siku.'},
+  {id:'m7-6', mod:'Modul 7 · Elipsis', q:'Kutipan yang dipotong di akhir kalimat ditulis…',
+   opts:['“Bahasa negara ialah ..”','“Bahasa negara ialah …”','“Bahasa negara ialah ….”'], ans:2,
+   why:'Elipsis tiga titik, dan di akhir kalimat diikuti tanda titik, sehingga tampak empat titik.'},
+  // Modul 8 · Pendalaman EYD
+  {id:'m8-1', mod:'Modul 8 · Pemenggalan', q:'Pemenggalan kata yang tepat adalah…',
+   opts:['pa-ndai, ban-yak, men-yapu, ma-u di akhir baris','pan-dai, ba-nyak, me-nya-pu, mau dipindah utuh ke baris berikut','pan-dai, ban-yak, me-nyapu, BKK-BN di akhir baris'], ans:1,
+   why:'Diftong ai dan gabungan huruf ny tidak dipenggal, bentuk dasar sapu yang berubah dipenggal seperti kata dasar, dan pemenggalan tidak menyisakan satu huruf atau memenggal singkatan.'},
+  {id:'m8-2', mod:'Modul 8 · Gabungan kata', q:'Penulisan gabungan kata dan bentuk ulang yang tepat adalah…',
+   opts:['bekerjasama, di sebar luaskan, surat kabar-surat kabar','bekerja sama, disebarluaskan, surat-surat kabar','bekerja sama, disebar luaskan, surat-surat kabar'], ans:1,
+   why:'Bekerja sama hanya berawalan sehingga terpisah, disebarluaskan berawalan dan berakhiran sekaligus sehingga serangkai, dan bentuk ulang gabungan kata mengulang unsur pertamanya.'},
+  {id:'m8-3', mod:'Modul 8 · Singkatan dan angka', q:'Kalimat yang tepat adalah…',
+   opts:['2.500 peserta membawa ktp, dll dan membayar Rp50.000 perorang.','Sebanyak 2.500 peserta membawa KTP, dll., dan membayar Rp50.000,00 per orang.','Sebanyak 2500 peserta membawa K.T.P., dll. dan membayar Rp50.000,00 perorang.'], ans:1,
+   why:'Awal kalimat tidak dimulai angka multi-kata, KTP singkatan huruf awal tanpa titik, dll. singkatan umum bertitik, dan per yang berarti tiap ditulis terpisah.'},
+  {id:'m8-4', mod:'Modul 8 · Kata ganti dan kata sandang', q:'Pasangan kalimat yang tepat adalah…',
+   opts:['Majalah ini boleh kau baca; surat itu dikembalikan kepada sipengirim dan bukuku ada padanya.','Majalah ini boleh kaubaca; surat itu dikembalikan kepada si pengirim dan bukuku ada padanya.','Majalah ini boleh kaubaca; surat itu dikembalikan kepada si pengirim dan buku ku ada padanya.'], ans:1,
+   why:'Kau- pada kaubaca dan -ku pada bukuku bentuk terikat sehingga serangkai. Kata sandang si terpisah dari kata sesudahnya.'},
+  {id:'m8-5', mod:'Modul 8 · Unsur serapan', q:'Penulisan yang tepat adalah…',
+   opts:['Ia memakai technic photographi, lalu shalat sesudah adzan maghrib.','Ia memakai teknik fotografi, lalu salat sesudah azan magrib.','Ia memakai teknik fotografi, lalu salat sesudah adzan magrib.'], ans:1,
+   why:'Unsur serapan yang sudah terserap mengikuti ejaan Indonesia: teknik, fotografi, salat, azan, magrib.'},
+  {id:'m8-6', mod:'Modul 8 · Nama jenis dan judul', q:'Penulisan yang tepat adalah…',
+   opts:['Ia memakai Mesin Diesel, makan Jeruk Bali, dan membaca artikel “Tanda Baca”.','Ia memakai mesin diesel, makan jeruk bali, dan membaca artikel “Tanda Baca”.','Ia memakai mesin diesel, makan jeruk bali, dan membaca artikel Tanda Baca (dimiringkan).'], ans:1,
+   why:'Nama jenis hasil penurunan nama diri dan geografi ditulis huruf kecil. Judul artikel di dalam kalimat memakai petik; judul buku yang dimiringkan.'}
 ];
+var mixedById = {};
+mixedBank.forEach(function(item){ mixedById[item.id] = item; });
+
 var punctData = [
   {mod:'Tanda baca · Koma', q:'Kalimat dengan koma yang tepat adalah…',
    opts:['Ia ingin ikut tetapi waktunya tidak cukup.','Ia ingin ikut, tetapi waktunya tidak cukup.','Ia ingin ikut tetapi, waktunya tidak cukup.'], ans:1,
@@ -4008,7 +4321,215 @@ function makeQuiz(key, data, quizEl, scoreEl, resetBtn){
   quizRenderers[key] = render;
   render();
 }
-makeQuiz('campuran', quizData, document.getElementById('quiz'), document.getElementById('score'), document.getElementById('quiz-reset'));
+// ---------- Kuis campuran: sesi acak 15 soal dari bank 48 + ulang yang salah ----------
+// Sesi tersimpan di state.mixed (localStorage yang sama) sehingga bertahan
+// sesudah reload. Jawaban kuis campuran versi lama di state.quizzes.campuran
+// tidak dihapus; skornya ditampilkan sebagai catatan di panel kuis.
+var mixedEl = document.getElementById('quiz');
+var mixedScoreEl = document.getElementById('score');
+var mixedMetaEl = document.getElementById('quiz-session-meta');
+var mixedNewBtn = document.getElementById('quiz-new');
+var mixedRetryBtn = document.getElementById('quiz-retry');
+var mixedWrongEl = document.getElementById('quiz-wrong');
+var mixedWrongChipsEl = document.getElementById('quiz-wrong-chips');
+var mixedLegacyEl = document.getElementById('quiz-legacy');
+var LEGACY_CAMPURAN_ANS = [2,1,1,1,1,1,1,0,1,2];
+var confirmNewSession = false;
+var confirmRetrySession = false;
+function shuffleCopy(arr){
+  var a = arr.slice();
+  for (var i = a.length - 1; i > 0; i--){
+    var j = Math.floor(Math.random() * (i + 1));
+    var t = a[i]; a[i] = a[j]; a[j] = t;
+  }
+  return a;
+}
+function newMixedSeed(){ return String(Date.now()) + '-' + Math.floor(Math.random() * 1000000000); }
+function drawMixedSessionIds(){
+  // Seimbang: 1 soal dari tiap modul, lalu 7 modul mendapat soal kedua,
+  // sehingga sesi 15 soal berisi 1–2 soal dari kedelapan modul.
+  var modules = shuffleCopy([1,2,3,4,5,6,7,8]);
+  var ids = [];
+  modules.forEach(function(m, idx){
+    var pool = shuffleCopy(mixedBank.filter(function(it){ return it.id.indexOf('m' + m + '-') === 0; }));
+    ids.push(pool[0].id);
+    if (idx < 7) ids.push(pool[1].id);
+  });
+  return shuffleCopy(ids);
+}
+function startMixedSession(mode, ids){
+  var prev = state.mixed;
+  state.mixed = {
+    mode: mode, ids: ids, answers: {}, seed: newMixedSeed(),
+    round: prev ? prev.round + 1 : 1,
+    completed: prev ? prev.completed : 0,
+    best: prev ? prev.best : null,
+    lastScore: prev ? prev.lastScore : null,
+    counted: false
+  };
+  confirmNewSession = false;
+  confirmRetrySession = false;
+  saveState(mode === 'ulang-salah'
+    ? 'Putaran ulang yang salah dimulai dan tersimpan di browser ini'
+    : 'Sesi kuis campuran baru dimulai dan tersimpan di browser ini');
+  renderMixedQuiz();
+}
+function ensureMixedSession(){
+  var mx = state.mixed;
+  var valid = mx && Array.isArray(mx.ids) && mx.ids.length &&
+    mx.ids.every(function(id){ return !!mixedById[id]; });
+  if (!valid){
+    state.mixed = { mode:'acak', ids:drawMixedSessionIds(), answers:{}, seed:newMixedSeed(),
+      round:1, completed:0, best:null, lastScore:null, counted:false };
+    saveState();
+  }
+  return state.mixed;
+}
+function mixedStats(mx){
+  var answered = 0, correct = 0, wrongIds = [];
+  mx.ids.forEach(function(id){
+    var v = mx.answers[id];
+    if (Number.isInteger(v)){
+      answered++;
+      if (v === mixedById[id].ans) correct++; else wrongIds.push(id);
+    }
+  });
+  return { answered:answered, correct:correct, wrongIds:wrongIds,
+           complete: answered === mx.ids.length };
+}
+function renderMixedLegacy(){
+  var legacy = (state.quizzes && state.quizzes.campuran) || [];
+  var answered = 0, correct = 0;
+  legacy.forEach(function(v, i){
+    if (Number.isInteger(v)){ answered++; if (v === LEGACY_CAMPURAN_ANS[i]) correct++; }
+  });
+  if (answered > 0){
+    mixedLegacyEl.hidden = false;
+    mixedLegacyEl.textContent = 'Catatan: skor kuis campuran versi lama (10 soal) tetap tersimpan: ' +
+      correct + ' dari 10 · terjawab ' + answered +
+      '. Sesi di bawah memakai bank baru 48 soal; jawaban lama tidak dihapus.';
+  } else {
+    mixedLegacyEl.hidden = true;
+    mixedLegacyEl.textContent = '';
+  }
+}
+function renderMixedQuiz(){
+  var mx = ensureMixedSession();
+  var st = mixedStats(mx);
+  mixedMetaEl.textContent = (mx.mode === 'ulang-salah'
+      ? 'Putaran ulang yang salah · ' + mx.ids.length + ' soal dari sesi sebelumnya'
+      : 'Sesi acak · 15 soal dari bank 48 soal (6 per modul; sesi ini 1–2 soal tiap modul)') +
+    ' · putaran ke-' + mx.round +
+    (mx.completed ? ' · ' + mx.completed + ' putaran selesai' : '') +
+    (mx.best !== null ? ' · skor sesi terbaik ' + mx.best + ' dari 15' : '') +
+    '. Urutan soal dan pilihan diacak; sesi tersimpan otomatis.';
+  mixedNewBtn.textContent = confirmNewSession
+    ? 'Yakin mulai sesi baru? Jawaban putaran ini diganti — ketuk lagi'
+    : 'Sesi baru (15 soal acak)';
+  mixedRetryBtn.disabled = st.wrongIds.length === 0;
+  mixedRetryBtn.textContent = confirmRetrySession
+    ? 'Yakin ulang yang salah sekarang? Sisa soal dilewati — ketuk lagi'
+    : 'Ulang yang salah' + (st.wrongIds.length ? ' (' + st.wrongIds.length + ' soal)' : '');
+  renderMixedLegacy();
+  mixedEl.innerHTML = '';
+  mx.ids.forEach(function(id, qi){
+    var item = mixedById[id];
+    var chosen = Number.isInteger(mx.answers[id]) ? mx.answers[id] : null;
+    var wrap = document.createElement('div');
+    wrap.className = 'q';
+    var head = document.createElement('p');
+    head.innerHTML = '<span class="qmod">' + item.mod + ' · Soal ' + (qi + 1) + ' dari ' + mx.ids.length + '</span>';
+    var qt = document.createElement('p');
+    qt.className = 'qtext'; qt.textContent = item.q;
+    var opts = document.createElement('div');
+    opts.className = 'opts';
+    var explain = document.createElement('p');
+    explain.className = 'explain';
+    // Urutan pilihan diacak per sesi dan per putaran, stabil sesudah reload.
+    var orderKey = 'campuran-' + mx.seed + '-' + mx.mode;
+    var orderIndex = Number(id.slice(1, 2)) * 10 + Number(id.slice(3));
+    quizOrder(orderKey, orderIndex, item.opts.length).forEach(function(oi){
+      var b = document.createElement('button');
+      b.type = 'button'; b.textContent = item.opts[oi];
+      if (chosen !== null){
+        b.disabled = true;
+        if (oi === item.ans) b.classList.add('correct');
+        else if (oi === chosen) b.classList.add('wrong');
+      }
+      b.addEventListener('click', function(){
+        var cur = ensureMixedSession();
+        if (Number.isInteger(cur.answers[id])) return;
+        cur.answers[id] = oi;
+        confirmNewSession = false;
+        confirmRetrySession = false;
+        var now = mixedStats(cur);
+        if (now.complete && !cur.counted){
+          cur.counted = true;
+          cur.completed += 1;
+          cur.lastScore = now.correct;
+          if (cur.mode === 'acak' && (cur.best === null || now.correct > cur.best)) cur.best = now.correct;
+        }
+        saveState();
+        renderMixedQuiz();
+      });
+      opts.appendChild(b);
+    });
+    if (chosen !== null){
+      explain.textContent = (chosen === item.ans ? 'Benar. ' : 'Belum tepat. ') + item.why;
+      explain.classList.add('show');
+    }
+    wrap.appendChild(head); wrap.appendChild(qt); wrap.appendChild(opts); wrap.appendChild(explain);
+    mixedEl.appendChild(wrap);
+  });
+  var msg = 'Skor: ' + st.correct + ' dari ' + mx.ids.length + ' · terjawab ' + st.answered +
+    (st.wrongIds.length ? ' · salah ' + st.wrongIds.length : '');
+  if (st.complete){
+    if (st.wrongIds.length === 0){
+      msg += mx.mode === 'ulang-salah'
+        ? ' — semua yang tadi salah sekarang benar. Mantap!'
+        : ' — sempurna, kaidahnya sudah nempel.';
+    } else {
+      msg += ' — putaran selesai. Ketuk “Ulang yang salah” untuk mengulang ' +
+        st.wrongIds.length + ' soal itu saja, atau mulai sesi acak baru.';
+    }
+  }
+  mixedScoreEl.textContent = msg;
+  if (st.wrongIds.length){
+    mixedWrongEl.classList.add('show');
+    mixedWrongChipsEl.innerHTML = st.wrongIds.map(function(id){
+      return '<span>' + mixedById[id].mod + '</span>';
+    }).join('');
+  } else {
+    mixedWrongEl.classList.remove('show');
+    mixedWrongChipsEl.innerHTML = '';
+  }
+}
+mixedNewBtn.addEventListener('click', function(){
+  var mx = ensureMixedSession();
+  var st = mixedStats(mx);
+  if (st.answered > 0 && !st.complete && !confirmNewSession){
+    confirmNewSession = true;
+    confirmRetrySession = false;
+    renderMixedQuiz();
+    return;
+  }
+  startMixedSession('acak', drawMixedSessionIds());
+});
+mixedRetryBtn.addEventListener('click', function(){
+  var mx = ensureMixedSession();
+  var st = mixedStats(mx);
+  if (!st.wrongIds.length) return;
+  if (!st.complete && !confirmRetrySession){
+    confirmRetrySession = true;
+    confirmNewSession = false;
+    renderMixedQuiz();
+    return;
+  }
+  startMixedSession('ulang-salah', shuffleCopy(st.wrongIds));
+});
+quizRenderers.campuran = renderMixedQuiz;
+renderMixedQuiz();
+
 makeQuiz('tanda', punctData, document.getElementById('quiz-punct'), document.getElementById('score-punct'), document.getElementById('quiz-punct-reset'));
 var ejaanData = [
   {mod:'Lab ejaan · Kapital', q:'Penulisan jabatan dan lembaga yang tepat adalah…',
@@ -4272,6 +4793,7 @@ function applyAllState(){
   done = state.done;
   applyDone();
   Object.keys(quizRenderers).forEach(function(k){ quizRenderers[k](); });
+  applyGlossState();
   applyChecklist();
   applyAllFilters();
   showPage(state.lastPage || state.lastModule || 'beranda', { push:false, replace:true });

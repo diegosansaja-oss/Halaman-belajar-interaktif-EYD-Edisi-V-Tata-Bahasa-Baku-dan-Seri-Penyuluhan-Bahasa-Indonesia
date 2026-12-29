@@ -8,11 +8,12 @@ Halaman belajar interaktif berbahasa Indonesia berdasarkan EYD Edisi V, Tata Bah
 
 - 8 modul belajar, ditampilkan per halaman modul
 - 144 kartu laboratorium interaktif dan kartu bolak-balik
-- 85 soal latihan dengan penjelasan dan skor
+- 123 soal latihan dengan penjelasan dan skor, termasuk bank kuis campuran 48 soal dengan mode sesi 15 soal acak
 - 8 klinik sunting, satu pada tiap modul
 - Mode gelap dan terang
-- Glosarium 60 istilah
-- Daftar periksa menulis 28 poin
+- Glosarium 103 istilah dengan penanda modul asal dan saringan per modul
+- Daftar periksa menulis 30 poin
+- Peta cakupan per modul
 - Instruksi pemakaian di setiap bagian
 
 ## Kemajuan belajar
