@@ -216,6 +216,23 @@ code{font-family:ui-monospace,Menlo,monospace;background:var(--surface2);border:
 .lab-quiz>summary{font-weight:700}
 .lab-quiz .sub{color:var(--muted);font-size:.95rem}
 .lab-quiz .opts button{background:var(--surface)}
+/* subnavigasi di dalam modul + klinik sunting (Modul 1-2) */
+.subnav{display:flex;flex-wrap:wrap;gap:7px;align-items:center;margin-top:16px}
+.subnav .subnav-label{font-family:var(--font-playful);font-size:.95rem;font-weight:600;letter-spacing:.01em;color:var(--accent)}
+.subnav a{text-decoration:none;color:var(--ink);background:var(--surface2);border:1.5px solid var(--line);
+  border-radius:99px;padding:6px 14px;font-size:.88rem;font-weight:600;min-height:38px;display:inline-flex;align-items:center}
+.subnav a:hover{border-color:var(--teal2)}
+.subnav a:focus-visible{outline:2px solid var(--teal2);outline-offset:2px}
+.anchor-sec{scroll-margin-top:96px}
+.src-trace{margin-top:10px;color:var(--muted);font-size:.85rem}
+.src-trace b{color:var(--teal2)}
+.klinik{margin-top:26px;border-top:1.5px solid var(--line);padding-top:20px}
+.klinik h3{font-size:1.35rem}
+.klinik-original{margin-top:14px;background:var(--note);color:var(--note-ink);border-radius:14px;
+  padding:16px 18px;font-size:.98rem;transform:rotate(-.3deg)}
+.klinik-original .klinik-tag{font-family:var(--font-playful);font-size:.92rem;font-weight:600;letter-spacing:.01em;
+  display:block;margin-bottom:6px}
+.klinik .pair .why{line-height:1.7}
 .coverage{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:16px}
 @media(max-width:760px){.coverage{grid-template-columns:1fr}}
 .coverage>div{background:var(--surface);border:1.5px solid var(--line);border-radius:16px;padding:18px}
@@ -303,7 +320,7 @@ footer .hand{font-family:var(--font-playful);font-size:1.02rem;font-weight:600;l
   <span class="kicker">catatan belajar, bukan fotokopi buku</span>
   <h1>Belajar Bahasa Indonesia, <em>pelan-pelan tapi nempel</em></h1>
   <svg class="squiggle" width="220" height="10" viewBox="0 0 220 10" aria-hidden="true"><path d="M2 7 Q 30 1, 58 6 T 114 6 T 170 5 T 218 6" fill="none" stroke="var(--accent)" stroke-width="3" stroke-linecap="round"/></svg>
-  <p class="lede">Halaman ini adalah <strong>ringkasan dan redesain belajar</strong> dari tujuh PDF rujukan yang kamu kirim, total <strong>1.155 halaman</strong>. Isinya tidak dimuat kata demi kata. Materi dipadatkan menjadi <strong>delapan modul</strong> yang bisa dipelajari bertahap: enam modul dasar yang kini masing-masing dilengkapi <strong>laboratorium pendalaman berkartu interaktif</strong> untuk Modul 2 sampai 6, lalu <strong>Laboratorium Tanda Baca</strong> dan <strong>Pendalaman EYD</strong> untuk kaidah yang sering terlewat. Semuanya dilengkapi contoh yang tepat, contoh yang perlu diperbaiki, glosarium, latihan, dan daftar periksa menulis. Untuk kaidah yang meragukan, <strong>buku aslinya tetap rujukan terakhir</strong>.</p>
+  <p class="lede">Halaman ini adalah <strong>ringkasan dan redesain belajar</strong> dari tujuh PDF rujukan yang kamu kirim, total <strong>1.155 halaman</strong>. Isinya tidak dimuat kata demi kata. Materi dipadatkan menjadi <strong>delapan modul</strong> yang bisa dipelajari bertahap: enam modul dasar yang masing-masing dilengkapi <strong>laboratorium pendalaman berkartu interaktif</strong> untuk Modul 1 sampai 6 — Modul 1 dan 2 kini juga punya <strong>klinik sunting</strong> — lalu <strong>Laboratorium Tanda Baca</strong> dan <strong>Pendalaman EYD</strong> untuk kaidah yang sering terlewat. Semuanya dilengkapi contoh yang tepat, contoh yang perlu diperbaiki, glosarium, latihan, dan daftar periksa menulis. Untuk kaidah yang meragukan, <strong>buku aslinya tetap rujukan terakhir</strong>.</p>
 
   <div class="howto">
     <h2>Cara memakai halaman ini</h2>
@@ -313,7 +330,7 @@ footer .hand{font-family:var(--font-playful);font-size:1.02rem;font-weight:600;l
       <li><strong>Boleh lanjut kapan pun</strong> — tidak harus menyelesaikan modul dulu. “Tandai selesai” hanya catatan kemajuan.</li>
       <li>Kuis, glosarium, daftar periksa, dan kawan-kawannya ada di menu <strong>Latihan &amp; alat</strong>. Kemajuan dan halaman terakhirmu tersimpan otomatis di browser ini.</li>
     </ol>
-    <div class="stat-row" aria-label="Isi halaman"><span><b>8</b> modul</span><span><b>75</b> kartu laboratorium</span><span><b>45</b> soal latihan</span><span><b>60</b> istilah glosarium</span><span><b>28</b> poin daftar periksa</span></div>
+    <div class="stat-row" aria-label="Isi halaman"><span><b>8</b> modul</span><span><b>91</b> kartu laboratorium</span><span><b>55</b> soal latihan</span><span><b>2</b> klinik sunting</span><span><b>60</b> istilah glosarium</span><span><b>28</b> poin daftar periksa</span></div>
     <p class="rule"><strong>Aturan main soal ejaan:</strong> bila ada perbedaan kaidah ejaan antar-sumber, <strong>EYD Edisi V yang menang</strong>. Buku Seri Penyuluhan dan Tata Bahasa Baku dipakai untuk penjelasan dan pendalaman, bukan untuk mengalahkan EYD V.</p>
     <p class="start-row"><a class="btn-start" href="#modul-1">Mulai dari Modul 1 →</a><span>atau lompat ke modul mana pun lewat nomor 1–8 di menu atas. Urutannya bebas.</span></p>
   </div>
@@ -383,8 +400,12 @@ footer .hand{font-family:var(--font-playful);font-size:1.02rem;font-weight:600;l
   </div>
   <p class="goal"><b>Tujuan:</b> kamu bisa memutuskan kapan kata ditulis serangkai atau terpisah, dan menempatkan tanda baca tanpa menebak-nebak.</p>
   <p class="instruksi"><span class="tag">instruksi →</span>Buka lipatan satu per satu; mulai dari beda <em>di-</em> awalan dan <em>di</em> kata depan.</p>
+  <nav class="subnav" aria-label="Bagian Modul 1">
+    <span class="subnav-label">di modul ini:</span>
+    <a href="#inti-1">Inti</a><a href="#pendalaman-1">Pendalaman</a><a href="#klinik-1">Klinik sunting</a><a href="#latihan-1">Latihan</a>
+  </nav>
 
-  <div class="materi">
+  <div class="materi anchor-sec" id="inti-1">
     <details open>
       <summary><em>Di-</em> awalan vs <em>di</em> kata depan</summary>
       <div class="body">
@@ -453,6 +474,152 @@ footer .hand{font-family:var(--font-playful);font-size:1.02rem;font-weight:600;l
     </div>
   </div>
 
+  <div class="lab-head anchor-sec" id="pendalaman-1">
+    <h3>Pendalaman: Laboratorium Ejaan</h3>
+    <p class="src">Sumber pendalaman: EYD Edisi V Bab I–II dan IV; Seri Penyuluhan: Ejaan Bab II–III dan V. Bila berbeda, EYD Edisi V yang menang.</p>
+    <p class="instruksi"><span class="tag">instruksi →</span>Saring dan buka kartu; pada kartu bolak-balik, pilih contoh yang tepat dulu.</p>
+  </div>
+  <div class="filter-row" data-grid="lab-grid-1" role="group" aria-label="Saring kartu Laboratorium Ejaan">
+    <button type="button" data-filter="semua" aria-pressed="true">Semua (8)</button>
+    <button type="button" data-filter="kapital" aria-pressed="false">Huruf kapital</button>
+    <button type="button" data-filter="miring" aria-pressed="false">Miring dan tebal</button>
+    <button type="button" data-filter="partikel" aria-pressed="false">Kata depan dan partikel</button>
+    <button type="button" data-filter="bilangan" aria-pressed="false">Bilangan dan singkatan</button>
+    <button type="button" data-filter="serapan" aria-pressed="false">Kata serapan</button>
+  </div>
+  <div class="lab-grid" id="lab-grid-1">
+    <details class="lab-card" data-group="kapital">
+      <summary><span class="sign">Kapital</span><span>Jabatan, gelar, dan lembaga: kapital karena nama, bukan karena hormat</span></summary>
+      <div class="body">
+        <p><strong>Kaidah inti:</strong> huruf kapital dipakai pada unsur nama gelar/jabatan yang diikuti nama orang, yang dipakai sebagai pengganti nama orang/instansi/tempat, dan yang dipakai sebagai sapaan. Nama lembaga, badan, dan organisasi juga berkapital pada tiap unsurnya kecuali kata tugas.</p>
+        <p class="bedakan"><b>Cara membedakan →</b> Tanya: jabatan itu menunjuk orang tertentu atau jenis jabatan secara umum? <em>Rektor Universitas Nusantara</em> dan sapaan <em>“Silakan duduk, Prof.”</em> berkapital; <em>para rektor dan dekan</em> sebagai jenis jabatan huruf kecil. Gelar akademik sesudah nama juga berkapital: <em>Rani, Magister Sains</em>.</p>
+        <div class="mini">
+          <div class="ok"><span class="lbl">✓ Tepat</span>Acara dibuka <b>Rektor Universitas Nusantara</b>; para <b>dekan</b> dan <b>ketua jurusan</b> ikut hadir.</div>
+          <div class="no"><span class="lbl">✗ Perlu diperbaiki</span>Acara dibuka <b>rektor universitas nusantara</b>; para <b>Dekan</b> dan <b>Ketua Jurusan</b> ikut hadir.</div>
+          <p class="why">Kenapa: jabatan yang diikuti nama instansi adalah nama tertentu sehingga berkapital, sedangkan <em>dekan</em> dan <em>ketua jurusan</em> di sini jenis jabatan umum sehingga huruf kecil.</p>
+        </div>
+        <p class="src-trace"><b>Jejak:</b> EYD Edisi V Bab I F butir 8–10 dan 20; Seri Penyuluhan: Ejaan 2.3, hlm. 15–25.</p>
+      </div>
+    </details>
+    <details class="lab-card" data-group="kapital">
+      <summary><span class="sign">Geografi</span><span>Nama geografi berkapital, nama jenis dan unsur umum tidak</span></summary>
+      <div class="body">
+        <p><strong>Kaidah inti:</strong> nama geografi berkapital, termasuk unsur jenisnya bila menjadi bagian nama itu: <code>Pulau Miangas</code>, <code>Danau Toba</code>, <code>Jalan Polonia</code>. Unsur geografi yang tidak diikuti nama diri huruf kecil: <em>berlayar ke teluk</em>, <em>mandi di sungai</em>.</p>
+        <p class="bedakan"><b>Cara membedakan →</b> Bila nama geografi sudah menjadi nama jenis atau asal yang disejajarkan dengan jenis lain, hurufnya kecil: <em>jeruk bali, gula jawa, kunci inggris</em>. Tetapi asal daerah yang masih menunjuk daerahnya berkapital: <em>batik Cirebon, kopi Gayo, satai Madura</em>.</p>
+        <div class="mini">
+          <div class="ok"><span class="lbl">✓ Tepat</span>Kapal itu berlayar ke <b>teluk</b>, lalu singgah di <b>Pulau Miangas</b>; oleh-olehnya <b>kopi Gayo</b> dan <b>jeruk bali</b>.</div>
+          <div class="no"><span class="lbl">✗ Perlu diperbaiki</span>Kapal itu berlayar ke <b>Teluk</b>, lalu singgah di <b>pulau Miangas</b>; oleh-olehnya <b>kopi gayo</b> dan <b>Jeruk Bali</b>.</div>
+          <p class="why">Kenapa: <em>teluk</em> tanpa nama diri huruf kecil, <em>Pulau</em> bagian nama geografi berkapital, <em>Gayo</em> asal daerah berkapital, dan <em>jeruk bali</em> nama jenis huruf kecil.</p>
+        </div>
+        <p class="src-trace"><b>Jejak:</b> EYD Edisi V Bab I F butir 16–19; Seri Penyuluhan: Ejaan 2.3, hlm. 21–24.</p>
+      </div>
+    </details>
+    <details class="lab-card" data-group="miring">
+      <summary><span class="sign">Miring</span><span>Huruf miring untuk judul dan kata asing, tebal bukan penekanan bebas</span></summary>
+      <div class="body">
+        <p><strong>Kaidah inti:</strong> huruf miring menuliskan judul buku, film, album, acara televisi, siniar, lakon, dan nama media massa yang dikutip; menegaskan huruf/kata yang dibahas; serta kata atau ungkapan bahasa daerah/asing yang belum terserap, termasuk nama ilmiah.</p>
+        <p class="bedakan"><b>Cara membedakan →</b> Huruf tebal hanya menegaskan bagian yang sudah miring dan menandai bagian karangan seperti bab/subbab. Jadi kata biasa yang ingin ditekankan di tengah kalimat tidak ditebalkan dan tidak dipetik; bila yang dibahas katanya sendiri, kata itu dimiringkan. Nama diri asing tidak dimiringkan.</p>
+        <div class="mini">
+          <div class="ok"><span class="lbl">✓ Tepat</span>Ia menonton film <em>Habibie dan Ainun</em>, lalu membahas kata <em>tetapi</em> dan istilah <em>force majeure</em> dalam laporannya.</div>
+          <div class="no"><span class="lbl">✗ Perlu diperbaiki</span>Ia menonton film “Habibie dan Ainun”, lalu membahas kata “tetapi” dan istilah <b>force majeure</b> dalam laporannya.</div>
+          <p class="why">Kenapa: judul film dan ungkapan asing yang belum terserap dimiringkan; kata yang dibahas juga dimiringkan, bukan dipetik atau ditebalkan.</p>
+        </div>
+        <p class="src-trace"><b>Jejak:</b> EYD Edisi V Bab I G–H; Seri Penyuluhan: Ejaan 2.4–2.5, hlm. 26–27.</p>
+      </div>
+    </details>
+    <details class="lab-card" data-group="partikel">
+      <summary><span class="sign">di ke dari</span><span>Kata depan di/ke/dari terpisah, termasuk ke luar versus keluar</span></summary>
+      <div class="body">
+        <p><strong>Kaidah inti:</strong> kata depan <em>di, ke,</em> dan <em>dari</em> ditulis terpisah dari kata sesudahnya. Awalan <em>di-</em> pada kata kerja pasif serangkai.</p>
+        <p class="bedakan"><b>Cara membedakan →</b> Kata depan bisa dipasangkan bertiga: <em>di luar negeri, ke luar negeri, dari luar negeri</em> — jadi <em>ke luar</em> terpisah. Sebaliknya <em>keluar</em> yang berlawanan dengan <em>masuk</em> adalah kata kerja sehingga serangkai. Begitu pula <em>ke samping</em> terpisah, tetapi <em>mengesampingkan</em> serangkai karena sudah menjadi kata kerja berimbuhan.</p>
+        <div class="mini">
+          <div class="ok"><span class="lbl">✓ Tepat</span>Ia berangkat <b>ke luar kota</b> dari kampus, lalu <b>keluar</b> lewat pintu samping dan <b>mengesampingkan</b> urusan lain.</div>
+          <div class="no"><span class="lbl">✗ Perlu diperbaiki</span>Ia berangkat <b>keluar kota</b> dari kampus, lalu <b>ke luar</b> lewat pintu samping dan <b>mengke sampingkan</b> urusan lain.</div>
+          <p class="why">Kenapa: <em>ke luar kota</em> kelompok kata depan, <em>keluar</em> lawan <em>masuk</em>, dan <em>mengesampingkan</em> kata kerja berimbuhan yang serangkai.</p>
+        </div>
+        <p class="src-trace"><b>Jejak:</b> EYD Edisi V Bab II D; Seri Penyuluhan: Ejaan 3.2, hlm. 40–42.</p>
+      </div>
+    </details>
+    <details class="lab-card" data-group="partikel">
+      <summary><span class="sign">pun per</span><span>Partikel pun dan per: terpisah, kecuali kata penghubung yang membeku</span></summary>
+      <div class="body">
+        <p><strong>Kaidah inti:</strong> partikel <em>pun</em> ditulis terpisah dari kata sebelumnya. Bentuk <em>pun</em> yang menjadi bagian kata penghubung ditulis serangkai: <code>meskipun, walaupun, adapun, bagaimanapun, sekalipun</code>. Partikel <em>per</em> yang berarti demi, tiap, mulai, atau melalui ditulis terpisah dari kata sesudahnya.</p>
+        <p class="bedakan"><b>Cara membedakan →</b> <em>Sekalipun</em> serangkai bila berarti meskipun; <em>sekali pun</em> terpisah bila berarti satu kali pun. <em>Per</em> diuji maknanya: <em>satu per satu, Rp50.000,00 per meter, per 1 Januari, per telepon</em> semuanya terpisah.</p>
+        <div class="mini">
+          <div class="ok"><span class="lbl">✓ Tepat</span><b>Sekalipun</b> sibuk, ia belum <b>sekali pun</b> terlambat; peserta masuk <b>satu per satu</b> dan membayar <b>per orang</b>.</div>
+          <div class="no"><span class="lbl">✗ Perlu diperbaiki</span><b>Sekali pun</b> sibuk, ia belum <b>sekalipun</b> terlambat; peserta masuk <b>satu persatu</b> dan membayar <b>perorang</b>.</div>
+          <p class="why">Kenapa: <em>sekalipun</em> penghubung serangkai, <em>sekali pun</em> partikel terpisah, dan <em>per</em> bermakna tiap selalu terpisah.</p>
+        </div>
+        <p class="src-trace"><b>Jejak:</b> EYD Edisi V Bab II E butir 2–4; Seri Penyuluhan: Ejaan 3.3, hlm. 42–43.</p>
+      </div>
+    </details>
+    <details class="lab-card" data-group="bilangan">
+      <summary><span class="sign">Bilangan</span><span>Angka atau huruf: satu kata, perincian, ukuran, dan awal kalimat</span></summary>
+      <div class="body">
+        <p><strong>Kaidah inti:</strong> bilangan dalam teks yang dapat dinyatakan dengan satu kata ditulis dengan huruf, kecuali bila dipakai berurutan dalam perincian. Angka dipakai untuk ukuran, nilai uang, dan persentase.</p>
+        <p class="bedakan"><b>Cara membedakan →</b> <em>Dua kali</em> dan <em>seribu buku</em> dengan huruf; <em>72 anggota: 52 setuju, 15 menolak, 5 abstain</em> dengan angka karena berurutan; <em>5 kilogram</em> dan <em>Rp5.000,00</em> dengan angka karena ukuran/nilai. Angka multi-kata tidak mengawali kalimat: dahului <em>sebanyak/sejumlah/sebesar</em> atau ubah susunannya. Bilangan besar boleh sebagian huruf: <em>90 juta rupiah</em>.</p>
+        <div class="mini">
+          <div class="ok"><span class="lbl">✓ Tepat</span>Ia sudah <b>dua kali</b> datang. <b>Sebanyak 2.500 peserta</b> hadir dan masing-masing menerima <b>5 kilogram</b> beras.</div>
+          <div class="no"><span class="lbl">✗ Perlu diperbaiki</span>Ia sudah <b>2 kali</b> datang. <b>2.500 peserta</b> hadir dan masing-masing menerima <b>lima kilogram</b> beras.</div>
+          <p class="why">Kenapa: <em>dua</em> satu kata ditulis huruf, awal kalimat tidak dimulai angka multi-kata, dan ukuran berat memakai angka.</p>
+        </div>
+        <p class="src-trace"><b>Jejak:</b> EYD Edisi V Bab II G butir 2–5; Seri Penyuluhan: Ejaan 3.5, hlm. 57–62.</p>
+      </div>
+    </details>
+    <details class="lab-card" data-group="bilangan">
+      <summary><span class="sign">Singkatan</span><span>Singkatan gelar bertitik, singkatan huruf awal dan akronim tidak</span></summary>
+      <div class="body">
+        <p><strong>Kaidah inti:</strong> singkatan nama orang, gelar, sapaan, atau pangkat diikuti tanda titik pada tiap unsurnya. Singkatan dari huruf awal tiap kata ditulis kapital tanpa titik. Akronim nama diri berawal kapital, akronim bukan nama diri huruf kecil.</p>
+        <p class="bedakan"><b>Cara membedakan →</b> <em>Dr., Prof., Sdr., M.Si., S.E.</em> bertitik; <em>KTP, NKRI, PT, SD</em> tanpa titik; <em>Bappenas</em> nama diri, <em>puskesmas</em> dan <em>pemilu</em> bukan nama diri. Singkatan umum dokumen juga bertitik: <em>dll., dst., hlm.</em></p>
+        <div class="mini">
+          <div class="ok"><span class="lbl">✓ Tepat</span>Berkas <b>Sdr.</b> Rani, <b>M.Si.</b>, diteruskan ke <b>puskesmas</b> bersama fotokopi <b>KTP</b>, <b>dll.</b></div>
+          <div class="no"><span class="lbl">✗ Perlu diperbaiki</span>Berkas <b>Sdr</b> Rani, <b>MSi</b>, diteruskan ke <b>Puskesmas</b> bersama fotokopi <b>K.T.P.</b>, <b>dll</b></div>
+          <p class="why">Kenapa: sapaan dan gelar bertitik pada tiap unsur, akronim bukan nama diri huruf kecil, singkatan huruf awal tanpa titik, dan singkatan umum bertitik.</p>
+        </div>
+        <p class="src-trace"><b>Jejak:</b> EYD Edisi V Bab I F butir 22 dan Bab II F butir 1, 3–4, 6–7; Seri Penyuluhan: Ejaan 3.4, hlm. 43–56.</p>
+      </div>
+    </details>
+    <details class="lab-card" data-group="serapan">
+      <summary><span class="sign">Serapan</span><span>Kata serapan disesuaikan ejaannya, yang belum terserap dimiringkan</span></summary>
+      <div class="body">
+        <p><strong>Kaidah inti:</strong> unsur yang belum diserap ditulis mengikuti cara asing dan umumnya dimiringkan. Unsur yang sudah diserap disesuaikan penulisan dan pelafalannya dengan kaidah bahasa Indonesia, diupayakan masih dapat dibandingkan dengan bentuk asalnya.</p>
+        <p class="bedakan"><b>Cara membedakan →</b> Pola yang sering ditemui: <em>system</em> menjadi <code>sistem</code>, <em>analysis</em> menjadi <code>analisis</code>, <em>description</em> menjadi <code>deskripsi</code> (bukan <em>diskripsi</em>), <em>frequency</em> menjadi <code>frekuensi</code>, <em>ticket</em> menjadi <code>tiket</code>, <em>technique</em> menjadi <code>teknik</code>. Untuk kata yang meragukan, cek kamus dan Bab IV EYD V.</p>
+        <div class="mini">
+          <div class="ok"><span class="lbl">✓ Tepat</span><b>Deskripsi</b> sistem itu menunjukkan <b>frekuensi</b> gangguan dan <b>teknik</b> perbaikannya.</div>
+          <div class="no"><span class="lbl">✗ Perlu diperbaiki</span><b>Diskripsi</b> system itu menunjukkan <b>frequensi</b> gangguan dan <b>technic</b> perbaikannya.</div>
+          <p class="why">Kenapa: kata yang sudah terserap mengikuti ejaan Indonesia dan masih mirip asalnya: <em>deskripsi, sistem, frekuensi, teknik</em>.</p>
+        </div>
+        <p class="src-trace"><b>Jejak:</b> EYD Edisi V Bab IV A; Seri Penyuluhan: Ejaan Bab V, hlm. 99–102.</p>
+      </div>
+    </details>
+  </div>
+
+  <div class="klinik anchor-sec" id="klinik-1">
+    <h3>Klinik sunting: poster pengumuman yang ejaannya kacau</h3>
+    <p class="instruksi"><span class="tag">instruksi →</span>Baca poster aslinya, tebak perbaikannya, lalu pilih versi suntingan yang tepat. Kartunya berbalik menunjukkan alasannya satu per satu.</p>
+    <div class="klinik-original">
+      <span class="klinik-tag">poster aslinya — jangan ditiru</span>
+      <p>PENGUMUMAN! Besok para Mahasiswa di undang ke aula kampus untuk mengikuti seminar “Bahasa dan Media”. Acara di mulai pukul 9 pagi dan di buka oleh rektor universitas nusantara, Dr. Sari Wulandari, M. Si. Peserta diharap membawa 2 (dua) berkas yaitu ktp dan kartu mahasiswa. Siapapun boleh ikut meski pun belum mendaftar. Biaya pendaftaran Rp50.000 perorang, dibayar per-transfer. Info: hubungi panitia di sekretariat Gedung B lantai 2.</p>
+    </div>
+    <div class="pair">
+      <div class="ok"><span class="lbl">✓ Tepat</span>Pengumuman! Besok para mahasiswa diundang ke aula kampus untuk mengikuti seminar “Bahasa dan Media”. Acara dimulai pukul 09.00 dan dibuka oleh Rektor Universitas Nusantara, Dr. Sari Wulandari, M.Si. Peserta diharap membawa dua berkas, yaitu KTP dan kartu mahasiswa. Siapa pun boleh ikut meskipun belum mendaftar. Biaya pendaftaran Rp50.000,00 per orang, dibayar per transfer. Info: hubungi panitia di sekretariat Gedung B lantai 2.</div>
+      <div class="no"><span class="lbl">✗ Perlu diperbaiki</span>Pengumuman! Besok para Mahasiswa diundang ke Aula Kampus untuk mengikuti seminar “Bahasa dan Media”. Acara dimulai pukul 9 pagi dan dibuka oleh rektor Universitas Nusantara, Dr Sari Wulandari, MSi. Peserta diharap membawa 2 berkas, yaitu ktp dan kartu mahasiswa. Siapapun boleh ikut meskipun belum mendaftar. Biaya pendaftaran Rp50.000 perorang, dibayar per transfer. Info: hubungi panitia di Sekretariat Gedung B Lantai 2.</div>
+      <p class="why">Kenapa, satu per satu: (1) <em>para mahasiswa</em> huruf kecil karena jenis umum, <em>aula kampus</em> bukan nama diri. (2) <em>diundang, dimulai, dibuka</em> serangkai karena awalan <em>di-</em> pasif. (3) <em>Rektor Universitas Nusantara</em> berkapital karena jabatan diikuti nama instansi. (4) <em>Dr.</em> dan <em>M.Si.</em> bertitik pada tiap unsur singkatan gelar. (5) <em>dua berkas</em> dengan huruf karena bilangan satu kata; <em>KTP</em> singkatan huruf awal tanpa titik. (6) <em>siapa pun</em> terpisah, <em>meskipun</em> serangkai. (7) <em>per orang</em> dan <em>per transfer</em> terpisah karena <em>per</em> bermakna tiap dan melalui. (8) <em>sekretariat</em> huruf kecil karena bukan nama diri, <em>Gedung B</em> berkapital sebagai nama gedung.</p>
+    </div>
+  </div>
+
+  <details class="lab-quiz anchor-sec" id="latihan-1">
+    <summary>Latihan khusus: ejaan dan tanda baca (5 soal) — ketuk untuk membuka</summary>
+    <div class="lab-quiz-body">
+      <p class="sub"><strong>Instruksi:</strong> ketuk satu jawaban; penjelasan langsung muncul, jawaban tidak bisa diubah, skor tersimpan otomatis.</p>
+      <div id="quiz-ejaan"></div>
+      <div class="quiz-foot">
+        <p class="score" id="score-ejaan">Skor: 0 dari 5 · terjawab 0</p>
+        <button class="btn-ghost" id="quiz-ejaan-reset" type="button">Ulangi latihan</button>
+      </div>
+    </div>
+  </details>
+
   <div class="mod-foot">
     <button class="btn-done" data-done="1" aria-pressed="false">Tandai selesai</button>
     <a class="next-link" href="#modul-2">Modul berikutnya: Bentuk dan pilihan kata →</a>
@@ -467,8 +634,12 @@ footer .hand{font-family:var(--font-playful);font-size:1.02rem;font-weight:600;l
   </div>
   <p class="goal"><b>Tujuan:</b> kamu memilih bentuk kata yang baku dan hemat, tanpa pengulangan makna yang tidak perlu.</p>
   <p class="instruksi"><span class="tag">instruksi →</span>Mulai dari lipatan kehematan dan bentuk baku; temukan kata berlebih atau tidak baku pada contohnya.</p>
+  <nav class="subnav" aria-label="Bagian Modul 2">
+    <span class="subnav-label">di modul ini:</span>
+    <a href="#inti-2">Inti</a><a href="#lab-2">Pendalaman</a><a href="#klinik-2">Klinik sunting</a><a href="#latihan-2">Latihan</a>
+  </nav>
 
-  <div class="materi">
+  <div class="materi anchor-sec" id="inti-2">
     <details open>
       <summary>Kehematan: jangan menyatakan jamak dua kali</summary>
       <div class="body">
@@ -539,11 +710,12 @@ footer .hand{font-family:var(--font-playful);font-size:1.02rem;font-weight:600;l
     <p class="instruksi"><span class="tag">instruksi →</span>Saring dan buka kartu; pada kartu bolak-balik, pilih contoh yang tepat dulu.</p>
   </div>
   <div class="filter-row" data-grid="lab-grid-2" role="group" aria-label="Saring kartu Laboratorium Bentuk dan Pilihan Kata">
-    <button type="button" data-filter="semua" aria-pressed="true">Semua (12)</button>
+    <button type="button" data-filter="semua" aria-pressed="true">Semua (20)</button>
     <button type="button" data-filter="imbuhan" aria-pressed="false">Imbuhan</button>
     <button type="button" data-filter="bentuk" aria-pressed="false">Bentuk kata</button>
     <button type="button" data-filter="makna" aria-pressed="false">Makna</button>
     <button type="button" data-filter="cermat" aria-pressed="false">Kecermatan dan keserasian</button>
+    <button type="button" data-filter="register" aria-pressed="false">Register</button>
   </div>
   <div class="lab-grid" id="lab-grid-2">
     <details class="lab-card" data-group="imbuhan">
@@ -690,14 +862,133 @@ footer .hand{font-family:var(--font-playful);font-size:1.02rem;font-weight:600;l
         </div>
       </div>
     </details>
+    <details class="lab-card" data-group="imbuhan">
+      <summary><span class="sign">kompleks</span><span>Imbuhan kompleks dan pertalian bentuk: pengembangan vs perkembangan</span></summary>
+      <div class="body">
+        <p><strong>Fungsi inti:</strong> Bentuk berimbuhan yang panjang tetap dapat dilacak pertaliannya. <code>peng-…-an</code> bertalian dengan <code>meng-…-kan</code> dan menyatakan proses perbuatan; <code>per-…-an</code> bertalian dengan <code>ber-</code> dan menyatakan hal atau ihwal.</p>
+        <p class="bedakan"><b>Cara membedakan →</b> Lacak kata kerjanya: <em>mengembangkan → pengembangan</em> (proses mengembangkan), tetapi <em>berkembang → perkembangan</em> (hal berkembang). Pasangan yang sama: <em>memukimkan → pemukiman</em> (proses memukimkan), <em>bermukim → permukiman</em> (daerah tempat bermukim). Rantai yang lebih panjang pun teratur: <em>daya → berdaya → memberdayakan → pemberdayaan</em>.</p>
+        <div class="mini">
+          <div class="ok"><span class="lbl">✓ Tepat</span><b>Pengembangan</b> aplikasi itu cepat; <b>perkembangan</b> penggunanya juga pesat. Warga tinggal di <b>permukiman</b> baru.</div>
+          <div class="no"><span class="lbl">✗ Perlu diperbaiki</span><b>Perkembangan</b> aplikasi itu (maksudnya proses mengembangkan) cepat; <b>pengembangan</b> penggunanya juga pesat. Warga tinggal di <b>pemukiman</b> baru.</div>
+          <p class="why">Kenapa: <em>pengembangan</em> proses perbuatan mengembangkan, <em>perkembangan</em> hal berkembang, dan <em>permukiman</em> daerah tempat bermukim.</p>
+        </div>
+        <p class="src-trace"><b>Jejak:</b> Seri Penyuluhan: Bentuk dan Pilihan Kata 2.1.1.6, hlm. 20–21 dan 2.1.4, hlm. 27.</p>
+      </div>
+    </details>
+    <details class="lab-card" data-group="imbuhan">
+      <summary><span class="sign">di-…-kan</span><span>Gabungan imbuhan: ditemukan, ditunjukkan, pendidikan</span></summary>
+      <div class="body">
+        <p><strong>Fungsi inti:</strong> Gabungan imbuhan ditambahkan pada awal dan akhir kata sekaligus: <code>meng-…-kan, meng-…-i, peng-…-an, ke-…-an, se-…-nya, per-…-an, memper-…-kan</code>. Bentuknya mengikuti kata dasarnya, bukan bentuk percakapan.</p>
+        <p class="bedakan"><b>Cara membedakan →</b> Kata dasar <em>temu</em> menjadi <em>ditemukan</em>, bukan <em>diketemukan</em>. Bila kata dasar berakhir <em>k</em> dan akhirannya <em>-kan</em>, huruf <em>k</em> menjadi dua: <em>ditunjukkan, mengontrakkan</em>. Tetapi <code>peng-…-an</code> dan <code>ke-…-an</code> hanya satu <em>k</em>: <em>pendidikan, penunjukan, kenaikan</em>.</p>
+        <div class="mini">
+          <div class="ok"><span class="lbl">✓ Tepat</span>Berkas itu <b>ditemukan</b> dan <b>ditunjukkan</b> kepada panitia; <b>pendidikan</b> peserta dicatat terpisah.</div>
+          <div class="no"><span class="lbl">✗ Perlu diperbaiki</span>Berkas itu <b>diketemukan</b> dan <b>ditunjukan</b> kepada panitia; <b>pendidikkan</b> peserta dicatat terpisah.</div>
+          <p class="why">Kenapa: dasarnya <em>temu</em> dan <em>tunjuk</em>; <em>di-…-kan</em> pada dasar berakhir <em>k</em> menghasilkan dua <em>k</em>, sedangkan <em>peng-…-an</em> pada <em>didik</em> tetap satu <em>k</em>.</p>
+        </div>
+        <p class="src-trace"><b>Jejak:</b> Seri Penyuluhan: Bentuk dan Pilihan Kata 2.1, hlm. 6–7 dan 2.1.4, hlm. 25–27.</p>
+      </div>
+    </details>
+    <details class="lab-card" data-group="imbuhan">
+      <summary><span class="sign">memper-</span><span>memper-…-kan, ke-…-an, se-…-nya: membaca makna dari rangkaiannya</span></summary>
+      <div class="body">
+        <p><strong>Fungsi inti:</strong> <code>memper-…-kan</code> membentuk verba seperti <em>memperkenalkan, mempersatukan, mempersilakan</em>. <code>ke-…-an</code> membentuk nomina abstrak keadaan atau hal: <em>kemajuan, kepandaian, ketimpangan</em>. <code>se-…-nya</code> membentuk ungkapan seperti <em>sebaiknya, seandainya, selamanya</em>.</p>
+        <p class="bedakan"><b>Cara membedakan →</b> Jangan menumpuk imbuhan yang maknanya sudah terkandung: <em>mempersilakan</em> sudah sopan dan lengkap, tidak perlu <em>dipersilakan untuk</em> yang berbelit dalam pengumuman singkat. Bedakan pula proses dan keadaan: <em>pengenalan</em> proses mengenalkan, <em>keakraban</em> keadaan akrab.</p>
+        <div class="mini">
+          <div class="ok"><span class="lbl">✓ Tepat</span>Panitia <b>memperkenalkan</b> narasumber; <b>sebaiknya</b> peserta mencatat <b>kemajuan</b> penelitiannya.</div>
+          <div class="no"><span class="lbl">✗ Perlu diperbaiki</span>Panitia <b>mengenalkan</b> narasumber (maksudnya memperkenalkan kepada hadirin); <b>sebaik-baiknya</b> peserta mencatat <b>pengajuan</b> penelitiannya.</div>
+          <p class="why">Kenapa: <em>memperkenalkan</em> berarti mengenalkan seseorang kepada pihak lain, <em>sebaiknya</em> ungkapan anjuran, dan <em>kemajuan</em> keadaan maju.</p>
+        </div>
+        <p class="src-trace"><b>Jejak:</b> Seri Penyuluhan: Bentuk dan Pilihan Kata 2.1, hlm. 7.</p>
+      </div>
+    </details>
+    <details class="lab-card" data-group="imbuhan">
+      <summary><span class="sign">-kan / -i</span><span>-kan dan -i lanjutan: benda yang dipindahkan vs sasaran yang dikenai</span></summary>
+      <div class="body">
+        <p><strong>Fungsi inti:</strong> Pada pasangan <code>-kan</code> dan <code>-i</code>, objek kalimatnya bergeser. <em>-kan</em> menonjolkan benda atau hal yang dipindahkan/dikenakan; <em>-i</em> menonjolkan orang, tempat, atau sasaran yang dikenai perbuatan.</p>
+        <p class="bedakan"><b>Cara membedakan →</b> Uji tukar objek: <em>menanamkan bunga di halaman</em> (objek: bunga) berpasangan dengan <em>menanami halaman dengan bunga</em> (objek: halaman). <em>Mendudukkan tamu di kursi</em> berbeda dari <em>menduduki kursi</em>; <em>membacakan cerita kepada anak</em> berbeda dari <em>membacai naskah</em> (membaca berulang atau dengan saksama).</p>
+        <div class="mini">
+          <div class="ok"><span class="lbl">✓ Tepat</span>Relawan <b>menanami halaman</b> dengan bunga, lalu <b>membacakan cerita kepada</b> anak-anak.</div>
+          <div class="no"><span class="lbl">✗ Perlu diperbaiki</span>Relawan <b>menanamkan halaman</b> dengan bunga, lalu <b>membacai cerita kepada</b> anak-anak.</div>
+          <p class="why">Kenapa: halaman adalah tempat yang dikenai sehingga memakai <em>-i</em>; cerita adalah hal yang dibacakan kepada anak sehingga memakai <em>-kan</em>.</p>
+        </div>
+        <p class="src-trace"><b>Jejak:</b> Seri Penyuluhan: Bentuk dan Pilihan Kata 2.1, hlm. 7 (gabungan <em>meng-…-kan</em> dan <em>meng-…-i</em>).</p>
+      </div>
+    </details>
+    <details class="lab-card" data-group="bentuk">
+      <summary><span class="sign">baku</span><span>Bentuk baku untuk ragam resmi: aktivitas, analisis, izin, risiko</span></summary>
+      <div class="body">
+        <p><strong>Fungsi inti:</strong> Dalam situasi resmi, kata yang dipilih adalah bentuk bakunya, meliputi bentuk kata, pilihan kata, ejaan, dan susunan kalimat. Kebakuan juga berarti sesuai kaidah EYD Edisi V.</p>
+        <p class="bedakan"><b>Cara membedakan →</b> Pasangan yang sering tertukar dalam tugas dan pengumuman: <code>aktivitas</code> bukan <em>aktifitas</em>, <code>analisis</code> bukan <em>analisa</em>, <code>izin</code> bukan <em>ijin</em>, <code>jadwal</code> bukan <em>jadual</em>, <code>risiko</code> bukan <em>resiko</em>, <code>sistem</code> bukan <em>sistim</em>, <code>teknik</code> bukan <em>tehnik</em>, <code>kuesioner</code> bukan <em>questioner</em>.</p>
+        <div class="mini">
+          <div class="ok"><span class="lbl">✓ Tepat</span><b>Aktivitas</b> analisis itu mengikuti <b>jadwal</b> dan <b>izin</b> resmi; <b>risiko</b> sistem dicatat sejak awal.</div>
+          <div class="no"><span class="lbl">✗ Perlu diperbaiki</span><b>Aktifitas</b> analisa itu mengikuti <b>jadual</b> dan <b>ijin</b> resmi; <b>resiko</b> sistim dicatat sejak awal.</div>
+          <p class="why">Kenapa: ragam resmi memakai bentuk baku <em>aktivitas, analisis, jadwal, izin, risiko,</em> dan <em>sistem</em>.</p>
+        </div>
+        <p class="src-trace"><b>Jejak:</b> Seri Penyuluhan: Bentuk dan Pilihan Kata 3.3.2.1, hlm. 54–55 dan 3.4, hlm. 58.</p>
+      </div>
+    </details>
+    <details class="lab-card" data-group="cermat">
+      <summary><span class="sign">mubazir</span><span>Pleonasme lanjutan: penanda yang dobel diam-diam</span></summary>
+      <div class="body">
+        <p><strong>Fungsi inti:</strong> Kecermatan menuntut ekonomi bahasa: kata yang kehadirannya tidak diperlukan adalah kata mubazir. Penyebabnya antara lain makna jamak ganda, sinonim ganda, makna saling ganda, dan kata yang tidak sesuai konteks.</p>
+        <p class="bedakan"><b>Cara membedakan →</b> Uji hapus: <em>sangat … sekali</em> pilih satu, <em>hanya … saja</em> pilih satu, <em>adalah merupakan</em> pilih satu, <em>para hadirin</em> cukup <em>hadirin</em>. Perincian yang dibuka <em>misalnya</em> tidak ditutup <em>dan sebagainya</em>; pilih salah satu penanda.</p>
+        <div class="mini">
+          <div class="ok"><span class="lbl">✓ Tepat</span><b>Hadirin</b> hanya membawa satu berkas; contohnya, misalnya, <b>fotokopi ijazah dan transkrip</b>.</div>
+          <div class="no"><span class="lbl">✗ Perlu diperbaiki</span><b>Para hadirin</b> hanya membawa satu berkas saja; contohnya seperti misalnya <b>fotokopi ijazah, transkrip, dan sebagainya</b>.</div>
+          <p class="why">Kenapa: <em>hadirin</em> sudah jamak, <em>hanya</em> dan <em>saja</em> dobel, dan <em>misalnya</em> tidak dipasangkan dengan <em>dan sebagainya</em>.</p>
+        </div>
+        <p class="src-trace"><b>Jejak:</b> Seri Penyuluhan: Bentuk dan Pilihan Kata 3.2, hlm. 39–42.</p>
+      </div>
+    </details>
+    <details class="lab-card" data-group="cermat">
+      <summary><span class="sign">tertukar</span><span>Pasangan tertukar lanjutan: kepada/terhadap dan yaitu/yakni</span></summary>
+      <div class="body">
+        <p><strong>Fungsi inti:</strong> <em>Kepada</em> menandai tujuan atau penerima; <em>terhadap</em> menandai sasaran yang dihadapi, sejalan dengan <em>mengenai</em>. <em>Yaitu</em> dan <em>yakni</em> memerinci sesudah kalimat yang sudah lengkap, bukan predikat.</p>
+        <p class="bedakan"><b>Cara membedakan →</b> <em>Memberikan hadiah kepada pemenang</em>, tetapi <em>penilaian terhadap kinerja</em>. Untuk definisi pakai <em>adalah/ialah</em>: <em>Logam ialah benda yang dapat memuai</em>. Untuk perincian lengkap pakai <em>yaitu/yakni</em>; untuk sebagian pakai <em>antara lain/misalnya</em>.</p>
+        <div class="mini">
+          <div class="ok"><span class="lbl">✓ Tepat</span>Panitia memberikan hadiah <b>kepada</b> pemenang dan meminta penilaian <b>terhadap</b> acara; ada dua hal yang dinilai, <b>yaitu</b> isi dan penyajian.</div>
+          <div class="no"><span class="lbl">✗ Perlu diperbaiki</span>Panitia memberikan hadiah <b>terhadap</b> pemenang dan meminta penilaian <b>kepada</b> acara; penilaian <b>yaitu</b> kegiatan menilai isi dan penyajian.</div>
+          <p class="why">Kenapa: pemenang penerima sehingga <em>kepada</em>, acara sasaran penilaian sehingga <em>terhadap</em>, dan <em>yaitu</em> hanya memerinci, bukan menjadi predikat definisi.</p>
+        </div>
+        <p class="src-trace"><b>Jejak:</b> Seri Penyuluhan: Bentuk dan Pilihan Kata 3.5.6–3.5.9, hlm. 63–65.</p>
+      </div>
+    </details>
+    <details class="lab-card" data-group="register">
+      <summary><span class="sign">register</span><span>Register formal, akademik, dan santai: serasi dengan situasi dan mitra</span></summary>
+      <div class="body">
+        <p><strong>Fungsi inti:</strong> Keserasian juga ditentukan faktor nonkebahasaan: situasi komunikasi, mitra bicara, dan sarana berbahasa. Situasi resmi memakai bahasa baku; kepada mitra yang lebih tua atau dihormati dipilih kata yang santun.</p>
+        <p class="bedakan"><b>Cara membedakan →</b> <em>Saya</em> lebih hormat daripada <em>aku</em> kepada orang yang lebih tua; <em>apabila</em> lebih resmi daripada <em>bila</em>; <em>tetapi</em> baku, <em>tapi</em> santai. Caption akrab boleh memakai <em>yuk</em> dan <em>teman-teman</em>, tetapi pengumuman resmi dan tugas akademik menghindari slang, prokem, dan sapaan yang terlalu akrab.</p>
+        <div class="mini">
+          <div class="ok"><span class="lbl">✓ Tepat</span>Pengumuman: “<b>Diberitahukan kepada</b> seluruh mahasiswa bahwa kuliah diliburkan.” Caption: “<b>Yuk, mampir</b> ke stan kami, teman-teman!”</div>
+          <div class="no"><span class="lbl">✗ Perlu diperbaiki</span>Pengumuman: “<b>Buat teman-teman, jangan lupa ya</b>, kuliahnya libur.” Caption: “<b>Dengan hormat, kami mengundang Saudara</b> untuk menghadiri stan kami.”</div>
+          <p class="why">Kenapa: pengumuman resmi menuntut ragam baku dan sapaan hormat, sedangkan caption akrab serasi dengan ajakan santai; registernya tertukar pada pilihan kedua.</p>
+        </div>
+        <p class="src-trace"><b>Jejak:</b> Seri Penyuluhan: Bentuk dan Pilihan Kata 3.3.2, hlm. 53–56 dan 3.4, hlm. 58.</p>
+      </div>
+    </details>
   </div>
-  <details class="lab-quiz">
-    <summary>Latihan khusus: bentuk dan pilihan kata (5 soal) — ketuk untuk membuka</summary>
+
+  <div class="klinik anchor-sec" id="klinik-2">
+    <h3>Klinik sunting: kata yang tepat untuk tugas, caption, dan pengumuman</h3>
+    <p class="instruksi"><span class="tag">instruksi →</span>Tiga konteks, tiga register. Pilih rangkaian kata yang paling tepat untuk ketiganya; kartunya berbalik menunjukkan alasan register dan maknanya.</p>
+    <div class="klinik-original">
+      <span class="klinik-tag">tiga konteksnya</span>
+      <p>(1) Kalimat pembuka tugas akademik tentang kebiasaan membaca mahasiswa. (2) Caption media sosial stan bazar kampus untuk teman sebaya. (3) Pengumuman resmi perpustakaan tentang perubahan jam layanan.</p>
+    </div>
+    <div class="pair">
+      <div class="ok"><span class="lbl">✓ Tepat</span>(1) Tugas: “Penelitian ini bertujuan mendeskripsikan kebiasaan membaca mahasiswa.” (2) Caption: “Yuk, mampir ke stan kami, teman-teman! Ada diskon buat yang datang berdua.” (3) Pengumuman: “Diberitahukan kepada seluruh pemustaka bahwa jam layanan perpustakaan berubah mulai Senin.”</div>
+      <div class="no"><span class="lbl">✗ Perlu diperbaiki</span>(1) Tugas: “Riset ini pengen ngasih tahu kebiasaan baca anak kampus.” (2) Caption: “Dengan hormat, kami mengundang Saudara untuk menghadiri stan kami.” (3) Pengumuman: “Buat teman-teman, jangan lupa ya, jam perpustakaannya berubah mulai Senin.”</div>
+      <p class="why">Kenapa, satu per satu: (1) Tugas akademik memakai ragam baku dan kata denotatif: <em>penelitian ini bertujuan mendeskripsikan</em>, bukan <em>pengen ngasih tahu</em>. (2) Caption untuk teman sebaya serasi dengan ajakan santai <em>yuk, mampir, teman-teman</em>; sapaan <em>dengan hormat</em> dan <em>Saudara</em> terlalu resmi untuk konteks akrab. (3) Pengumuman resmi memakai bentuk baku <em>diberitahukan kepada seluruh pemustaka</em>; <em>buat teman-teman, jangan lupa ya</em> terlalu santai dan sasarannya tidak pasti.</p>
+    </div>
+  </div>
+
+  <details class="lab-quiz anchor-sec" id="latihan-2">
+    <summary>Latihan khusus: bentuk dan pilihan kata (10 soal) — ketuk untuk membuka</summary>
     <div class="lab-quiz-body">
-      <p class="sub"><strong>Instruksi:</strong> ketuk satu jawaban; penjelasan langsung muncul, jawaban tidak bisa diubah, skor tersimpan otomatis.</p>
+      <p class="sub"><strong>Instruksi:</strong> ketuk satu jawaban; penjelasan langsung muncul, jawaban tidak bisa diubah, skor tersimpan otomatis. Lima soal pertama latihan sebelumnya, lima soal berikutnya pendalaman baru.</p>
       <div id="quiz-kata"></div>
       <div class="quiz-foot">
-        <p class="score" id="score-kata">Skor: 0 dari 5 · terjawab 0</p>
+        <p class="score" id="score-kata">Skor: 0 dari 10 · terjawab 0</p>
         <button class="btn-ghost" id="quiz-kata-reset" type="button">Ulangi latihan</button>
       </div>
     </div>
@@ -2020,9 +2311,10 @@ footer .hand{font-family:var(--font-playful);font-size:1.02rem;font-weight:600;l
     </div>
     <div>
       <p class="tagline">laboratorium pendalaman</p>
-      <h3>Pendalaman Modul 2–8</h3>
+      <h3>Pendalaman Modul 1–8</h3>
       <ul>
-        <li>Lab Bentuk dan Pilihan Kata: imbuhan, makna, kecermatan, pasangan membingungkan (12 kartu, 5 soal)</li>
+        <li>Lab Ejaan: kapital jabatan/lembaga/geografi, miring dan tebal, kata depan dan partikel, bilangan, singkatan gelar, kata serapan (8 kartu, 5 soal, 1 klinik sunting poster)</li>
+        <li>Lab Bentuk dan Pilihan Kata: imbuhan kompleks, -kan dan -i, bentuk baku, pleonasme, pasangan tertukar, register (20 kartu, 10 soal, 1 klinik sunting tugas/caption/pengumuman)</li>
         <li>Lab Tata Istilah: sumber, pemadanan, bentuk, relasi makna, sistem istilah (12 kartu, 5 soal)</li>
         <li>Lab Kalimat: unsur, jenis, kalimat efektif, subjek menggantung (12 kartu, 5 soal)</li>
         <li>Lab Paragraf: kepaduan, jenis, pengembangan, keputusan memenggal paragraf (12 kartu, 5 soal)</li>
@@ -2041,7 +2333,7 @@ footer .hand{font-family:var(--font-playful);font-size:1.02rem;font-weight:600;l
         <li>Daftar lengkap unsur serapan per asal bahasa (EYD V Bab IV)</li>
         <li>Seluruh contoh dan pengecualian tiap kaidah tanda baca</li>
         <li>Rincian fonologi, morfologi, dan sintaksis TBBI (595 hlm.)</li>
-        <li>Latihan lengkap Seri Penyuluhan tiap topik di luar 5 soal khusus tiap laboratorium</li>
+        <li>Latihan lengkap Seri Penyuluhan tiap topik di luar soal khusus tiap laboratorium</li>
         <li>Kaidah yang meragukan atau tidak tercakup di halaman ini</li>
       </ul>
     </div>
@@ -2126,7 +2418,7 @@ footer .hand{font-family:var(--font-playful);font-size:1.02rem;font-weight:600;l
         <tr><td><strong>Seri Penyuluhan: Paragraf</strong><br><span class="fname">Buku_Seri_Penyuluhan_2019_Paragraf__1.pdf</span></td><td class="pages">129</td><td>Kesatuan, kepaduan, dan pola pengembangan paragraf. Dasar Modul 5 dan Laboratorium Paragraf.</td></tr>
         <tr><td><strong>Seri Penyuluhan: Ejaan</strong><br><span class="fname">Seri_Penyuluhan_Bahasa_Indonesia_Ejaan2.pdf</span></td><td class="pages">118</td><td>Penjelasan dan latihan ejaan yang mendampingi EYD V. Pendamping Modul 1.</td></tr>
         <tr><td><strong>Seri Penyuluhan: Kalimat</strong><br><span class="fname">Seri_Penyuluhan_Bahasa_Indonesia_Kalimat2__1.pdf</span></td><td class="pages">86</td><td>Unsur kalimat, jenis kalimat, dan keefektifan. Dasar Modul 4 dan Laboratorium Kalimat.</td></tr>
-        <tr class="total-row"><td>Total tujuh sumber</td><td class="pages">1.155</td><td>Diringkas dan didesain ulang menjadi delapan modul belajar di halaman ini, termasuk 75 kartu laboratorium (60 kartu pendalaman Modul 2–6 dan 15 kartu tanda baca) dan 45 soal latihan.</td></tr>
+        <tr class="total-row"><td>Total tujuh sumber</td><td class="pages">1.155</td><td>Diringkas dan didesain ulang menjadi delapan modul belajar di halaman ini, termasuk 91 kartu laboratorium (8 kartu ejaan Modul 1, 68 kartu pendalaman Modul 2–6, dan 15 kartu tanda baca), 55 soal latihan, dan 2 klinik sunting di Modul 1–2.</td></tr>
       </tbody>
     </table>
   </div>
@@ -2151,7 +2443,7 @@ footer .hand{font-family:var(--font-playful);font-size:1.02rem;font-weight:600;l
 <script>
 // ---------- Penyimpanan kemajuan (localStorage, tanpa server) ----------
 var STORAGE_KEY = 'belajar-bahasa-indonesia:kemajuan:v1';
-var QUIZ_LENGTHS = { campuran:10, tanda:10, kata:5, istilah:5, kalimat:5, paragraf:5, tbbi:5 };
+var QUIZ_LENGTHS = { campuran:10, tanda:10, ejaan:5, kata:10, istilah:5, kalimat:5, paragraf:5, tbbi:5 };
 var MODULE_NAMES = { 'modul-1':'Modul 1 · Ejaan dan tanda baca', 'modul-2':'Modul 2 · Bentuk dan pilihan kata',
   'modul-3':'Modul 3 · Tata istilah', 'modul-4':'Modul 4 · Kalimat', 'modul-5':'Modul 5 · Paragraf',
   'modul-6':'Modul 6 · Peta Tata Bahasa Baku', 'modul-7':'Modul 7 · Laboratorium Tanda Baca',
@@ -2321,7 +2613,9 @@ function updateResume(){
 // Urutan halaman untuk tombol Sebelumnya/Berikutnya. Pindah halaman tidak pernah
 // mensyaratkan modul ditandai selesai atau kuis dijawab.
 var PAGE_ELEMENTS = { beranda:['beranda','kemajuan'], 'modul-7':['modul-7','latihan-tanda'] };
-var SUB_ANCHORS = { 'lab-2':'modul-2', 'lab-3':'modul-3', 'lab-4':'modul-4', 'lab-5':'modul-5',
+var SUB_ANCHORS = { 'inti-1':'modul-1', 'pendalaman-1':'modul-1', 'klinik-1':'modul-1', 'latihan-1':'modul-1',
+  'inti-2':'modul-2', 'klinik-2':'modul-2', 'latihan-2':'modul-2',
+  'lab-2':'modul-2', 'lab-3':'modul-3', 'lab-4':'modul-4', 'lab-5':'modul-5',
   'lab-6':'modul-6', 'latihan-tanda':'modul-7', 'kemajuan':'beranda' };
 var footerEl = document.querySelector('footer');
 var pageHeadEl = document.getElementById('page-head');
@@ -2828,6 +3122,24 @@ function makeQuiz(key, data, quizEl, scoreEl, resetBtn){
 }
 makeQuiz('campuran', quizData, document.getElementById('quiz'), document.getElementById('score'), document.getElementById('quiz-reset'));
 makeQuiz('tanda', punctData, document.getElementById('quiz-punct'), document.getElementById('score-punct'), document.getElementById('quiz-punct-reset'));
+var ejaanData = [
+  {mod:'Lab ejaan · Kapital', q:'Penulisan jabatan dan lembaga yang tepat adalah…',
+   opts:['Acara dibuka rektor universitas nusantara; para Dekan ikut hadir.','Acara dibuka Rektor Universitas Nusantara; para dekan ikut hadir.','Acara dibuka Rektor universitas Nusantara; para Dekan ikut hadir.'], ans:1,
+   why:'Jabatan yang diikuti nama instansi berkapital karena menunjuk nama tertentu. Dekan sebagai jenis jabatan umum huruf kecil.'},
+  {mod:'Lab ejaan · Miring dan tebal', q:'Penulisan judul dan kata yang dibahas yang tepat adalah…',
+   opts:['Ia menonton film “Habibie dan Ainun” dan membahas kata “tetapi”.','Ia menonton film Habibie dan Ainun (dimiringkan) dan membahas kata tetapi (dimiringkan).','Ia menonton film Habibie dan Ainun (ditebalkan) dan membahas kata tetapi (ditebalkan).'], ans:1,
+   why:'Judul film dan kata yang dibahas dimiringkan. Huruf tebal hanya menegaskan bagian yang sudah miring dan menandai bab atau subbab.'},
+  {mod:'Lab ejaan · Pun dan per', q:'Pasangan yang sama-sama tepat adalah…',
+   opts:['Sekali pun sibuk, ia masuk satu persatu.','Sekalipun sibuk, ia masuk satu per satu.','Sekalipun sibuk, ia masuk satu persatu.'], ans:1,
+   why:'Sekalipun kata penghubung sehingga serangkai. Per yang berarti tiap ditulis terpisah: satu per satu.'},
+  {mod:'Lab ejaan · Bilangan dan singkatan', q:'Kalimat yang tepat adalah…',
+   opts:['2.500 peserta membawa 2 berkas, yaitu ktp dan kartu mahasiswa.','Sebanyak 2.500 peserta membawa dua berkas, yaitu KTP dan kartu mahasiswa.','Sebanyak 2500 peserta membawa dua berkas, yaitu K.T.P. dan kartu mahasiswa.'], ans:1,
+   why:'Awal kalimat tidak dimulai angka multi-kata, bilangan satu kata ditulis huruf, ribuan memakai titik, dan KTP singkatan huruf awal tanpa titik.'},
+  {mod:'Lab ejaan · Serapan', q:'Bentuk serapan yang baku adalah…',
+   opts:['diskripsi, system, frequensi','deskripsi, sistem, frekuensi','deskripsi, sistim, frequensi'], ans:1,
+   why:'Unsur yang sudah terserap disesuaikan ejaannya dan masih mirip asalnya: deskripsi, sistem, frekuensi.'}
+];
+makeQuiz('ejaan', ejaanData, document.getElementById('quiz-ejaan'), document.getElementById('score-ejaan'), document.getElementById('quiz-ejaan-reset'));
 var kataData = [
   {mod:'Lab kata · Imbuhan', q:'Bentuk kata kerja yang tepat adalah…',
    opts:['mempukul, mentulis, mencat','memukul, menulis, mengecat','memukul, menulis, mencat'], ans:1,
@@ -2843,7 +3155,22 @@ var kataData = [
    why:'Pukul menunjuk saat, jam menyatakan lamanya waktu.'},
   {mod:'Lab kata · Keserasian', q:'Pasangan kata yang serasi dan baku adalah…',
    opts:['membuat keputusan, menanyakan pertanyaan','mengambil keputusan, mengajukan pertanyaan','mengambil pertanyaan, mengajukan keputusan'], ans:1,
-   why:'Kolokasi bakunya mengambil keputusan dan mengajukan pertanyaan.'}
+   why:'Kolokasi bakunya mengambil keputusan dan mengajukan pertanyaan.'},
+  {mod:'Lab kata · Imbuhan kompleks', q:'Pasangan yang tepat adalah…',
+   opts:['perkembangan aplikasi (proses mengembangkan); pemukiman baru (daerah tempat bermukim)','pengembangan aplikasi (proses mengembangkan); permukiman baru (daerah tempat bermukim)','pengembangan aplikasi (hal berkembang); pemukiman baru (daerah tempat bermukim)'], ans:1,
+   why:'Peng-…-an bertalian dengan meng-…-kan dan menyatakan proses; per-…-an bertalian dengan ber- dan menyatakan hal atau tempat bermukim.'},
+  {mod:'Lab kata · Gabungan imbuhan', q:'Bentukan yang tepat adalah…',
+   opts:['diketemukan, ditunjukan, pendidikkan','ditemukan, ditunjukkan, pendidikan','ditemukan, ditunjukan, pendidikkan'], ans:1,
+   why:'Dasarnya temu dan tunjuk. Di-…-kan pada dasar berakhir k menghasilkan dua k, sedangkan peng-…-an pada didik tetap satu k.'},
+  {mod:'Lab kata · -kan dan -i lanjutan', q:'Pasangan kalimat yang tepat adalah…',
+   opts:['Menanamkan halaman dengan bunga; membacai cerita kepada anak.','Menanami halaman dengan bunga; membacakan cerita kepada anak.','Menanami bunga di halaman; membacakan anak cerita.'], ans:1,
+   why:'Halaman tempat yang dikenai sehingga memakai -i. Cerita hal yang dibacakan kepada anak sehingga memakai -kan.'},
+  {mod:'Lab kata · Bentuk baku dan pleonasme', q:'Kalimat resmi yang baku dan cermat adalah…',
+   opts:['Para hadirin hanya membawa satu berkas saja sesuai jadual.','Hadirin hanya membawa satu berkas sesuai jadwal.','Para hadirin membawa satu berkas saja sesuai jadual.'], ans:1,
+   why:'Hadirin sudah jamak, hanya dan saja tidak ditumpuk, dan bentuk bakunya jadwal.'},
+  {mod:'Lab kata · Register', q:'Pilihan kata yang serasi dengan konteksnya adalah…',
+   opts:['Tugas: “Riset ini pengen ngasih tahu…”; pengumuman: “Buat teman-teman, jangan lupa ya…”','Tugas: “Penelitian ini bertujuan mendeskripsikan…”; pengumuman: “Diberitahukan kepada seluruh pemustaka…”','Caption akrab: “Dengan hormat, kami mengundang Saudara…”; pengumuman: “Yuk, mampir, teman-teman…”'], ans:1,
+   why:'Tugas akademik dan pengumuman resmi memakai ragam baku. Ajakan santai serasi untuk caption akrab, bukan pengumuman resmi.'}
 ];
 var istilahData = [
   {mod:'Lab istilah · Pemadanan', q:'Urutan sumber pembentukan istilah yang diutamakan adalah…',
