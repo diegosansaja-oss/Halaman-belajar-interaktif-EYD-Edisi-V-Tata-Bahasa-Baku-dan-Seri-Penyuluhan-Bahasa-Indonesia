@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
+<script>try{var temaTersimpan=localStorage.getItem('belajar-bahasa-indonesia:tema');if(temaTersimpan==='dark'||temaTersimpan==='light')document.documentElement.setAttribute('data-theme',temaTersimpan);}catch(e){}</script>
 <link rel="icon" href="data:,">
 <title>Halaman Belajar Bahasa Indonesia</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -11,21 +12,32 @@
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;0,6..72,700;1,6..72,400&family=Public+Sans:wght@400;500;600;700&family=Caveat:wght@600&display=swap" rel="stylesheet">
 <style>
 :root{
+  color-scheme:light;
   --bg:#f4f6f3; --surface:#ffffff; --surface2:#eef2ec; --ink:#1d2a24; --muted:#5a6b61;
   --line:#d8e0d7; --teal:#14532d; --teal2:#1b6b4a; --accent:#c2410c; --accent-soft:#fdeee3;
   --good:#166534; --good-soft:#e7f4ea; --bad:#b91c1c; --bad-soft:#fdecec;
-  --note:#fef9c3; --note-ink:#713f12; --radius:14px;
+  --note:#fef9c3; --note-ink:#713f12; --radius:14px; --on-teal:#ffffff;
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#101613; --surface:#18211c; --surface2:#1e2a23; --ink:#e8efe9; --muted:#a7b8ac;
+  --line:#2c3a32; --teal:#7fd1a8; --teal2:#5cb98c; --accent:#fb923c; --accent-soft:#3a2415;
+  --good:#86efac; --good-soft:#17301f; --bad:#fca5a5; --bad-soft:#3a1a1a;
+  --note:#3a3413; --note-ink:#fde68a; --on-teal:#0c1a12;
 }
 @media (prefers-color-scheme: dark){
-  :root{ --bg:#101613; --surface:#18211c; --surface2:#1e2a23; --ink:#e8efe9; --muted:#a7b8ac;
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --bg:#101613; --surface:#18211c; --surface2:#1e2a23; --ink:#e8efe9; --muted:#a7b8ac;
     --line:#2c3a32; --teal:#7fd1a8; --teal2:#5cb98c; --accent:#fb923c; --accent-soft:#3a2415;
     --good:#86efac; --good-soft:#17301f; --bad:#fca5a5; --bad-soft:#3a1a1a;
-    --note:#3a3413; --note-ink:#fde68a; }
+    --note:#3a3413; --note-ink:#fde68a; --on-teal:#0c1a12;
+  }
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:"Public Sans",system-ui,sans-serif;line-height:1.65;
-  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+  padding-bottom:calc(112px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
 h1,h2,h3{font-family:"Newsreader",Georgia,serif;line-height:1.2;margin:0}
 p{margin:0}
 button{font:inherit;cursor:pointer;min-height:40px}
@@ -57,15 +69,85 @@ a{color:var(--teal2)}
 .progress-row{display:flex;align-items:center;gap:12px;font-size:.9rem;font-weight:600}
 .progress-track{flex:1;height:10px;background:var(--surface2);border:1px solid var(--line);border-radius:99px;overflow:hidden}
 .progress-fill{height:100%;width:0;background:repeating-linear-gradient(-45deg,var(--teal2) 0 10px,var(--teal) 10px 20px);border-radius:99px;transition:width .5s ease}
-nav.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
-nav.chips a{text-decoration:none;color:var(--ink);background:var(--surface);border:1.5px solid var(--line);
-  border-radius:99px;padding:7px 14px;font-size:.88rem;font-weight:600;min-height:36px;display:inline-flex;align-items:center;gap:6px}
-nav.chips a:hover{border-color:var(--teal2)}
-nav.chips a .dot{width:9px;height:9px;border-radius:50%;border:2px solid var(--muted);flex:none}
-nav.chips a.done .dot{background:var(--teal2);border-color:var(--teal2)}
+/* navigasi halaman: beranda, nomor modul 1-8, latihan & alat */
+.page-nav{display:flex;flex-wrap:wrap;gap:7px;align-items:center;margin-top:10px}
+.page-nav a{text-decoration:none;color:var(--ink);background:var(--surface);border:1.5px solid var(--line);
+  border-radius:99px;padding:6px 13px;font-size:.88rem;font-weight:600;min-height:38px;display:inline-flex;align-items:center;gap:6px}
+.page-nav a:hover{border-color:var(--teal2)}
+.page-nav a[aria-current="page"]{background:var(--teal);border-color:var(--teal);color:var(--on-teal)}
+.page-nums{display:inline-flex;flex-wrap:wrap;gap:6px;align-items:center}
+.page-nums a{width:38px;height:38px;padding:0;border-radius:50%;justify-content:center;position:relative;
+  font-family:"Newsreader",Georgia,serif;font-size:1.08rem;font-weight:700}
+.page-nums a.done{background:var(--good-soft);border-color:var(--good)}
+.page-nums a.done::after{content:"✓";position:absolute;top:-7px;right:-7px;width:17px;height:17px;border-radius:50%;
+  background:var(--good);color:var(--on-teal);font-family:"Public Sans",sans-serif;font-size:.65rem;font-weight:700;
+  display:flex;align-items:center;justify-content:center}
+.page-nums a[aria-current="page"].done{background:var(--teal)}
+.tools-bar{margin-top:14px}
+.tools-label{font-family:"Caveat",cursive;font-size:1.2rem;color:var(--accent)}
+@media(max-width:640px){.page-nav{gap:5px}.page-nav a{padding:4px 11px;min-height:35px;font-size:.85rem}
+  .page-nums{gap:5px}.page-nums a{width:36px;height:36px;padding:0}}
+.page-hidden{display:none!important}
+[hidden]{display:none!important}
+.page-head{margin-top:24px;display:flex;flex-wrap:wrap;gap:6px 16px;align-items:baseline}
+.page-kicker{font-family:"Caveat",cursive;font-size:1.5rem;font-weight:600;color:var(--accent)}
+.page-note{color:var(--muted);font-size:.93rem}
+.start-row{margin-top:16px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.btn-start{background:var(--teal);color:var(--on-teal);text-decoration:none;border-radius:99px;padding:10px 20px;font-weight:700;display:inline-flex;align-items:center;min-height:44px}
+.start-row span{color:var(--muted);font-size:.93rem}
+
+/* tombol pindah halaman: lengket di bawah + di akhir tiap halaman */
+.pager-bar{position:fixed;left:0;right:0;bottom:0;z-index:40;border-top:1.5px solid var(--line);
+  background:color-mix(in srgb,var(--surface) 94%,transparent);backdrop-filter:blur(8px);
+  padding:10px 14px calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+.pager-inner{max-width:920px;margin:0 auto;display:flex;gap:10px;align-items:stretch}
+.pager-btn{flex:1;display:block;text-align:left;text-decoration:none;background:var(--surface);color:var(--ink);
+  border:1.5px solid var(--line);border-radius:14px;padding:8px 14px;min-height:52px}
+.pager-btn:hover:not(:disabled){border-color:var(--teal2)}
+.pager-btn:disabled{opacity:.45;cursor:default}
+.pager-next-link{background:var(--teal);border-color:var(--teal);color:var(--on-teal);text-align:right}
+.pager-dir{display:block;font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;opacity:.85}
+.pager-title{display:block;font-weight:700;line-height:1.3}
+.pager-center{align-self:center;text-align:center;font-weight:700;font-size:.92rem;min-width:96px}
+@media(max-width:640px){.pager-center{min-width:62px;font-size:.84rem}.pager-title{font-size:.9rem}.pager-btn{padding:8px 11px}}
+.page-pager{margin-top:24px;border-top:1px solid var(--line);padding-top:18px;display:grid;gap:10px}
+.page-pager .row{display:flex;gap:10px;flex-wrap:wrap}
+.page-pager .pager-btn{min-width:210px}
+.page-pager .free-note{color:var(--muted);font-size:.93rem;text-align:center}
+.theme-toggle{flex:none;background:var(--surface);color:var(--ink);border:1.5px solid var(--line);
+  border-radius:99px;padding:5px 13px;font-weight:700;font-size:.88rem;min-height:36px;
+  display:inline-flex;gap:7px;align-items:center}
+.theme-toggle:hover{border-color:var(--teal2)}
+@media(max-width:640px){.theme-label{display:none}.theme-toggle{padding:5px 11px}}
+
+/* kartu bolak-balik: pilih contoh yang tepat, kartu berbalik menunjukkan jawaban */
+.flip{perspective:1200px;margin:12px 0}
+.flip-inner{display:grid;transform-style:preserve-3d;transition:transform .55s ease}
+.flip.flipped .flip-inner{transform:rotateY(180deg)}
+.flip-face{grid-area:1/1;backface-visibility:hidden;-webkit-backface-visibility:hidden;
+  border:1.5px solid var(--line);border-radius:14px;padding:14px;background:var(--bg);color:var(--ink)}
+.lab-card .flip-face{background:var(--surface)}
+.flip-back{transform:rotateY(180deg)}
+.flip-front{display:flex;flex-direction:column;gap:9px;justify-content:center}
+.flip-q{font-family:"Caveat",cursive;font-size:1.3rem;color:var(--accent)}
+.flip-opt{text-align:left;background:var(--surface2);color:var(--ink);border:1.5px solid var(--line);
+  border-radius:12px;padding:11px 14px}
+.flip-opt:hover{border-color:var(--teal2)}
+.flip-opt.chosen{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.flip-letter{font-weight:700;color:var(--accent);margin-right:8px}
+.flip-show,.flip-back-btn{align-self:flex-start;background:none;border:1.5px solid var(--teal2);
+  color:var(--teal2);border-radius:99px;padding:7px 16px;font-weight:700}
+.flip-back-btn{margin-top:12px}
+.flip-verdict{font-weight:700;margin-bottom:10px}
+.flip-verdict.good{color:var(--good)} .flip-verdict.bad{color:var(--bad)}
+.flip-back .pair,.flip-back .mini{margin:0}
+.theme-toggle:focus-visible,.flip-opt:focus-visible,.flip-show:focus-visible,.flip-back-btn:focus-visible{
+  outline:2px solid var(--teal2);outline-offset:2px}
+@media print{.sticky,.pager-bar,.page-head,.page-pager{display:none!important}.page-hidden{display:block!important}body{padding-bottom:0}
+  .flip-inner{transform:none!important}.flip-front{display:none!important}.flip-back{transform:none!important}}
 
 /* modules */
-.module{margin-top:44px;background:var(--surface);border:1.5px solid var(--line);border-radius:18px;padding:26px 24px;scroll-margin-top:72px}
+.module{margin-top:20px;background:var(--surface);border:1.5px solid var(--line);border-radius:18px;padding:26px 24px;scroll-margin-top:72px}
 .module-head{display:flex;gap:16px;align-items:flex-start}
 .mod-num{font-family:"Newsreader",serif;font-size:2.6rem;font-weight:700;color:var(--accent);line-height:1;flex:none;
   border-bottom:3px solid var(--accent);padding-bottom:2px}
@@ -97,8 +179,7 @@ code{font-family:ui-monospace,Menlo,monospace;background:var(--surface2);border:
 .pair .why{grid-column:1/-1;color:var(--muted);font-size:.92rem;padding:0 2px}
 @media(max-width:640px){.pair{grid-template-columns:1fr}.module{padding:22px 17px}.module-head{gap:12px}.mod-num{font-size:2rem}}
 .mod-foot{margin-top:22px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;border-top:1px solid var(--line);padding-top:18px}
-.btn-done{background:var(--teal);color:#fff;border:none;border-radius:99px;padding:10px 20px;font-weight:700}
-@media (prefers-color-scheme: dark){.btn-done{color:#0c1a12}}
+.btn-done{background:var(--teal);color:var(--on-teal);border:none;border-radius:99px;padding:10px 20px;font-weight:700}
 .btn-done[aria-pressed="true"]{background:var(--surface2);color:var(--good);border:1.5px solid var(--good)}
 .next-link{font-weight:600;text-decoration:none;padding:8px 4px;display:inline-flex;align-items:center;min-height:40px}
 .next-link:hover{text-decoration:underline}
@@ -110,8 +191,7 @@ code{font-family:ui-monospace,Menlo,monospace;background:var(--surface2);border:
 .stat-row b{color:var(--accent)}
 .filter-row{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 4px}
 .filter-row button{background:var(--surface);border:1.5px solid var(--line);border-radius:99px;padding:8px 15px;font-weight:600;color:var(--ink)}
-.filter-row button[aria-pressed="true"]{background:var(--teal);color:#fff;border-color:var(--teal)}
-@media (prefers-color-scheme: dark){.filter-row button[aria-pressed="true"]{color:#0c1a12}}
+.filter-row button[aria-pressed="true"]{background:var(--teal);color:var(--on-teal);border-color:var(--teal)}
 .lab-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
 @media(max-width:700px){.lab-grid{grid-template-columns:1fr}}
 .lab-card{border:1.5px solid var(--line);border-radius:16px;padding:6px 18px 14px;background:var(--bg)}
@@ -141,7 +221,7 @@ code{font-family:ui-monospace,Menlo,monospace;background:var(--surface2);border:
 .coverage .tagline{font-family:"Caveat",cursive;font-size:1.2rem;color:var(--accent)}
 
 /* generic section */
-section.block{margin-top:52px;scroll-margin-top:72px}
+section.block{margin-top:20px;scroll-margin-top:72px}
 section.block>h2{font-size:clamp(1.6rem,4.5vw,2.2rem)}
 section.block>.sub{color:var(--muted);margin-top:6px;max-width:64ch}
 .panel{margin-top:18px;background:var(--surface);border:1.5px solid var(--line);border-radius:18px;padding:22px 24px}
@@ -200,8 +280,7 @@ section.block>.sub{color:var(--muted);margin-top:6px;max-width:64ch}
 .save-panel p+p{margin-top:8px}
 .save-panel p strong{color:var(--ink)}
 .save-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px;align-items:center}
-.btn-save{background:var(--teal);color:#fff;border:none;border-radius:99px;padding:10px 18px;font-weight:700}
-@media (prefers-color-scheme: dark){.btn-save{color:#0c1a12}}
+.btn-save{background:var(--teal);color:var(--on-teal);border:none;border-radius:99px;padding:10px 18px;font-weight:700}
 .btn-danger{background:none;border:1.5px solid var(--bad);color:var(--bad);border-radius:99px;padding:9px 18px;font-weight:700}
 .save-status{margin-top:14px;font-size:.92rem;font-weight:600;color:var(--teal2)}
 .save-confirm{display:none;margin-top:14px;background:var(--accent-soft);border-radius:12px;padding:14px 16px;font-size:.95rem}
@@ -211,13 +290,13 @@ section.block>.sub{color:var(--muted);margin-top:6px;max-width:64ch}
 .resume-link:hover{text-decoration:underline}
 footer{margin-top:56px;border-top:1.5px solid var(--line);padding-top:22px;color:var(--muted);font-size:.95rem;display:grid;gap:10px}
 footer .hand{font-family:"Caveat",cursive;font-size:1.35rem;color:var(--accent)}
-@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}.progress-fill{transition:none}}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}.progress-fill,.flip-inner{transition:none}}
 </style>
 </head>
 <body>
 <div class="wrap">
 
-<header class="hero">
+<header class="hero" id="beranda">
   <span class="kicker">catatan belajar, bukan fotokopi buku</span>
   <h1>Belajar Bahasa Indonesia, <em>pelan-pelan tapi nempel</em></h1>
   <svg class="squiggle" width="220" height="10" viewBox="0 0 220 10" aria-hidden="true"><path d="M2 7 Q 30 1, 58 6 T 114 6 T 170 5 T 218 6" fill="none" stroke="var(--accent)" stroke-width="3" stroke-linecap="round"/></svg>
@@ -226,16 +305,14 @@ footer .hand{font-family:"Caveat",cursive;font-size:1.35rem;color:var(--accent)}
   <div class="howto">
     <h2>Cara memakai halaman ini</h2>
     <ol>
-      <li><strong>Ikuti urutan modul 1 sampai 8</strong> kalau baru mulai. Modul 7 dan 8 adalah pendalaman EYD, cocok dibuka setelah modul dasar atau langsung saat kamu ragu soal tanda baca dan penulisan kata. Kalau hanya butuh satu topik, lompat lewat tombol modul di bawah.</li>
-      <li>Di setiap modul, baca <strong>tujuan</strong> dan <strong>instruksi</strong> dulu, lalu buka lipatan materi satu per satu dengan mengetuk judulnya.</li>
-      <li>Bandingkan <strong>contoh tepat</strong> dan <strong>contoh yang perlu diperbaiki</strong>. Di situlah kaidahnya paling terasa.</li>
-      <li>Selesai satu modul, tekan tombol selesai di akhir modul itu. Bilah kemajuan di atas akan bergerak.</li>
-      <li>Di Modul 2 sampai 6, buka <strong>laboratorium pendalamannya</strong>: saring kartu per kelompok, ketuk kartu untuk membuka fungsi, cara membedakan, dan contohnya, lalu kerjakan <strong>latihan khusus 5 soal</strong> di akhir tiap laboratorium.</li>
-      <li>Uji pemahaman lewat <strong>latihan tanda baca 10 soal</strong> setelah Modul 7 dan <strong>kuis campuran 10 soal</strong> di akhir, lalu pakai <strong>daftar periksa</strong> setiap kali selesai menulis.</li>
-      <li><strong>Kemajuanmu tersimpan otomatis di browser ini</strong> (modul selesai, jawaban dan skor, centang, filter, dan modul terakhir), jadi aman ditutup dan dilanjutkan lagi. Materi yang sudah selesai tetap bisa dibuka dan dibaca ulang kapan pun, tidak terkunci. Rincian serta tombol ekspor, impor, dan atur ulang ada di panel “Kemajuan tersimpan” di bawah tombol modul.</li>
+      <li><strong>Satu modul, satu halaman.</strong> Pindah lewat nomor 1–8 di atas atau tombol Sebelumnya/Berikutnya di bawah layar.</li>
+      <li>Baca tujuan modul, buka lipatan materinya, lalu pada <strong>kartu bolak-balik</strong> pilih contoh yang tepat dulu sebelum melihat jawaban.</li>
+      <li><strong>Boleh lanjut kapan pun</strong> — tidak harus menyelesaikan modul dulu. “Tandai selesai” hanya catatan kemajuan.</li>
+      <li>Kuis, glosarium, daftar periksa, dan kawan-kawannya ada di menu <strong>Latihan &amp; alat</strong>. Kemajuan dan halaman terakhirmu tersimpan otomatis di browser ini.</li>
     </ol>
     <div class="stat-row" aria-label="Isi halaman"><span><b>8</b> modul</span><span><b>75</b> kartu laboratorium</span><span><b>45</b> soal latihan</span><span><b>60</b> istilah glosarium</span><span><b>28</b> poin daftar periksa</span></div>
     <p class="rule"><strong>Aturan main soal ejaan:</strong> bila ada perbedaan kaidah ejaan antar-sumber, <strong>EYD Edisi V yang menang</strong>. Buku Seri Penyuluhan dan Tata Bahasa Baku dipakai untuk penjelasan dan pendalaman, bukan untuk mengalahkan EYD V.</p>
+    <p class="start-row"><a class="btn-start" href="#modul-1">Mulai dari Modul 1 →</a><span>atau lompat ke modul mana pun lewat nomor 1–8 di menu atas. Urutannya bebas.</span></p>
   </div>
 </header>
 
@@ -244,36 +321,41 @@ footer .hand{font-family:"Caveat",cursive;font-size:1.35rem;color:var(--accent)}
     <span id="progress-label">Kemajuan: 0 dari 8 modul</span>
     <div class="progress-track" role="progressbar" aria-label="Kemajuan belajar" aria-valuemin="0" aria-valuemax="8" aria-valuenow="0" id="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
     <span id="progress-pct">0%</span>
+    <button class="theme-toggle" id="theme-toggle" type="button" aria-pressed="false" aria-label="Ganti mode gelap atau terang"><span aria-hidden="true">☾</span><span class="theme-label">Mode gelap</span></button>
   </div>
-</div>
-  <nav class="chips" aria-label="Navigasi modul" id="chips">
-    <a href="#modul-1" data-chip="1"><span class="dot"></span>1 · Ejaan</a>
-    <a href="#modul-2" data-chip="2"><span class="dot"></span>2 · Bentuk kata</a>
-    <a href="#lab-2">Lab kata</a>
-    <a href="#modul-3" data-chip="3"><span class="dot"></span>3 · Tata istilah</a>
-    <a href="#lab-3">Lab istilah</a>
-    <a href="#modul-4" data-chip="4"><span class="dot"></span>4 · Kalimat</a>
-    <a href="#lab-4">Lab kalimat</a>
-    <a href="#modul-5" data-chip="5"><span class="dot"></span>5 · Paragraf</a>
-    <a href="#lab-5">Lab paragraf</a>
-    <a href="#modul-6" data-chip="6"><span class="dot"></span>6 · Peta TBBI</a>
-    <a href="#lab-6">Lab TBBI</a>
-    <a href="#modul-7" data-chip="7"><span class="dot"></span>7 · Lab tanda baca</a>
-    <a href="#latihan-tanda">Latihan tanda baca</a>
-    <a href="#modul-8" data-chip="8"><span class="dot"></span>8 · Pendalaman EYD</a>
-    <a href="#peta">Peta cakupan</a>
-    <a href="#glosarium">Glosarium</a>
-    <a href="#kuis">Kuis</a>
-    <a href="#periksa">Daftar periksa</a>
-    <a href="#sumber">Sumber</a>
+  <nav class="page-nav" aria-label="Navigasi halaman">
+    <a href="#beranda" data-page-link="beranda">Beranda</a>
+    <span class="page-nums" role="group" aria-label="Pilih modul 1 sampai 8">
+      <a href="#modul-1" data-page-link="modul-1" aria-label="Modul 1: Ejaan dan tanda baca">1</a>
+      <a href="#modul-2" data-page-link="modul-2" aria-label="Modul 2: Bentuk dan pilihan kata">2</a>
+      <a href="#modul-3" data-page-link="modul-3" aria-label="Modul 3: Tata istilah">3</a>
+      <a href="#modul-4" data-page-link="modul-4" aria-label="Modul 4: Kalimat">4</a>
+      <a href="#modul-5" data-page-link="modul-5" aria-label="Modul 5: Paragraf">5</a>
+      <a href="#modul-6" data-page-link="modul-6" aria-label="Modul 6: Peta Tata Bahasa Baku">6</a>
+      <a href="#modul-7" data-page-link="modul-7" aria-label="Modul 7: Laboratorium Tanda Baca">7</a>
+      <a href="#modul-8" data-page-link="modul-8" aria-label="Modul 8: Pendalaman EYD">8</a>
+    </span>
   </nav>
+</div>
+<nav class="page-nav tools-bar" aria-label="Latihan dan alat">
+  <span class="tools-label">Latihan &amp; alat</span>
+  <a href="#peta" data-page-link="peta">Peta cakupan</a>
+  <a href="#glosarium" data-page-link="glosarium">Glosarium</a>
+  <a href="#kuis" data-page-link="kuis">Kuis</a>
+  <a href="#periksa" data-page-link="periksa">Daftar periksa</a>
+  <a href="#sumber" data-page-link="sumber">Sumber</a>
+  <a href="#kemajuan">Kemajuan</a>
+</nav>
+<div class="page-head" id="page-head" hidden>
+  <p class="page-kicker" id="page-kicker"></p>
+  <p class="page-note" id="page-note"></p>
+</div>
 
 <section class="save-panel" id="kemajuan" aria-labelledby="kemajuan-judul">
   <h2 id="kemajuan-judul">Kemajuan tersimpan</h2>
-  <p><strong>Tersimpan otomatis di browser ini.</strong> Modul yang kamu tandai selesai, jawaban dan skor semua kuis/latihan, centang daftar periksa, filter laboratorium, dan modul terakhir yang kamu buka akan tetap ada setelah halaman ditutup, selama kamu membukanya lagi di <strong>browser dan perangkat yang sama</strong>. Kamu tidak perlu menekan tombol simpan.</p>
-  <p><strong>Materi tidak pernah terkunci.</strong> Modul yang sudah selesai tetap bisa dibuka, dibaca ulang, dan latihannya diulang kapan pun. Penanda selesai hanya catatan kemajuanmu, bukan gembok.</p>
-  <p>Karena ini <strong>bukan akun dan bukan server</strong>, kemajuan tidak otomatis sinkron ke HP atau laptop lain, dan bisa hilang bila data browser dibersihkan atau kamu memakai mode penyamaran. Untuk cadangan atau pindah perangkat secara manual, <strong>ekspor kemajuan sebagai file JSON</strong>, lalu impor file itu di browser atau perangkat lain.</p>
-  <p id="resume-row" hidden>Terakhir kamu berada di <a class="resume-link" id="resume-link" href="#modul-1">Modul 1</a>. Ketuk untuk melanjutkan dari sana, atau mulai dari modul mana pun di atas.</p>
+  <p><strong>Tersimpan otomatis di browser ini</strong> — modul selesai, jawaban dan skor, centang, filter, dan halaman terakhir. Materi tidak terkunci; yang sudah selesai tetap bisa dibaca ulang.</p>
+  <p>Ini <strong>bukan akun/server</strong>: tidak sinkron antarperangkat dan bisa hilang bila data browser dibersihkan. Pakai <strong>ekspor JSON</strong> untuk cadangan atau pindah perangkat, <strong>impor</strong> untuk memulihkannya.</p>
+  <p id="resume-row" hidden>Terakhir kamu berada di <a class="resume-link" id="resume-link" href="#modul-1">Modul 1</a>. Halaman itu dibuka lagi otomatis saat kamu kembali.</p>
   <div class="save-actions">
     <button class="btn-save" id="export-progress" type="button">Ekspor kemajuan (JSON)</button>
     <button class="btn-ghost" id="import-progress" type="button">Impor kemajuan</button>
@@ -297,7 +379,7 @@ footer .hand{font-family:"Caveat",cursive;font-size:1.35rem;color:var(--accent)}
     <p class="src">Sumber: EYD Edisi V (75 hlm.) dan Seri Penyuluhan: Ejaan (118 hlm.)</p></div>
   </div>
   <p class="goal"><b>Tujuan:</b> kamu bisa memutuskan kapan kata ditulis serangkai atau terpisah, dan menempatkan tanda baca tanpa menebak-nebak.</p>
-  <p class="instruksi"><span class="tag">instruksi →</span>Ketuk tiap judul lipatan untuk membuka materinya. Fokus dulu pada beda <em>di-</em> awalan dan <em>di</em> kata depan, karena itu kesalahan paling sering. Setelah itu bandingkan contoh-contohnya, lalu tandai selesai.</p>
+  <p class="instruksi"><span class="tag">instruksi →</span>Buka lipatan satu per satu; mulai dari beda <em>di-</em> awalan dan <em>di</em> kata depan.</p>
 
   <div class="materi">
     <details open>
@@ -381,7 +463,7 @@ footer .hand{font-family:"Caveat",cursive;font-size:1.35rem;color:var(--accent)}
     <p class="src">Sumber: Seri Penyuluhan: Bentuk dan Pilihan Kata (81 hlm.)</p></div>
   </div>
   <p class="goal"><b>Tujuan:</b> kamu memilih bentuk kata yang baku dan hemat, tanpa pengulangan makna yang tidak perlu.</p>
-  <p class="instruksi"><span class="tag">instruksi →</span>Baca lipatan “kehematan” dan “bentuk baku” lebih dulu. Setiap contoh yang perlu diperbaiki di modul ini mengandung satu kata berlebih atau satu bentuk tidak baku. Coba temukan sebelum membaca alasannya.</p>
+  <p class="instruksi"><span class="tag">instruksi →</span>Mulai dari lipatan kehematan dan bentuk baku; temukan kata berlebih atau tidak baku pada contohnya.</p>
 
   <div class="materi">
     <details open>
@@ -451,7 +533,7 @@ footer .hand{font-family:"Caveat",cursive;font-size:1.35rem;color:var(--accent)}
   <div class="lab-head" id="lab-2">
     <h3>Laboratorium Bentuk dan Pilihan Kata</h3>
     <p class="src">Sumber pendalaman: Seri Penyuluhan: Bentuk dan Pilihan Kata (81 hlm.), Bab II Pembentukan Kata dan Bab III Pemilihan Kata</p>
-    <p class="instruksi"><span class="tag">instruksi →</span>Saring kartu menurut kelompoknya, lalu ketuk kartu untuk membukanya. Baca <em>fungsi inti</em> dan <em>cara membedakan</em>, tebak contoh yang keliru, baru baca alasannya. Materi dasar Modul 2 tidak diulang; kartu ini pendalamannya.</p>
+    <p class="instruksi"><span class="tag">instruksi →</span>Saring dan buka kartu; pada kartu bolak-balik, pilih contoh yang tepat dulu.</p>
   </div>
   <div class="filter-row" data-grid="lab-grid-2" role="group" aria-label="Saring kartu Laboratorium Bentuk dan Pilihan Kata">
     <button type="button" data-filter="semua" aria-pressed="true">Semua (12)</button>
@@ -609,7 +691,7 @@ footer .hand{font-family:"Caveat",cursive;font-size:1.35rem;color:var(--accent)}
   <details class="lab-quiz">
     <summary>Latihan khusus: bentuk dan pilihan kata (5 soal) — ketuk untuk membuka</summary>
     <div class="lab-quiz-body">
-      <p class="sub"><strong>Instruksi:</strong> ketuk satu jawaban untuk tiap soal. Penjelasan langsung muncul dan jawaban tidak bisa diubah. Jawaban dan skor tersimpan otomatis di browser ini. Skor tampil di bawah; tombol “Ulangi latihan” mengosongkan jawaban latihan ini.</p>
+      <p class="sub"><strong>Instruksi:</strong> ketuk satu jawaban; penjelasan langsung muncul, jawaban tidak bisa diubah, skor tersimpan otomatis.</p>
       <div id="quiz-kata"></div>
       <div class="quiz-foot">
         <p class="score" id="score-kata">Skor: 0 dari 5 · terjawab 0</p>
@@ -631,7 +713,7 @@ footer .hand{font-family:"Caveat",cursive;font-size:1.35rem;color:var(--accent)}
     <p class="src">Sumber: Seri Penyuluhan: Tata Istilah (71 hlm.)</p></div>
   </div>
   <p class="goal"><b>Tujuan:</b> kamu tahu kapan istilah asing diterjemahkan, kapan diserap, dan bagaimana menjaganya konsisten dalam satu naskah.</p>
-  <p class="instruksi"><span class="tag">instruksi →</span>Perhatikan tiga jalan pembentukan istilah: penerjemahan, penyerapan, dan gabungan. Lalu cek contohnya: satu istilah diterjemahkan, satu diserap. Keduanya sah, alasannya yang perlu kamu pahami.</p>
+  <p class="instruksi"><span class="tag">instruksi →</span>Perhatikan tiga jalan pembentukan istilah, lalu cek contoh terjemahan dan serapannya.</p>
 
   <div class="materi">
     <details open>
@@ -679,7 +761,7 @@ footer .hand{font-family:"Caveat",cursive;font-size:1.35rem;color:var(--accent)}
   <div class="lab-head" id="lab-3">
     <h3>Laboratorium Tata Istilah</h3>
     <p class="src">Sumber pendalaman: Seri Penyuluhan: Tata Istilah (71 hlm.), Bab II Pembentukan Istilah sampai Bab V Perangkat Istilah Bersistem</p>
-    <p class="instruksi"><span class="tag">instruksi →</span>Saring kartu menurut kelompoknya, lalu ketuk kartu untuk membukanya. Perhatikan jalan pembentukan istilahnya dan relasi maknanya. Contoh dibuat baru berdasarkan kaidah buku ini.</p>
+    <p class="instruksi"><span class="tag">instruksi →</span>Saring dan buka kartu; perhatikan jalan pembentukan serta relasi makna istilahnya.</p>
   </div>
   <div class="filter-row" data-grid="lab-grid-3" role="group" aria-label="Saring kartu Laboratorium Tata Istilah">
     <button type="button" data-filter="semua" aria-pressed="true">Semua (12)</button>
@@ -837,7 +919,7 @@ footer .hand{font-family:"Caveat",cursive;font-size:1.35rem;color:var(--accent)}
   <details class="lab-quiz">
     <summary>Latihan khusus: tata istilah (5 soal) — ketuk untuk membuka</summary>
     <div class="lab-quiz-body">
-      <p class="sub"><strong>Instruksi:</strong> ketuk satu jawaban untuk tiap soal. Penjelasan langsung muncul dan jawaban tidak bisa diubah. Jawaban dan skor tersimpan otomatis di browser ini. Skor tampil di bawah; tombol “Ulangi latihan” mengosongkan jawaban latihan ini.</p>
+      <p class="sub"><strong>Instruksi:</strong> ketuk satu jawaban; penjelasan langsung muncul, jawaban tidak bisa diubah, skor tersimpan otomatis.</p>
       <div id="quiz-istilah"></div>
       <div class="quiz-foot">
         <p class="score" id="score-istilah">Skor: 0 dari 5 · terjawab 0</p>
@@ -859,7 +941,7 @@ footer .hand{font-family:"Caveat",cursive;font-size:1.35rem;color:var(--accent)}
     <p class="src">Sumber: Seri Penyuluhan: Kalimat (86 hlm.)</p></div>
   </div>
   <p class="goal"><b>Tujuan:</b> setiap kalimatmu punya subjek dan predikat yang jelas, sejajar bentuknya, dan tidak menyisakan tafsir ganda.</p>
-  <p class="instruksi"><span class="tag">instruksi →</span>Uji setiap contoh dengan bertanya “siapa atau apa yang melakukan?” Kalau jawabannya tidak ada di kalimat itu, subjeknya menggantung. Setelah modul ini, kebiasaan bertanya itu yang dibawa ke tulisanmu sendiri.</p>
+  <p class="instruksi"><span class="tag">instruksi →</span>Uji tiap contoh: siapa atau apa yang melakukan? Bila tidak ada, subjeknya menggantung.</p>
 
   <div class="materi">
     <details open>
@@ -922,7 +1004,7 @@ footer .hand{font-family:"Caveat",cursive;font-size:1.35rem;color:var(--accent)}
   <div class="lab-head" id="lab-4">
     <h3>Laboratorium Kalimat</h3>
     <p class="src">Sumber pendalaman: Seri Penyuluhan: Kalimat (86 hlm.), Bab II Frasa dan Klausa sampai Bab VIII Kalimat Efektif</p>
-    <p class="instruksi"><span class="tag">instruksi →</span>Saring kartu menurut kelompoknya, lalu ketuk kartu untuk membukanya. Uji tiap contoh dengan mencari subjek, predikat, dan hubungan antarklausanya sebelum membaca alasan.</p>
+    <p class="instruksi"><span class="tag">instruksi →</span>Saring dan buka kartu; cari subjek, predikat, dan hubungan antarklausanya.</p>
   </div>
   <div class="filter-row" data-grid="lab-grid-4" role="group" aria-label="Saring kartu Laboratorium Kalimat">
     <button type="button" data-filter="semua" aria-pressed="true">Semua (12)</button>
@@ -1079,7 +1161,7 @@ footer .hand{font-family:"Caveat",cursive;font-size:1.35rem;color:var(--accent)}
   <details class="lab-quiz">
     <summary>Latihan khusus: kalimat (5 soal) — ketuk untuk membuka</summary>
     <div class="lab-quiz-body">
-      <p class="sub"><strong>Instruksi:</strong> ketuk satu jawaban untuk tiap soal. Penjelasan langsung muncul dan jawaban tidak bisa diubah. Jawaban dan skor tersimpan otomatis di browser ini. Skor tampil di bawah; tombol “Ulangi latihan” mengosongkan jawaban latihan ini.</p>
+      <p class="sub"><strong>Instruksi:</strong> ketuk satu jawaban; penjelasan langsung muncul, jawaban tidak bisa diubah, skor tersimpan otomatis.</p>
       <div id="quiz-kalimat"></div>
       <div class="quiz-foot">
         <p class="score" id="score-kalimat">Skor: 0 dari 5 · terjawab 0</p>
@@ -1101,7 +1183,7 @@ footer .hand{font-family:"Caveat",cursive;font-size:1.35rem;color:var(--accent)}
     <p class="src">Sumber: Seri Penyuluhan: Paragraf (129 hlm.)</p></div>
   </div>
   <p class="goal"><b>Tujuan:</b> satu paragraf membicarakan satu gagasan pokok, dan kalimat-kalimatnya terikat rapi dari awal sampai akhir.</p>
-  <p class="instruksi"><span class="tag">instruksi →</span>Baca dua syaratnya, kesatuan dan kepaduan, lalu uji contoh paragraf di bawah: temukan kalimat topiknya dan kata-kata pengikat antar-kalimatnya sebelum membaca penjelasan.</p>
+  <p class="instruksi"><span class="tag">instruksi →</span>Temukan kalimat topik dan kata pengikat antar-kalimat pada contoh paragrafnya.</p>
 
   <div class="materi">
     <details open>
@@ -1154,7 +1236,7 @@ footer .hand{font-family:"Caveat",cursive;font-size:1.35rem;color:var(--accent)}
   <div class="lab-head" id="lab-5">
     <h3>Laboratorium Paragraf</h3>
     <p class="src">Sumber pendalaman: Seri Penyuluhan: Paragraf (129 hlm.), Bab 1 Hakikat Paragraf, Bab 2 Jenis Paragraf, Bab 3 Pengembangan Paragraf</p>
-    <p class="instruksi"><span class="tag">instruksi →</span>Saring kartu menurut kelompoknya, lalu ketuk kartu untuk membukanya. Pada tiap kartu, temukan gagasan utamanya dan alat pengikat antar-kalimatnya sebelum membaca alasan.</p>
+    <p class="instruksi"><span class="tag">instruksi →</span>Saring dan buka kartu; temukan gagasan utama dan alat pengikatnya.</p>
   </div>
   <div class="filter-row" data-grid="lab-grid-5" role="group" aria-label="Saring kartu Laboratorium Paragraf">
     <button type="button" data-filter="semua" aria-pressed="true">Semua (12)</button>
@@ -1311,7 +1393,7 @@ footer .hand{font-family:"Caveat",cursive;font-size:1.35rem;color:var(--accent)}
   <details class="lab-quiz">
     <summary>Latihan khusus: paragraf (5 soal) — ketuk untuk membuka</summary>
     <div class="lab-quiz-body">
-      <p class="sub"><strong>Instruksi:</strong> ketuk satu jawaban untuk tiap soal. Penjelasan langsung muncul dan jawaban tidak bisa diubah. Jawaban dan skor tersimpan otomatis di browser ini. Skor tampil di bawah; tombol “Ulangi latihan” mengosongkan jawaban latihan ini.</p>
+      <p class="sub"><strong>Instruksi:</strong> ketuk satu jawaban; penjelasan langsung muncul, jawaban tidak bisa diubah, skor tersimpan otomatis.</p>
       <div id="quiz-paragraf"></div>
       <div class="quiz-foot">
         <p class="score" id="score-paragraf">Skor: 0 dari 5 · terjawab 0</p>
@@ -1333,7 +1415,7 @@ footer .hand{font-family:"Caveat",cursive;font-size:1.35rem;color:var(--accent)}
     <p class="src">Sumber: Tata Bahasa Baku Bahasa Indonesia Edisi IV (595 hlm.)</p></div>
   </div>
   <p class="goal"><b>Tujuan:</b> kamu punya peta besar bahasa Indonesia, dari bunyi sampai wacana, sehingga tahu harus membuka bagian mana saat ragu.</p>
-  <p class="instruksi"><span class="tag">instruksi →</span>Modul ini bukan untuk dihafal. Baca petanya sekali, lalu pakai sebagai penunjuk jalan: masalah ejaan ke Modul 1, masalah bentuk kata ke Modul 2, dan seterusnya. Tandai selesai setelah petanya terbayang.</p>
+  <p class="instruksi"><span class="tag">instruksi →</span>Baca petanya sekali sebagai penunjuk jalan, bukan untuk dihafal.</p>
 
   <div class="materi">
     <details open>
@@ -1384,7 +1466,7 @@ footer .hand{font-family:"Caveat",cursive;font-size:1.35rem;color:var(--accent)}
   <div class="lab-head" id="lab-6">
     <h3>Laboratorium Peta TBBI</h3>
     <p class="src">Sumber pendalaman: Tata Bahasa Baku Bahasa Indonesia Edisi IV (595 hlm.), Bab I Pendahuluan sampai Bab X Hubungan Antarklausa</p>
-    <p class="instruksi"><span class="tag">instruksi →</span>Saring kartu menurut wilayah petanya, lalu ketuk kartu untuk membukanya. Setiap kartu menyebut bab TBBI-nya agar kamu tahu harus membuka bagian mana saat ragu.</p>
+    <p class="instruksi"><span class="tag">instruksi →</span>Saring kartu menurut wilayah peta; tiap kartu menyebut bab TBBI-nya.</p>
   </div>
   <div class="filter-row" data-grid="lab-grid-6" role="group" aria-label="Saring kartu Laboratorium Peta TBBI">
     <button type="button" data-filter="semua" aria-pressed="true">Semua (12)</button>
@@ -1543,7 +1625,7 @@ footer .hand{font-family:"Caveat",cursive;font-size:1.35rem;color:var(--accent)}
   <details class="lab-quiz">
     <summary>Latihan khusus: peta Tata Bahasa Baku (5 soal) — ketuk untuk membuka</summary>
     <div class="lab-quiz-body">
-      <p class="sub"><strong>Instruksi:</strong> ketuk satu jawaban untuk tiap soal. Penjelasan langsung muncul dan jawaban tidak bisa diubah. Jawaban dan skor tersimpan otomatis di browser ini. Skor tampil di bawah; tombol “Ulangi latihan” mengosongkan jawaban latihan ini.</p>
+      <p class="sub"><strong>Instruksi:</strong> ketuk satu jawaban; penjelasan langsung muncul, jawaban tidak bisa diubah, skor tersimpan otomatis.</p>
       <div id="quiz-tbbi"></div>
       <div class="quiz-foot">
         <p class="score" id="score-tbbi">Skor: 0 dari 5 · terjawab 0</p>
@@ -1566,7 +1648,7 @@ footer .hand{font-family:"Caveat",cursive;font-size:1.35rem;color:var(--accent)}
     <p class="src">Sumber: EYD Edisi V, Bab III Penggunaan Tanda Baca (75 hlm.)</p></div>
   </div>
   <p class="goal"><b>Tujuan:</b> kamu bisa membedakan 15 tanda baca dari fungsinya, bukan dari bentuknya saja, terutama pasangan yang mirip: koma dan titik koma, hubung dan pisah, petik dan petik tunggal, kurung dan kurung siku.</p>
-  <p class="instruksi"><span class="tag">instruksi →</span>Saring kartu dengan tombol kelompok di bawah, lalu ketuk kartu untuk membukanya. Di tiap kartu baca <em>fungsi inti</em> dan <em>cara membedakan</em> dulu, tebak mana contoh yang keliru, baru baca alasannya. Contoh di sini dibuat baru untuk latihan; kaidahnya mengikuti EYD Edisi V.</p>
+  <p class="instruksi"><span class="tag">instruksi →</span>Saring dan buka kartu; baca <em>fungsi inti</em> dan <em>cara membedakan</em>, lalu pilih contoh yang tepat pada kartu bolak-balik.</p>
   <div class="filter-row" data-grid="lab-grid" role="group" aria-label="Saring kelompok tanda baca">
     <button type="button" data-filter="semua" aria-pressed="true">Semua (15)</button>
     <button type="button" data-filter="penutup" aria-pressed="false">Penutup kalimat</button>
@@ -1765,7 +1847,7 @@ footer .hand{font-family:"Caveat",cursive;font-size:1.35rem;color:var(--accent)}
 <!-- ============ LATIHAN TANDA BACA ============ -->
 <section class="block" id="latihan-tanda">
   <h2>Latihan khusus tanda baca: 10 soal</h2>
-  <p class="sub"><strong>Instruksi:</strong> kerjakan setelah membuka kartu-kartu Laboratorium Tanda Baca. Ketuk satu jawaban untuk tiap soal; penjelasan langsung muncul dan jawaban tidak bisa diubah. Jawaban dan skor tersimpan otomatis di browser ini. Skor tampil di bawah. Tombol “Ulangi latihan” mengosongkan jawaban latihan ini.</p>
+  <p class="sub"><strong>Instruksi:</strong> ketuk satu jawaban; penjelasan langsung muncul, jawaban tidak bisa diubah, skor tersimpan otomatis.</p>
   <div class="panel">
     <div id="quiz-punct"></div>
     <div class="quiz-foot">
@@ -1783,7 +1865,7 @@ footer .hand{font-family:"Caveat",cursive;font-size:1.35rem;color:var(--accent)}
     <p class="src">Sumber: EYD Edisi V, Bab I Pemakaian Huruf, Bab II Penulisan Kata, dan Bab IV Penulisan Unsur Serapan</p></div>
   </div>
   <p class="goal"><b>Tujuan:</b> kamu menguasai kaidah EYD yang belum dibahas mendalam di modul dasar: pemenggalan, bentuk kata, singkatan, angka, kata ganti, kata sandang, huruf, dan unsur serapan.</p>
-  <p class="instruksi"><span class="tag">instruksi →</span>Buka lipatan satu per satu. Di tiap lipatan ada pasangan contoh tepat dan perlu diperbaiki; coba sebutkan alasannya dengan suara pelan sebelum membaca penjelasan “Kenapa”. Tandai selesai setelah kedelapan topik terbuka.</p>
+  <p class="instruksi"><span class="tag">instruksi →</span>Buka lipatan satu per satu; pilih contoh yang tepat pada kartu bolak-balik sebelum membaca alasannya.</p>
   <div class="materi">
     <details open>
       <summary>Pemenggalan kata di akhir baris</summary>
@@ -1919,7 +2001,7 @@ footer .hand{font-family:"Caveat",cursive;font-size:1.35rem;color:var(--accent)}
 <!-- ============ PETA CAKUPAN ============ -->
 <section class="block" id="peta">
   <h2>Peta cakupan: sudah sampai mana?</h2>
-  <p class="sub"><strong>Instruksi:</strong> pakai peta ini untuk memilih bacaan berikutnya. Kolom pertama fondasi, kolom kedua pendalaman EYD di halaman ini, kolom ketiga hal yang sengaja tidak diringkas dan perlu dibuka di buku aslinya.</p>
+  <p class="sub"><strong>Instruksi:</strong> pilih bacaan berikutnya dari tiga kolom: fondasi, pendalaman, dan yang perlu buku asli.</p>
   <div class="coverage">
     <div>
       <p class="tagline">fondasi dulu</p>
@@ -1966,7 +2048,7 @@ footer .hand{font-family:"Caveat",cursive;font-size:1.35rem;color:var(--accent)}
 <!-- ============ GLOSARIUM ============ -->
 <section class="block" id="glosarium">
   <h2>Glosarium mini</h2>
-  <p class="sub"><strong>Instruksi:</strong> ketik kata atau potongan kata pada kotak pencarian. Daftar di bawah langsung menyaring istilah yang cocok. Kosongkan kotak untuk melihat semuanya lagi.</p>
+  <p class="sub"><strong>Instruksi:</strong> ketik kata untuk menyaring istilah; kosongkan untuk melihat semuanya.</p>
   <div class="panel">
     <input class="search" id="gloss-search" type="search" placeholder="Cari istilah, misalnya: subjek, imbuhan, kohesi…" aria-label="Cari istilah dalam glosarium">
     <dl class="gloss" id="gloss-list"></dl>
@@ -1977,7 +2059,7 @@ footer .hand{font-family:"Caveat",cursive;font-size:1.35rem;color:var(--accent)}
 <!-- ============ KUIS ============ -->
 <section class="block" id="kuis">
   <h2>Kuis campuran: 10 soal</h2>
-  <p class="sub"><strong>Instruksi:</strong> ketuk satu jawaban untuk tiap soal. Penjelasan langsung muncul dan jawaban tidak bisa diubah, jadi pikirkan dulu sebelum mengetuk. Jawaban dan skor tersimpan otomatis di browser ini. Skor akhir tampil di bawah setelah semua soal terjawab. Tombol “Ulangi kuis” mengosongkan jawaban kuis ini untuk mencoba lagi.</p>
+  <p class="sub"><strong>Instruksi:</strong> ketuk satu jawaban; penjelasan langsung muncul, jawaban tidak bisa diubah, skor tersimpan otomatis.</p>
   <div class="panel">
     <div id="quiz"></div>
     <div class="quiz-foot">
@@ -1990,7 +2072,7 @@ footer .hand{font-family:"Caveat",cursive;font-size:1.35rem;color:var(--accent)}
 <!-- ============ DAFTAR PERIKSA ============ -->
 <section class="block" id="periksa">
   <h2>Daftar periksa menulis</h2>
-  <p class="sub"><strong>Instruksi:</strong> pakai daftar ini setelah draf tulisanmu jadi, bukan sambil menulis. Centang satu per satu sambil memeriksa naskahmu dari atas ke bawah. Centang tersimpan otomatis di browser ini, jadi tetap ada saat halaman dibuka lagi di browser dan perangkat yang sama.</p>
+  <p class="sub"><strong>Instruksi:</strong> centang sambil memeriksa draf yang sudah jadi; centang tersimpan otomatis.</p>
   <div class="panel">
     <div class="check" id="checklist">
       <label><input type="checkbox"><span><em>Di-</em> awalan serangkai (<em>disimpan</em>), <em>di</em> kata depan terpisah (<em>di server</em>).</span></label>
@@ -2029,7 +2111,7 @@ footer .hand{font-family:"Caveat",cursive;font-size:1.35rem;color:var(--accent)}
 <!-- ============ SUMBER ============ -->
 <section class="block" id="sumber">
   <h2>Jejak sumber</h2>
-  <p class="sub"><strong>Instruksi:</strong> tabel ini menunjukkan dari mana tiap modul berasal. Kalau ada kaidah yang ingin kamu pastikan, buka PDF aslinya pada baris yang bersangkutan. Halaman ini ringkasan belajar, bukan pengganti bukunya.</p>
+  <p class="sub"><strong>Instruksi:</strong> cek asal tiap modul di tabel ini; untuk kaidah yang meragukan, buka buku aslinya.</p>
   <div class="panel">
     <table class="src-table">
       <thead><tr><th>Sumber</th><th>Halaman</th><th>Peran di halaman ini</th></tr></thead>
@@ -2055,6 +2137,14 @@ footer .hand{font-family:"Caveat",cursive;font-size:1.35rem;color:var(--accent)}
 
 </div>
 
+<nav class="pager-bar" id="pager-bar" aria-label="Pindah halaman" hidden>
+  <div class="pager-inner">
+    <button class="pager-btn" id="pager-prev" type="button"></button>
+    <span class="pager-center" id="pager-center" aria-live="polite"></span>
+    <button class="pager-btn pager-next-link" id="pager-next" type="button"></button>
+  </div>
+</nav>
+
 <script>
 // ---------- Penyimpanan kemajuan (localStorage, tanpa server) ----------
 var STORAGE_KEY = 'belajar-bahasa-indonesia:kemajuan:v1';
@@ -2063,12 +2153,20 @@ var MODULE_NAMES = { 'modul-1':'Modul 1 · Ejaan dan tanda baca', 'modul-2':'Mod
   'modul-3':'Modul 3 · Tata istilah', 'modul-4':'Modul 4 · Kalimat', 'modul-5':'Modul 5 · Paragraf',
   'modul-6':'Modul 6 · Peta Tata Bahasa Baku', 'modul-7':'Modul 7 · Laboratorium Tanda Baca',
   'modul-8':'Modul 8 · Pendalaman EYD' };
+var PAGE_LABELS = { beranda:'Beranda', peta:'Peta cakupan', glosarium:'Glosarium',
+  kuis:'Kuis campuran', periksa:'Daftar periksa', sumber:'Jejak sumber' };
+var PAGE_SHORT = { beranda:'Beranda', 'modul-1':'Modul 1 · Ejaan', 'modul-2':'Modul 2 · Bentuk kata',
+  'modul-3':'Modul 3 · Tata istilah', 'modul-4':'Modul 4 · Kalimat', 'modul-5':'Modul 5 · Paragraf',
+  'modul-6':'Modul 6 · Peta TBBI', 'modul-7':'Modul 7 · Lab tanda baca', 'modul-8':'Modul 8 · Pendalaman EYD',
+  peta:'Peta cakupan', glosarium:'Glosarium', kuis:'Kuis campuran', periksa:'Daftar periksa', sumber:'Jejak sumber' };
+var PAGE_IDS = ['beranda','modul-1','modul-2','modul-3','modul-4','modul-5','modul-6','modul-7','modul-8',
+  'peta','glosarium','kuis','periksa','sumber'];
 function emptyState(){
   var quizzes = {};
   Object.keys(QUIZ_LENGTHS).forEach(function(k){ quizzes[k] = new Array(QUIZ_LENGTHS[k]).fill(null); });
   return { app:'halaman-belajar-bahasa-indonesia', version:1, savedAt:null,
            done:{}, quizzes:quizzes, checklist:new Array(28).fill(false),
-           filters:{}, lastModule:null };
+           filters:{}, lastModule:null, lastPage:null };
 }
 function sanitizeState(raw){
   if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return null;
@@ -2097,6 +2195,7 @@ function sanitizeState(raw){
     });
   }
   if (typeof raw.lastModule === 'string' && MODULE_NAMES[raw.lastModule]) st.lastModule = raw.lastModule;
+  if (typeof raw.lastPage === 'string' && PAGE_IDS.indexOf(raw.lastPage) > -1) st.lastPage = raw.lastPage;
   if (typeof raw.savedAt === 'string') st.savedAt = raw.savedAt;
   return st;
 }
@@ -2131,6 +2230,39 @@ function hasProgress(st){
   return Object.keys(st.quizzes).some(function(k){ return st.quizzes[k].some(function(v){ return v !== null; }); });
 }
 
+// ---------- Mode gelap/terang (pilihan tersimpan, awal mengikuti sistem) ----------
+var THEME_KEY = 'belajar-bahasa-indonesia:tema';
+var themeToggle = document.getElementById('theme-toggle');
+function effectiveTheme(){
+  return document.documentElement.getAttribute('data-theme') ||
+    (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+}
+function updateThemeToggle(){
+  if (!themeToggle) return;
+  var dark = effectiveTheme() === 'dark';
+  themeToggle.innerHTML = '<span aria-hidden="true">' + (dark ? '☀' : '☾') + '</span>' +
+    '<span class="theme-label">' + (dark ? 'Mode terang' : 'Mode gelap') + '</span>';
+  themeToggle.setAttribute('aria-pressed', dark ? 'true' : 'false');
+  themeToggle.setAttribute('aria-label', dark ? 'Ganti ke mode terang' : 'Ganti ke mode gelap');
+}
+if (themeToggle){
+  themeToggle.addEventListener('click', function(){
+    var next = effectiveTheme() === 'dark' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', next);
+    try { window.localStorage.setItem(THEME_KEY, next); } catch (e) { /* pilihan berlaku selama halaman terbuka */ }
+    updateThemeToggle();
+  });
+  if (window.matchMedia){
+    var schemeQuery = window.matchMedia('(prefers-color-scheme: dark)');
+    if (schemeQuery.addEventListener){
+      schemeQuery.addEventListener('change', function(){
+        if (!document.documentElement.getAttribute('data-theme')) updateThemeToggle();
+      });
+    }
+  }
+  updateThemeToggle();
+}
+
 // ---------- Kemajuan modul ----------
 var done = state.done;
 var fill = document.getElementById('progress-fill');
@@ -2143,8 +2275,12 @@ function updateProgress(){
   label.textContent = 'Kemajuan: ' + n + ' dari 8 modul';
   pct.textContent = Math.round(n/8*100) + '%';
   bar.setAttribute('aria-valuenow', n);
-  document.querySelectorAll('[data-chip]').forEach(function(chip){
-    chip.classList.toggle('done', !!done[chip.getAttribute('data-chip')]);
+  document.querySelectorAll('.page-nums a').forEach(function(chip){
+    var id = chip.getAttribute('data-page-link');
+    var isDone = !!done[id.slice(6)];
+    chip.classList.toggle('done', isDone);
+    chip.setAttribute('aria-label', MODULE_NAMES[id].replace(' · ', ': ') +
+      (isDone ? ' (sudah ditandai selesai)' : ''));
   });
 }
 function applyDone(){
@@ -2166,35 +2302,281 @@ document.querySelectorAll('[data-done]').forEach(function(btn){
 });
 applyDone();
 
-// Modul terakhir: dari ketukan tombol modul dan modul yang sedang terlihat
+// Halaman terakhir yang dibuka, untuk tautan lanjut di panel Kemajuan
 function updateResume(){
   var row = document.getElementById('resume-row');
   var link = document.getElementById('resume-link');
-  if (state.lastModule && MODULE_NAMES[state.lastModule]){
-    link.href = '#' + state.lastModule;
-    link.textContent = MODULE_NAMES[state.lastModule];
+  var lastId = state.lastPage || state.lastModule;
+  var label = lastId && (MODULE_NAMES[lastId] || PAGE_LABELS[lastId]);
+  if (label && lastId !== 'beranda'){
+    link.href = '#' + lastId;
+    link.textContent = label;
     row.hidden = false;
   } else { row.hidden = true; }
 }
-function rememberModule(id){
-  if (!MODULE_NAMES[id] || state.lastModule === id) return;
-  state.lastModule = id;
-  updateResume();
-  saveState();
+// ---------- Tampilan per halaman: satu modul/halaman tampil pada satu waktu ----------
+// Urutan halaman untuk tombol Sebelumnya/Berikutnya. Pindah halaman tidak pernah
+// mensyaratkan modul ditandai selesai atau kuis dijawab.
+var PAGE_ELEMENTS = { beranda:['beranda','kemajuan'], 'modul-7':['modul-7','latihan-tanda'] };
+var SUB_ANCHORS = { 'lab-2':'modul-2', 'lab-3':'modul-3', 'lab-4':'modul-4', 'lab-5':'modul-5',
+  'lab-6':'modul-6', 'latihan-tanda':'modul-7', 'kemajuan':'beranda' };
+var footerEl = document.querySelector('footer');
+var pageHeadEl = document.getElementById('page-head');
+var pageKickerEl = document.getElementById('page-kicker');
+var pageNoteEl = document.getElementById('page-note');
+var pagerBarEl = document.getElementById('pager-bar');
+var pagerPrevEl = document.getElementById('pager-prev');
+var pagerNextEl = document.getElementById('pager-next');
+var pagerCenterEl = document.getElementById('pager-center');
+var currentPage = null;
+function pageElements(id){
+  return (PAGE_ELEMENTS[id] || [id]).map(function(elId){
+    return document.getElementById(elId);
+  }).filter(Boolean);
 }
-document.querySelectorAll('nav.chips a[href^="#modul-"]').forEach(function(a){
-  a.addEventListener('click', function(){ rememberModule(a.getAttribute('href').slice(1)); });
-});
-if ('IntersectionObserver' in window){
-  var seenModules = new IntersectionObserver(function(entries){
-    entries.forEach(function(en){ if (en.isIntersecting) rememberModule(en.target.id); });
-  }, { rootMargin:'-30% 0px -55% 0px' });
-  Object.keys(MODULE_NAMES).forEach(function(id){
-    var el = document.getElementById(id);
-    if (el) seenModules.observe(el);
+function pageLabel(id){ return MODULE_NAMES[id] || PAGE_LABELS[id] || id; }
+function isModulePage(id){ return !!MODULE_NAMES[id]; }
+function pageCenterLabel(id){
+  if (isModulePage(id)) return 'Modul ' + id.slice(6) + ' dari 8';
+  return PAGE_SHORT[id] || pageLabel(id);
+}
+function pagerButtonHTML(dir, id){
+  return '<span class="pager-dir">' + dir + '</span>' +
+    '<span class="pager-title">' + (PAGE_SHORT[id] || pageLabel(id)) + '</span>';
+}
+function showPage(id, opts){
+  opts = opts || {};
+  if (PAGE_IDS.indexOf(id) < 0) id = 'beranda';
+  currentPage = id;
+  PAGE_IDS.forEach(function(pid){
+    pageElements(pid).forEach(function(el){
+      el.classList.toggle('page-hidden', pid !== id);
+    });
   });
+  if (footerEl) footerEl.classList.toggle('page-hidden', id !== 'beranda');
+  document.querySelectorAll('[data-page-link]').forEach(function(a){
+    if (a.getAttribute('data-page-link') === id) a.setAttribute('aria-current', 'page');
+    else a.removeAttribute('aria-current');
+  });
+  if (id === 'beranda'){
+    pageHeadEl.hidden = true;
+  } else {
+    pageHeadEl.hidden = false;
+    pageKickerEl.textContent = isModulePage(id)
+      ? MODULE_NAMES[id].replace(' · ', ' dari 8 · ')
+      : 'Latihan & alat · ' + pageLabel(id);
+    pageNoteEl.textContent = isModulePage(id)
+      ? 'Kamu boleh lanjut kapan pun, tidak harus menyelesaikan modul ini dulu.'
+      : 'Kamu boleh kembali ke modul mana pun kapan pun lewat nomor 1–8 di atas.';
+  }
+  var idx = PAGE_IDS.indexOf(id);
+  var prevId = idx > 0 ? PAGE_IDS[idx - 1] : null;
+  var nextId = idx < PAGE_IDS.length - 1 ? PAGE_IDS[idx + 1] : null;
+  pagerBarEl.hidden = false;
+  pagerCenterEl.textContent = pageCenterLabel(id);
+  pagerPrevEl.disabled = !prevId;
+  pagerPrevEl.innerHTML = prevId ? pagerButtonHTML('← Sebelumnya', prevId)
+    : '<span class="pager-dir">← Sebelumnya</span><span class="pager-title">Sudah di awal</span>';
+  pagerNextEl.disabled = !nextId;
+  pagerNextEl.innerHTML = nextId ? pagerButtonHTML('Berikutnya →', nextId)
+    : '<span class="pager-dir">Berikutnya →</span><span class="pager-title">Halaman terakhir</span>';
+  document.title = id === 'beranda'
+    ? 'Halaman Belajar Bahasa Indonesia'
+    : pageLabel(id) + ' — Halaman Belajar Bahasa Indonesia';
+  state.lastPage = id;
+  if (isModulePage(id)) state.lastModule = id;
+  updateResume();
+  if (opts.save !== false) saveState();
+  try {
+    if (opts.replace) history.replaceState(null, '', '#' + id);
+    else if (opts.push !== false) history.pushState(null, '', '#' + id);
+  } catch (e) { /* riwayat tidak bisa diubah di sebagian iframe; navigasi tetap jalan */ }
+  if (opts.target){
+    var targetEl = document.getElementById(opts.target);
+    if (targetEl) targetEl.scrollIntoView({ block:'start', behavior:'instant' });
+  } else if (opts.scroll !== false){
+    window.scrollTo({ top:0, left:0, behavior:'instant' });
+    if (window.requestAnimationFrame){
+      requestAnimationFrame(function(){
+        if (currentPage === id) window.scrollTo({ top:0, left:0, behavior:'instant' });
+      });
+    }
+  }
+  if (opts.focus){
+    var firstEl = pageElements(id)[0];
+    var heading = firstEl && firstEl.querySelector('h1, h2');
+    if (heading){
+      heading.setAttribute('tabindex', '-1');
+      heading.focus({ preventScroll:true });
+    }
+  }
 }
-updateResume();
+function goRelative(delta){
+  var idx = PAGE_IDS.indexOf(currentPage) + delta;
+  if (idx >= 0 && idx < PAGE_IDS.length) showPage(PAGE_IDS[idx], { focus:true });
+}
+pagerPrevEl.addEventListener('click', function(){ goRelative(-1); });
+pagerNextEl.addEventListener('click', function(){ goRelative(1); });
+
+// Pager di akhir tiap halaman menggantikan tautan "modul berikutnya" lama.
+document.querySelectorAll('.next-link').forEach(function(a){ a.classList.add('page-hidden'); });
+PAGE_IDS.forEach(function(id, idx){
+  var els = pageElements(id);
+  var host = els[els.length - 1];
+  if (!host) return;
+  var nav = document.createElement('nav');
+  nav.className = 'page-pager';
+  nav.setAttribute('aria-label', 'Pindah halaman dari ' + pageLabel(id));
+  var row = document.createElement('div');
+  row.className = 'row';
+  if (idx > 0){
+    var prev = document.createElement('a');
+    prev.className = 'pager-btn';
+    prev.href = '#' + PAGE_IDS[idx - 1];
+    prev.innerHTML = pagerButtonHTML('← Sebelumnya', PAGE_IDS[idx - 1]);
+    row.appendChild(prev);
+  }
+  var next = document.createElement('a');
+  next.className = 'pager-btn pager-next-link';
+  if (idx < PAGE_IDS.length - 1){
+    next.href = '#' + PAGE_IDS[idx + 1];
+    next.innerHTML = pagerButtonHTML('Berikutnya →', PAGE_IDS[idx + 1]);
+  } else {
+    next.href = '#beranda';
+    next.innerHTML = pagerButtonHTML('Kembali →', 'beranda');
+  }
+  row.appendChild(next);
+  var note = document.createElement('p');
+  note.className = 'free-note';
+  note.textContent = 'Kamu boleh lanjut kapan pun, tidak harus menyelesaikan modul ini dulu. ' +
+    'Semua halaman selalu bisa dibuka dalam urutan apa pun.';
+  nav.appendChild(row);
+  nav.appendChild(note);
+  host.appendChild(nav);
+});
+
+// Semua tautan internal menjadi navigasi halaman, bukan scroll melewati modul lain.
+document.addEventListener('click', function(e){
+  var a = e.target.closest ? e.target.closest('a[href^="#"]') : null;
+  if (!a) return;
+  var id = a.getAttribute('href').slice(1);
+  if (PAGE_IDS.indexOf(id) > -1){
+    e.preventDefault();
+    showPage(id, { focus:true });
+  } else if (SUB_ANCHORS[id]){
+    e.preventDefault();
+    showPage(SUB_ANCHORS[id], { target:id });
+  }
+});
+function pageFromHash(){
+  var id = window.location.hash.replace(/^#/, '');
+  if (PAGE_IDS.indexOf(id) > -1) return { page:id, target:null };
+  if (SUB_ANCHORS[id]) return { page:SUB_ANCHORS[id], target:id };
+  return null;
+}
+window.addEventListener('popstate', function(){
+  var found = pageFromHash();
+  if (found && found.page !== currentPage) showPage(found.page, { push:false, target:found.target });
+  else if (!found && currentPage !== 'beranda') showPage('beranda', { push:false });
+});
+window.addEventListener('hashchange', function(){
+  var found = pageFromHash();
+  if (found && found.page !== currentPage) showPage(found.page, { push:false, target:found.target });
+});
+
+// Halaman awal: tautan #… bila ada, kalau tidak halaman terakhir yang tersimpan.
+var initialHash = pageFromHash();
+if (initialHash){
+  showPage(initialHash.page, { push:false, replace:true, save:false, target:initialHash.target });
+} else {
+  showPage(state.lastPage || state.lastModule || 'beranda',
+    { push:false, replace:true, save:false });
+}
+
+// ---------- Kartu bolak-balik: contoh tepat vs perlu diperbaiki ----------
+// Sisi depan menampilkan dua pilihan tanpa label; pengguna memilih dulu (atau
+// menekan "Lihat jawaban"), kartu berbalik menunjukkan jawaban dan alasannya.
+document.querySelectorAll('.contoh h3').forEach(function(h){
+  h.textContent = 'Kartu bolak-balik: mana yang tepat?';
+});
+function flipOptionHTML(el, letter){
+  var clone = el.cloneNode(true);
+  var lbl = clone.querySelector('.lbl');
+  if (lbl) lbl.remove();
+  return '<span class="flip-letter">' + letter + '.</span>' + clone.innerHTML;
+}
+document.querySelectorAll('.pair, .mini').forEach(function(box, idx){
+  var ok = box.querySelector(':scope > .ok');
+  var no = box.querySelector(':scope > .no');
+  if (!ok || !no || !box.parentNode) return;
+  var flip = document.createElement('div');
+  flip.className = 'flip';
+  var inner = document.createElement('div');
+  inner.className = 'flip-inner';
+  var front = document.createElement('div');
+  front.className = 'flip-face flip-front';
+  var back = document.createElement('div');
+  back.className = 'flip-face flip-back';
+  var question = document.createElement('p');
+  question.className = 'flip-q';
+  question.textContent = 'Mana yang tepat? Pilih dulu — kartunya berbalik menunjukkan jawaban.';
+  front.appendChild(question);
+  var verdict = document.createElement('p');
+  verdict.className = 'flip-verdict';
+  verdict.textContent = 'Jawabannya:';
+  var showBtn = document.createElement('button');
+  showBtn.type = 'button';
+  showBtn.className = 'flip-show';
+  showBtn.textContent = 'Lihat jawaban';
+  var backBtn = document.createElement('button');
+  backBtn.type = 'button';
+  backBtn.className = 'flip-back-btn';
+  backBtn.textContent = '↩ Balik ke pertanyaan';
+  function setFace(flipped){
+    flip.classList.toggle('flipped', flipped);
+    front.setAttribute('aria-hidden', flipped ? 'true' : 'false');
+    back.setAttribute('aria-hidden', flipped ? 'false' : 'true');
+    front.querySelectorAll('button').forEach(function(b){ b.tabIndex = flipped ? -1 : 0; });
+    backBtn.tabIndex = flipped ? 0 : -1;
+  }
+  function reveal(correct){
+    verdict.className = 'flip-verdict' + (correct === null ? '' : correct ? ' good' : ' bad');
+    verdict.textContent = correct === null ? 'Jawabannya:'
+      : correct ? 'Tepat! Ini alasannya:'
+      : 'Belum tepat. Yang benar yang bertanda ✓ — ini alasannya:';
+    setFace(true);
+    backBtn.focus({ preventScroll:true });
+  }
+  var options = idx % 2
+    ? [{ el:no, correct:false }, { el:ok, correct:true }]
+    : [{ el:ok, correct:true }, { el:no, correct:false }];
+  options.forEach(function(opt, i){
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'flip-opt';
+    btn.innerHTML = flipOptionHTML(opt.el, i ? 'B' : 'A');
+    btn.addEventListener('click', function(){
+      front.querySelectorAll('.flip-opt').forEach(function(b){ b.classList.remove('chosen'); });
+      btn.classList.add('chosen');
+      reveal(opt.correct);
+    });
+    front.appendChild(btn);
+  });
+  showBtn.addEventListener('click', function(){ reveal(null); });
+  front.appendChild(showBtn);
+  backBtn.addEventListener('click', function(){
+    setFace(false);
+    showBtn.focus({ preventScroll:true });
+  });
+  box.parentNode.insertBefore(flip, box);
+  back.appendChild(verdict);
+  back.appendChild(box);
+  back.appendChild(backBtn);
+  inner.appendChild(front);
+  inner.appendChild(back);
+  flip.appendChild(inner);
+  setFace(false);
+});
 
 // ---------- Glosarium ----------
 var glossary = [
@@ -2558,7 +2940,7 @@ function applyAllState(){
   Object.keys(quizRenderers).forEach(function(k){ quizRenderers[k](); });
   applyChecklist();
   applyAllFilters();
-  updateResume();
+  showPage(state.lastPage || state.lastModule || 'beranda', { push:false, replace:true });
 }
 var confirmBox = document.getElementById('save-confirm');
 var confirmText = document.getElementById('save-confirm-text');
@@ -2606,7 +2988,7 @@ importFile.addEventListener('change', function(){
       setStatus('File itu tidak bisa dibaca sebagai cadangan kemajuan halaman ini. Kemajuanmu tidak berubah.');
       return;
     }
-    askConfirm('Impor akan mengganti kemajuan yang ada di browser ini (modul selesai, jawaban dan skor, centang, filter, dan modul terakhir) dengan isi file “' + file.name + '”. Materi tetap bisa dilihat kembali. Lanjutkan?', function(){
+    askConfirm('Impor akan mengganti kemajuan yang ada di browser ini (modul selesai, jawaban dan skor, centang, filter, dan halaman terakhir) dengan isi file “' + file.name + '”. Materi tetap bisa dilihat kembali. Lanjutkan?', function(){
       state = incoming;
       applyAllState();
       saveState('Kemajuan dari file berhasil diimpor dan tersimpan di browser ini');
@@ -2616,7 +2998,7 @@ importFile.addEventListener('change', function(){
   });
 });
 document.getElementById('reset-progress').addEventListener('click', function(){
-  askConfirm('Atur ulang akan menghapus semua kemajuan di browser ini: modul selesai, jawaban dan skor semua kuis/latihan, centang daftar periksa, filter, dan modul terakhir. Materinya tidak hilang dan tetap bisa dibaca. Bila ragu, ekspor JSON dulu sebagai cadangan. Lanjutkan?', function(){
+  askConfirm('Atur ulang akan menghapus semua kemajuan di browser ini: modul selesai, jawaban dan skor semua kuis/latihan, centang daftar periksa, filter, dan halaman terakhir. Materinya tidak hilang dan tetap bisa dibaca. Bila ragu, ekspor JSON dulu sebagai cadangan. Lanjutkan?', function(){
     state = emptyState();
     applyAllState();
     if (storageOK){
