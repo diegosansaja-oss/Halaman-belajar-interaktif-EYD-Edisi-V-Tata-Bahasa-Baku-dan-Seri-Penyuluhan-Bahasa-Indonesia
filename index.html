@@ -131,7 +131,9 @@ a{color:var(--teal2)}
 .flip-front{display:flex;flex-direction:column;gap:9px;justify-content:center}
 .flip-q{font-family:"Caveat",cursive;font-size:1.3rem;color:var(--accent)}
 .flip-opt{text-align:left;background:var(--surface2);color:var(--ink);border:1.5px solid var(--line);
-  border-radius:12px;padding:11px 14px}
+  border-radius:12px;padding:11px 14px;font-weight:400}
+/* sisi depan: tidak ada penebalan yang bisa jadi penanda jawaban benar */
+.flip-opt b,.flip-opt strong{font-weight:inherit}
 .flip-opt:hover{border-color:var(--teal2)}
 .flip-opt.chosen{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
 .flip-letter{font-weight:700;color:var(--accent);margin-right:8px}
@@ -2494,8 +2496,12 @@ if (initialHash){
 }
 
 // ---------- Kartu bolak-balik: contoh tepat vs perlu diperbaiki ----------
-// Sisi depan menampilkan dua pilihan tanpa label; pengguna memilih dulu (atau
-// menekan "Lihat jawaban"), kartu berbalik menunjukkan jawaban dan alasannya.
+// Sisi depan menampilkan dua pilihan tanpa label dan tanpa penanda visual:
+// label "Tepat"/"Perlu diperbaiki" dibuang dan penebalan (b/strong) dilepas,
+// jadi kedua pilihan sama bobot, warna, dan latarnya. Huruf miring dipertahankan
+// karena pada beberapa kartu kemiringan itu sendiri bahan yang diuji (judul
+// buku, nama Latin). Penebalan dan tanda ✓/✗ baru muncul di sisi belakang,
+// setelah pengguna memilih atau menekan "Lihat jawaban".
 document.querySelectorAll('.contoh h3').forEach(function(h){
   h.textContent = 'Kartu bolak-balik: mana yang tepat?';
 });
@@ -2503,6 +2509,9 @@ function flipOptionHTML(el, letter){
   var clone = el.cloneNode(true);
   var lbl = clone.querySelector('.lbl');
   if (lbl) lbl.remove();
+  clone.querySelectorAll('b, strong').forEach(function(bold){
+    bold.replaceWith.apply(bold, Array.prototype.slice.call(bold.childNodes));
+  });
   return '<span class="flip-letter">' + letter + '.</span>' + clone.innerHTML;
 }
 document.querySelectorAll('.pair, .mini').forEach(function(box, idx){
@@ -2547,7 +2556,10 @@ document.querySelectorAll('.pair, .mini').forEach(function(box, idx){
     setFace(true);
     backBtn.focus({ preventScroll:true });
   }
-  var options = idx % 2
+  // Urutan pilihan diacak sekali per kartu saat halaman dimuat, supaya jawaban
+  // benar tidak selalu di posisi yang sama dan tidak berpola selang-seling.
+  // Urutannya tetap selama kartu dibolak-balik.
+  var options = Math.random() < 0.5
     ? [{ el:no, correct:false }, { el:ok, correct:true }]
     : [{ el:ok, correct:true }, { el:no, correct:false }];
   options.forEach(function(opt, i){
@@ -2565,6 +2577,8 @@ document.querySelectorAll('.pair, .mini').forEach(function(box, idx){
   showBtn.addEventListener('click', function(){ reveal(null); });
   front.appendChild(showBtn);
   backBtn.addEventListener('click', function(){
+    // Sorotan pilihan sebelumnya dibersihkan, supaya sisi depan kembali netral.
+    front.querySelectorAll('.flip-opt').forEach(function(b){ b.classList.remove('chosen'); });
     setFace(false);
     showBtn.focus({ preventScroll:true });
   });
@@ -2722,6 +2736,32 @@ var punctData = [
    why:'Apostrof untuk penghilangan bagian kata lazim dalam ragam nonstandar. Tulisan baku menulis kata secara utuh.'}
 ];
 var quizRenderers = {};
+// Urutan tampil pilihan kuis diacak per soal dengan benih tetap (kunci kuis +
+// nomor soal), supaya jawaban benar tidak selalu di posisi yang sama, tetapi
+// urutannya stabil setelah reload dan setelah soal dijawab. Yang disimpan di
+// kemajuan tetap nomor pilihan aslinya, jadi jawaban lama tetap dinilai benar.
+function quizOrder(key, qi, count){
+  var seed = 2166136261, text = key + '|' + qi;
+  for (var c = 0; c < text.length; c++){
+    seed ^= text.charCodeAt(c);
+    seed = Math.imul(seed, 16777619);
+  }
+  var a = seed >>> 0;
+  function rnd(){
+    a = (a + 0x6D2B79F5) >>> 0;
+    var t = a;
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  }
+  var order = [];
+  for (var i = 0; i < count; i++) order.push(i);
+  for (var j = count - 1; j > 0; j--){
+    var k = Math.floor(rnd() * (j + 1));
+    var tmp = order[j]; order[j] = order[k]; order[k] = tmp;
+  }
+  return order;
+}
 function makeQuiz(key, data, quizEl, scoreEl, resetBtn){
   if (!state.quizzes[key] || state.quizzes[key].length !== data.length){
     state.quizzes[key] = new Array(data.length).fill(null);
@@ -2752,9 +2792,9 @@ function makeQuiz(key, data, quizEl, scoreEl, resetBtn){
       opts.className = 'opts';
       var explain = document.createElement('p');
       explain.className = 'explain';
-      item.opts.forEach(function(opt, oi){
+      quizOrder(key, qi, item.opts.length).forEach(function(oi){
         var b = document.createElement('button');
-        b.type = 'button'; b.textContent = opt;
+        b.type = 'button'; b.textContent = item.opts[oi];
         if (chosen !== null){
           b.disabled = true;
           if (oi === item.ans) b.classList.add('correct');
