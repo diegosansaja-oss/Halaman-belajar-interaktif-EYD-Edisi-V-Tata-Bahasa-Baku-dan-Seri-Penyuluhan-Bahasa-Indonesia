@@ -5371,7 +5371,85 @@ const TK_ASPEK = new Set(('kapital nonkapital kecil miring tegak koma titik hubu
   'serapan baku').split(' '));
 const TK_UMUM = new Set(('huruf kata penulisan menuliskan penggunaan memakai ' +
   'sebutan nama orang umum khusus contoh kaidah aturan bahasa indonesia kalimat ' +
-  'unsur bentuk sebelum sesudah antara awal akhir juga sudah di ke').split(' '));
+  'unsur bentuk sebelum sesudah antara awal akhir juga sudah di ke harus wajib ' +
+  'kapan mana mengapa siapa berapa boleh bisa ingin mau saya aku kami kita anda ' +
+  'menurut sebaiknya misalnya contohnya secara dalam skripsi tesis disertasi ' +
+  'makalah tulisan istilah ungkapan frasa tanda').split(' '));
+// Aspek kuat adalah hal yang benar-benar ditanyakan (miring, kapital, koma,
+// terpisah, dan sebagainya). Kata kerja kaidah seperti "ditulis/dipakai"
+// terlalu umum untuk menjadi bukti relevansi: kalimat "gabungan kata itu
+// harus ditulis terpisah" tidak menjawab pertanyaan tentang huruf miring.
+const TK_ASPEK_KUAT = new Set(('kapital nonkapital kecil miring tegak koma titik ' +
+  'hubung terpisah serangkai digabung dipisah singkatan akronim serapan baku').split(' '));
+// Padanan kata asing yang lazim, hanya untuk memperluas pencarian kaidah
+// terdekat di dalam sumber sendiri. Padanan ini tidak pernah diubah menjadi
+// jawaban pasti: bila kata yang ditanyakan tidak ada di indeks, hasilnya
+// tetap dinyatakan belum cukup pasti.
+const TK_PADANAN = {
+  online: ['daring', 'istilah asing', 'bahasa asing', 'huruf miring'],
+  offline: ['luring', 'istilah asing', 'bahasa asing', 'huruf miring'],
+  download: ['unduh', 'istilah asing', 'huruf miring'],
+  upload: ['unggah', 'istilah asing', 'huruf miring'],
+  software: ['perangkat lunak', 'istilah asing', 'huruf miring'],
+  hardware: ['perangkat keras', 'istilah asing', 'huruf miring'],
+  email: ['surel', 'istilah asing', 'huruf miring'],
+  file: ['berkas', 'istilah asing', 'huruf miring'],
+  website: ['situs web', 'istilah asing', 'huruf miring'],
+  smartphone: ['ponsel pintar', 'istilah asing', 'huruf miring'],
+};
+const TK_SINONIM = {
+  kapital: 'huruf besar huruf pertama', kecil: 'nonkapital huruf kecil',
+  miring: 'italik huruf miring istilah asing bahasa asing',
+  tegak: 'huruf tegak', serapan: 'penyerapan istilah serapan',
+  digabung: 'serangkai digabung', dipisah: 'terpisah dipisah',
+  jabatan: 'pangkat nama jabatan',
+  koma: 'tanda koma anak kalimat induk kalimat',
+  sehingga: 'anak kalimat induk kalimat tanda koma',
+  asing: 'istilah asing serapan bahasa asing', hubung: 'tanda hubung kata ulang',
+  singkatan: 'akronim singkatan', baku: 'bentuk baku',
+  atas: 'kata depan di atas terpisah', bawah: 'kata depan di bawah terpisah',
+};
+// Istilah jangkar: kata yang benar-benar ditanyakan pengguna, yaitu kata
+// dalam tanda kutip, kata sesudah "kata/istilah/ungkapan/frasa", atau kata
+// asing yang padanannya dikenal. Jangkar inilah yang harus terbukti ada di
+// sumber sebelum panel boleh menjawab dengan yakin.
+function tkJangkar(question) {
+  const hasil = [];
+  const tambah = (t) => {
+    if (t && t.length > 1 && !TK_ASPEK.has(t) && !TK_UMUM.has(t) &&
+        !TK_STOP.has(t) && !hasil.includes(t)) hasil.push(t);
+  };
+  const kutip = question.match(/["“”'‘’*]([^"“”'‘’*]{2,40})["“”'‘’*]/g) || [];
+  for (const k of kutip) tkTokenize(k).forEach(tambah);
+  const sesudah = question.toLowerCase()
+    .matchAll(/\b(?:kata|istilah|ungkapan|frasa)\s+([a-zà-ÿ0-9-]+)/g);
+  for (const m of sesudah) tambah(m[1]);
+  for (const t of tkTokenize(question)) if (TK_PADANAN[t]) tambah(t);
+  return hasil;
+}
+function tkKataTerkait(question) {
+  const frasa = [];
+  for (const t of new Set(tkTokenize(question))) {
+    for (const p of TK_PADANAN[t] || []) if (!frasa.includes(p)) frasa.push(p);
+  }
+  return frasa;
+}
+function tkAspekAda(aspek, k) {
+  return aspek.some((t) => {
+    if (k.tokens.has(t)) return true;
+    if (t === 'kecil') return /nonkapital|huruf kecil|awal kecil/.test(k.rendah);
+    if (t === 'kapital') return k.tokens.has('nonkapital');
+    if (t === 'digabung' || t === 'serangkai') {
+      return /serangkai|digabung|dirangkaikan/.test(k.rendah);
+    }
+    if (t === 'dipisah' || t === 'terpisah') {
+      return /terpisah|dipisah|dipisahkan/.test(k.rendah);
+    }
+    if (t === 'miring') return /italik/.test(k.rendah);
+    if (t === 'tegak') return /tidak ditulis dengan huruf miring/.test(k.rendah);
+    return false;
+  });
+}
 const TK_SYARAT = /\b(bila|apabila|jika|ketika|kecuali|dalam hal|sebagai|menggantikan|pengganti|diikuti|tidak diikuti|hanya|sepanjang|asalkan)\b/i;
 const TK_LANJUTAN = /^(oleh karena itu|jadi|namun|sebaliknya|akan tetapi|dengan demikian|selain itu|artinya|maksudnya)\b/i;
 const TK_KONTRAS = /\b(namun|sebaliknya|akan tetapi|kecuali|sedangkan|berbeda)\b/i;
@@ -5388,7 +5466,21 @@ function tkJawabanSingkat(question, results, opsi) {
   opsi = opsi || {};
   const qTokens = [...new Set(tkTokenize(question))];
   const aspek = qTokens.filter((t) => TK_ASPEK.has(t));
+  const aspekKuat = aspek.filter((t) => TK_ASPEK_KUAT.has(t));
   const spesifik = qTokens.filter((t) => !TK_ASPEK.has(t) && !TK_UMUM.has(t));
+  const jangkar = tkJangkar(question);
+  const jangkarHilang = jangkar.filter((t) => !tkBm25.df.get(t));
+  // Gerbang jangkar: kata yang ditanyakan tidak ada sama sekali di indeks
+  // (mis. "online", 0 dari 2.851 potongan), jadi sumber tidak mungkin
+  // menyatakan penulisan kata itu secara eksplisit. Jawaban pasti dilarang;
+  // pemanggil turun ke jalur ragu + kaidah terdekat berlabel.
+  if (!opsi.terdekat && jangkarHilang.length) return null;
+  // Kata topik untuk menilai relevansi kaidah terdekat: kata spesifik yang
+  // memang ada di indeks, ditambah padanan/sinonim kaidahnya.
+  const kataTopik = [...new Set(spesifik.filter((t) => tkBm25.df.get(t))
+    .concat(tkTokenize(tkKataTerkait(question).join(' ')))
+    .concat(tkTokenize(opsi.kataTambahan || '')))]
+    .filter((t) => !TK_ASPEK.has(t) && !TK_UMUM.has(t));
   const frasa = [];
   const mentah = question.toLowerCase().match(/[a-zà-ÿ0-9]+/g) || [];
   for (let i = 0; i + 1 < mentah.length; i++) {
@@ -5405,8 +5497,21 @@ function tkJawabanSingkat(question, results, opsi) {
       const tokens = new Set(tkTokenize(kalimat));
       let skor = 0;
       for (const t of qTokens) if (tokens.has(t)) skor += tkIdf(t);
+      if (opsi.terdekat) {
+        for (const t of kataTopik) if (tokens.has(t)) skor += 0.7 * tkIdf(t);
+      }
       skor /= Math.sqrt(Math.max(tokens.size, 1));
-      for (const f of frasa) if (rendah.includes(f)) skor += 2.5;
+      for (const f of frasa) if (rendah.includes(f)) {
+        skor += f.split(' ').some((w) => spesifik.includes(w)) ? 4 : 2.5;
+      }
+      // Relevansi aspek/topik mengalahkan kemiripan kata umum: kalimat
+      // tentang aspek yang ditanyakan dan topiknya naik, kalimat tentang
+      // aspek lain (mis. terpisah saat yang ditanya miring) turun.
+      const probe = { kalimat, rendah, tokens };
+      if (aspekKuat.length && tkAspekAda(aspekKuat, probe)) skor += 1.6;
+      if (kataTopik.some((t) => tokens.has(t))) skor += 1.2;
+      if (aspekKuat.length && !tkAspekAda(aspekKuat, probe) &&
+          [...TK_ASPEK_KUAT].some((t) => tokens.has(t))) skor -= 2.5;
       if (/\b(digunakan|ditulis|dipakai|tidak digunakan|tidak dipakai|harus|wajib)\b/i.test(kalimat)) skor += 0.8;
       if (/^(misalnya|contoh|salah|benar)\b/i.test(kalimat)) skor -= 1.2;
       if (/\batau tidak\b|\bdigabung atau dipisah\b|\bkapital atau kecil\b/i.test(question) &&
@@ -5418,23 +5523,49 @@ function tkJawabanSingkat(question, results, opsi) {
     });
   });
   kandidat.sort((a, b) => b.skor - a.skor);
+  const diPotongan = (k, daftar) => daftar.some((t) =>
+    new RegExp('\\b' + t + '\\b').test(k.m.x.toLowerCase()));
   const lolos = (k, longgarAspek) => {
-    if (!longgarAspek && aspek.length && !aspek.some((t) => k.tokens.has(t) ||
-        (t === 'kecil' && /nonkapital|huruf kecil|awal kecil/.test(k.rendah)) ||
-        (t === 'digabung' && /serangkai|digabung/.test(k.rendah)) ||
-        (t === 'dipisah' && /terpisah|dipisah/.test(k.rendah)))) return false;
-    if (!opsi.longgar && spesifik.length && !spesifik.some((t) => k.tokens.has(t)) &&
-        !(spesifik.some((t) => new RegExp('\\b' + t + '\\b').test(k.m.x.toLowerCase())) &&
-          aspek.some((t) => k.tokens.has(t)) && TK_SYARAT.test(k.kalimat))) return false;
+    // Aspek kuat yang ditanyakan wajib ada pada kalimat utamanya, juga
+    // untuk kaidah terdekat. Inilah yang menolak potongan gabungan kata
+    // "ditulis terpisah" untuk pertanyaan huruf miring. Sisi pembeda
+    // (longgarAspek) boleh menyebut aspeknya secara tersirat, misalnya
+    // "nama jabatan itu tidak diikuti nama orang", asal topiknya sama
+    // persis; itu diperiksa terpisah pada pencarian sisi berlawanan.
+    if (!longgarAspek && aspekKuat.length &&
+        !tkAspekAda(aspekKuat, k)) return false;
+    if (!longgarAspek && !aspekKuat.length && aspek.length &&
+        !tkAspekAda(aspek, k)) return false;
+    if (opsi.terdekat) {
+      // Kaidah terdekat harus menyentuh topiknya (kata spesifik yang ada
+      // di indeks atau padanan/sinonimnya) di kalimat atau potongannya,
+      // atau sekurang-kurangnya aspek kuat yang ditanyakan.
+      return kataTopik.some((t) => k.tokens.has(t)) ||
+        diPotongan(k, kataTopik) || aspekKuat.length > 0;
+    }
+    // Jangkar yang ada di indeks wajib terbukti pada kalimat jawaban,
+    // atau pada potongan yang sama bila kalimatnya menyebut kategori
+    // kaidahnya (mis. "sehingga" pada contoh di potongan kaidah koma
+    // anak kalimat). Syarat "jika/apabila" saja tidak cukup: kalimat
+    // gabungan kata bersyarat tetap bukan jawaban untuk topik lain.
+    const kategori = /anak kalimat|induk kalimat|istilah asing|bahasa asing|penyerapan istilah|istilah serapan|nama jabatan|kata depan|bentuk ulang|kata ulang/i
+      .test(k.kalimat);
+    const buktiPotongan = (daftar) => diPotongan(k, daftar) &&
+      (kategori || kataTopik.some((t) => k.tokens.has(t)));
+    if (jangkar.length && !jangkar.some((t) => k.tokens.has(t)) &&
+        !buktiPotongan(jangkar)) return false;
+    if (spesifik.length && !spesifik.some((t) => k.tokens.has(t)) &&
+        !buktiPotongan(spesifik)) return false;
     // Frasa khas pertanyaan (mis. "tanah air", "di atas") yang memang ada
     // di indeks wajib muncul pada kalimat jawaban; tanpa itu jawabannya
     // hanya kaidah tetangga, bukan kaidah yang ditanyakan.
     const frasaAda = frasa.filter((f) => kandidat.some((x) => x.rendah.includes(f)));
     const frasaKhas = frasaAda.filter((f) => f.split(' ').some((w) =>
       spesifik.includes(w)));
-    if (!opsi.longgar && frasaKhas.length && !frasaKhas.some((f) => k.rendah.includes(f)) &&
-        !(frasaKhas.some((f) => k.m.x.toLowerCase().includes(f.split(' ')[1] || f)) &&
-          aspek.some((t) => k.tokens.has(t)) && TK_SYARAT.test(k.kalimat))) return false;
+    if (frasaKhas.length && !frasaKhas.some((f) => k.rendah.includes(f)) &&
+        !(frasaKhas.some((f) => k.m.x.toLowerCase().includes(f)) &&
+          tkAspekAda(aspek, k) &&
+          (kategori || kataTopik.some((t) => k.tokens.has(t))))) return false;
     return true;
   };
   const kalimatKaidah = (k) => /\b(digunakan|ditulis|dipakai|tidak digunakan|tidak dipakai|tidak ditulis|harus|wajib|seharusnya|tidak benar|tidak diikuti|bukan pengganti)\b/i.test(k.kalimat) &&
@@ -5451,17 +5582,25 @@ function tkJawabanSingkat(question, results, opsi) {
   // Kalimat lanjutan/syarat di potongan yang sama wajib ikut.
   const sepotong = kandidat.filter((k) => k.m === utama.m)
     .sort((a, b) => a.pos - b.pos);
+  const relevanPendamping = (k) =>
+    (!aspekKuat.length || tkAspekAda(aspekKuat, k)) &&
+    (kataTopik.some((t) => k.tokens.has(t)) || k.m === utama.m);
   if (TK_LANJUTAN.test(utama.kalimat)) {
     const sebelum = sepotong.find((k) => k.pos === utama.pos - 1);
-    if (sebelum && sebelum.kalimat.length >= 45) tambah(sebelum);
+    if (sebelum && sebelum.kalimat.length >= 45 &&
+        relevanPendamping(sebelum)) tambah(sebelum);
   }
   tambah(sepotong.find((k) => k.pos === utama.pos + 1 && k.kalimat.length >= 45 &&
-    kalimatKaidah(k) && (TK_KONTRAS.test(k.kalimat) || TK_SYARAT.test(k.kalimat))));
+    kalimatKaidah(k) && relevanPendamping(k) &&
+    (TK_KONTRAS.test(k.kalimat) || TK_SYARAT.test(k.kalimat))));
   // Pembeda dua keadaan: sisi berlawanan (negasi vs positif, nonkapital
   // vs kapital) dari kandidat lain yang topiknya sama wajib ikut.
   const negatif = (k) => /\b(tidak|nonkapital|huruf kecil|awal kecil)\b/i.test(k.kalimat);
-  const topikSama = (k) => spesifik.length
-    ? spesifik.some((t) => k.tokens.has(t))
+  const topikSama = (k) => kataTopik.length
+    ? (kataTopik.some((t) => k.tokens.has(t)) &&
+        (!aspekKuat.length || tkAspekAda(aspekKuat, k))) ||
+      /anak kalimat|induk kalimat|istilah asing|bahasa asing|penyerapan istilah|istilah serapan|nama jabatan|kata depan|bentuk ulang|kata ulang/i
+        .test(k.kalimat)
     : aspek.some((t) => k.tokens.has(t));
   if (!terpilih.some((k) => negatif(k) !== negatif(utama))) {
     tambah(kandidat.find((k) => k !== utama && lolos(k, true) && kalimatKaidah(k) &&
@@ -5585,45 +5724,96 @@ function tkAlasan(jawaban, butir) {
   }
   return null;
 }
-function tkPenjelasan(jawaban) {
+function tkPenjelasan(jawaban, question) {
   const butir = [];
   for (const k of jawaban) {
     const b = tkParafrasaSatu(k.kalimat);
     if (b && !butir.includes(b)) butir.push(b);
   }
   if (!butir.length) return null;
+  // Penalaran hanya boleh tampil bila benar-benar membicarakan aspek yang
+  // ditanyakan; parafrasa tentang aspek lain berarti relevansinya lemah.
+  if (question) {
+    const aspekKuat = tkTokenize(question)
+      .filter((t) => TK_ASPEK_KUAT.has(t));
+    const pola = {
+      miring: /miring|tegak/, kapital: /kapital/, kecil: /kapital|kecil/,
+      koma: /koma/, hubung: /hubung/, terpisah: /terpisah|pisah/,
+      dipisah: /terpisah|pisah/, serangkai: /serangkai|gabung/,
+      digabung: /serangkai|gabung/, titik: /titik/,
+      singkatan: /singkatan/, akronim: /akronim/, serapan: /serap/,
+      baku: /baku/, tegak: /tegak|miring/, nonkapital: /kapital/,
+    };
+    if (aspekKuat.length && !aspekKuat.some((t) =>
+        pola[t] && butir.some((b) => pola[t].test(b.toLowerCase())))) {
+      return null;
+    }
+  }
   // Butir pertama selalu diawali "Kalau", pembedanya "Sedangkan kalau".
   butir[0] = butir[0].replace(/^Sedangkan kalau /, 'Kalau ');
   const terpotong = butir.slice(0, 3);
   return { butir: terpotong, alasan: tkAlasan(jawaban, terpotong) };
 }
-// Pencarian lanjutan di dalam indeks sumber sendiri: kata terkait/sinonim
-// kaidah ditambahkan, ambang dilonggarkan, EYD V tetap berbobot tertinggi.
+// Pencarian lanjutan di dalam indeks sumber sendiri: padanan kata asing
+// dan sinonim kaidah ditambahkan, EYD V tetap berbobot tertinggi.
 // Hasilnya hanya kaidah terdekat, tidak diubah menjadi jawaban pasti.
-const TK_SINONIM = {
-  kapital: 'huruf besar huruf pertama', kecil: 'nonkapital huruf kecil',
-  miring: 'italik huruf miring', tegak: 'huruf tegak',
-  serapan: 'penyerapan istilah serapan', digabung: 'serangkai digabung',
-  dipisah: 'terpisah dipisah', jabatan: 'pangkat nama jabatan',
-  koma: 'tanda koma anak kalimat induk kalimat',
-  sehingga: 'anak kalimat induk kalimat tanda koma',
-  asing: 'istilah asing serapan', hubung: 'tanda hubung kata ulang',
-  singkatan: 'akronim singkatan', baku: 'bentuk baku',
-  atas: 'kata depan di atas terpisah', bawah: 'kata depan di bawah terpisah',
-};
 function tkQueryLanjutan(question) {
-  const tambahan = [];
+  const tambahan = tkKataTerkait(question);
   for (const t of new Set(tkTokenize(question))) {
     if (TK_SINONIM[t]) tambahan.push(TK_SINONIM[t]);
   }
   return tambahan.length ? question + ' ' + tambahan.join(' ') : question;
 }
 function tkKataKunci(question) {
+  // Kata kunci sumber resmi adalah istilah jangkarnya (mis. "online"),
+  // bukan potongan kalimat pertanyaan.
+  const jangkar = tkJangkar(question);
+  if (jangkar.length) return jangkar.slice(0, 2).join(' ');
   const kata = [...new Set(tkTokenize(question))]
     .filter((t) => !TK_ASPEK.has(t) && !TK_UMUM.has(t) &&
       !['secara', 'telah', 'perlu', 'digunakan', 'ditulis', 'dipakai'].includes(t))
     .slice(0, 3);
   return kata.length ? kata.join(' ') : question.trim();
+}
+// Penentuan jawaban dipisah dari pencarian semantiknya supaya gerbang
+// relevansinya bisa diuji regresi terhadap metadata indeks asli.
+function tkTentukan(question, results, sudahLanjutan) {
+  const jawaban = tkJawabanSingkat(question, results);
+  const terdekat = !jawaban && sudahLanjutan
+    ? tkJawabanSingkat(question, results, {
+        ambang: 0.5, terdekat: true,
+        kataTambahan: tkQueryLanjutan(question),
+      })
+    : null;
+  return {
+    jawaban,
+    terdekat,
+    info: {
+      tidakDitemukan: tkJangkar(question)
+        .filter((t) => !tkBm25.df.get(t)),
+      kataTerkait: tkKataTerkait(question),
+    },
+  };
+}
+// Relevansi potongan untuk daftar "Potongan lengkap": potongan yang tidak
+// menyentuh aspek/topik pertanyaan (mis. gabungan kata untuk pertanyaan
+// huruf miring) tidak ditampilkan di atas hanya karena kemiripan semantik.
+function tkRelevansiPotongan(question, m) {
+  const rendah = m.x.toLowerCase();
+  const tokens = new Set(tkTokenize(m.x));
+  const qTokens = [...new Set(tkTokenize(question))];
+  const aspekKuat = qTokens.filter((t) => TK_ASPEK_KUAT.has(t));
+  const spesifik = qTokens.filter((t) => !TK_ASPEK.has(t) &&
+    !TK_UMUM.has(t) && tkBm25.df.get(t));
+  let skor = 0;
+  if (aspekKuat.length &&
+      tkAspekAda(aspekKuat, { rendah, tokens })) skor += 3;
+  for (const t of spesifik) if (tokens.has(t)) skor += 2;
+  for (const f of tkKataTerkait(question)) {
+    if (rendah.includes(f)) skor += 1.5;
+  }
+  if (skor === 0) skor = -2;
+  return skor;
 }
 // Tombol sumber resmi. Pola KBBI /entri/<kata> terverifikasi membuka hasil
 // pencarian KBBI VI Daring; pencarian Badan Bahasa memakai formulir POST,
@@ -5683,7 +5873,8 @@ function tkBlokBukti(jawaban, judulBukti) {
   wadah.append(label, isi, sumber);
   return wadah;
 }
-function tkRender(question, results, jawaban, terdekat) {
+function tkRender(question, results, jawaban, terdekat, info) {
+  info = info || { tidakDitemukan: [], kataTerkait: [] };
   tkHasil.innerHTML = '';
   const kotak = document.createElement('article');
   kotak.className = 'tk-jawaban' + (jawaban ? '' : ' tk-jawaban-ragu');
@@ -5691,7 +5882,7 @@ function tkRender(question, results, jawaban, terdekat) {
   judul.textContent = 'Penjelasan ringkas';
   kotak.append(judul);
   if (jawaban) {
-    const penjelasan = tkPenjelasan(jawaban);
+    const penjelasan = tkPenjelasan(jawaban, question);
     if (penjelasan) {
       const wadah = document.createElement('div');
       wadah.className = 'tk-bingkai';
@@ -5728,10 +5919,24 @@ function tkRender(question, results, jawaban, terdekat) {
     kotak.append(tkTombolResmi(question, true));
   } else {
     const isi = document.createElement('p');
-    isi.textContent = 'Belum cukup pasti: sumber tidak menyatakan kasus ini ' +
-      'secara eksplisit pada potongan yang ditemukan, termasuk sesudah ' +
-      'pencarian lanjutan dengan kata terkait di dalam sumber yang sama. ' +
-      'Panel tidak memaksakan jawaban.';
+    if (info.tidakDitemukan.length) {
+      const kata = info.tidakDitemukan.map((t) => '“' + t + '”').join(', ');
+      isi.textContent = 'Belum cukup pasti: kata ' + kata + ' tidak ditemukan ' +
+        'secara eksplisit di ' +
+        tkMetadata.length.toLocaleString('id-ID') +
+        ' potongan sumber, jadi sumber ini tidak menyatakan penulisan kata ' +
+        'itu secara langsung dan panel tidak memaksakan jawaban pasti' +
+        (info.kataTerkait.length
+          ? '. Pencarian lanjutan memakai kata terkait (' +
+            info.kataTerkait.join(', ') +
+            ') di dalam sumber yang sama.'
+          : '.');
+    } else {
+      isi.textContent = 'Belum cukup pasti: sumber tidak menyatakan kasus ini ' +
+        'secara eksplisit pada potongan yang ditemukan, termasuk sesudah ' +
+        'pencarian lanjutan dengan kata terkait di dalam sumber yang sama. ' +
+        'Panel tidak memaksakan jawaban.';
+    }
     kotak.append(isi);
     if (terdekat) {
       const wadah = document.createElement('div');
@@ -5759,7 +5964,15 @@ function tkRender(question, results, jawaban, terdekat) {
   judulPotongan.className = 'tk-potongan-judul';
   judulPotongan.textContent = 'Potongan lengkap dari sumber';
   tkHasil.append(judulPotongan);
-  for (const r of results.slice(0, 8)) {
+  const tampil = results
+    .map((r, urutan) => ({
+      r, urutan, relevansi: tkRelevansiPotongan(question, tkMetadata[r.i]),
+    }))
+    .sort((a, b) => b.relevansi - a.relevansi || a.urutan - b.urutan);
+  const relevan = tampil.filter((x) => x.relevansi > 0);
+  const daftarTampil = (relevan.length >= 4 ? relevan : tampil)
+    .slice(0, 8).map((x) => x.r);
+  for (const r of daftarTampil) {
     const m = tkMetadata[r.i];
     const card = document.createElement('article');
     card.className = 'tk-kartu';
@@ -5785,11 +5998,11 @@ async function tkRun() {
   tkBtn.disabled = true;
   try {
     let results = await tkSearch(question);
-    const jawaban = tkJawabanSingkat(question, results);
-    let terdekat = null;
+    let penentuan = tkTentukan(question, results, false);
     let lanjutan = false;
-    if (!jawaban) {
-      // Pencarian kedua di indeks yang sama dengan kata terkait/sinonim.
+    if (!penentuan.jawaban) {
+      // Pencarian kedua di indeks yang sama dengan padanan kata asing dan
+      // sinonim kaidah; hasilnya hanya kaidah terdekat berlabel.
       lanjutan = true;
       tkStatus.textContent = 'Hasil pertama belum eksplisit; mencari lagi ' +
         'dengan kata terkait di dalam sumber yang sama…';
@@ -5802,10 +6015,10 @@ async function tkRun() {
       }
       results = [...gabung.values()].sort((a, b) => b.weighted - a.weighted)
         .slice(0, 60);
-      terdekat = tkJawabanSingkat(queryLanjutan, results,
-        { ambang: 0.5, longgar: true });
+      penentuan = tkTentukan(question, results, true);
     }
-    tkRender(question, results, jawaban, terdekat);
+    tkRender(question, results, penentuan.jawaban, penentuan.terdekat,
+      penentuan.info);
     tkStatus.textContent = 'Menampilkan ' + Math.min(results.length, 8) +
       ' potongan paling relevan' +
       (lanjutan ? ', termasuk hasil pencarian lanjutan dengan kata terkait' : '') +
