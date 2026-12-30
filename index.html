@@ -380,6 +380,22 @@ footer .hand{font-family:var(--font-playful);font-size:1.02rem;font-weight:600;l
 .tk-bingkai li{margin:2px 0}
 .tk-kutipan-jawaban{border-left:3px solid var(--line);padding-left:12px}
 .tk-catatan{margin-top:22px;color:var(--muted);font-size:.92rem;max-width:64ch}
+.tk-label{font-size:.82rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;
+  color:var(--muted);margin:14px 0 6px}
+.tk-label:first-of-type{margin-top:0}
+.tk-alasan{margin:0 0 4px}
+.tk-bukti{border-top:1.5px dashed var(--line);margin-top:14px;padding-top:4px}
+.tk-terdekat{border-top:1.5px dashed var(--line);margin-top:14px;padding-top:4px}
+.tk-resmi{margin-top:14px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.tk-resmi-btn{display:inline-block;background:var(--surface);color:var(--teal2);
+  border:1.5px solid var(--teal2);border-radius:99px;padding:9px 18px;font-weight:700;
+  text-decoration:none;min-height:44px;line-height:1.5}
+.tk-resmi-btn:hover{background:var(--surface2)}
+.tk-resmi-kecil .tk-resmi-btn{padding:5px 13px;font-size:.88rem;min-height:36px}
+.tk-salin{background:var(--surface2);color:var(--teal2);border:1.5px solid var(--line);
+  border-radius:99px;padding:9px 16px;font-weight:600;min-height:44px;cursor:pointer}
+.tk-resmi-note{flex-basis:100%;font-size:.9rem;color:var(--muted);margin:0}
+.tk-potongan-judul{margin:8px 0 0;font-size:1rem;color:var(--teal2)}
 @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}.progress-fill,.flip-inner{transition:none}}
 </style>
 </head>
@@ -3535,12 +3551,13 @@ footer .hand{font-family:var(--font-playful);font-size:1.02rem;font-weight:600;l
 <!-- ============ TANYA KAIDAH ============ -->
 <section class="block" id="tanya-kaidah">
   <h2>Tanya Kaidah</h2>
-  <p class="sub">Cari kaidah bahasa Indonesia dengan kalimat biasa. Hasilnya potongan
-  kaidah asli dari EYD Edisi V, Tata Bahasa Baku, dan Seri Penyuluhan, lengkap dengan
-  nama sumber dan nomor halamannya. Di atas potongan itu ada jawaban singkat yang
-  dikutip apa adanya dari kalimat kaidahnya, termasuk syarat dan pembeda konteksnya;
-  panel ini tidak mengarang jawaban. Bila kaidah yang persis tidak ditemukan, jawaban
-  singkatnya dinyatakan belum cukup pasti.</p>
+  <p class="sub">Cari kaidah bahasa Indonesia dengan kalimat biasa. Hasilnya diawali
+  <strong>penjelasan ringkas</strong> berpenalaran, yaitu parafrasa dari kaidah yang
+  ditemukan, lalu <strong>bukti aslinya</strong> dikutip apa adanya dari EYD Edisi V,
+  Tata Bahasa Baku, dan Seri Penyuluhan, lengkap dengan nama sumber dan nomor
+  halamannya. Panel ini tidak mengarang jawaban: bila kaidah yang persis tidak
+  ditemukan, ia mencari lagi dengan kata terkait di dalam sumber yang sama,
+  menampilkan kaidah terdekat apa adanya, dan menyatakannya belum cukup pasti.</p>
   <div class="panel">
     <label for="tk-q"><strong>Pertanyaanmu</strong></label>
     <div class="tk-row">
@@ -5254,7 +5271,7 @@ if (!storageOK){
 }
 </script>
 
-<script type="module">
+<script>
 // Panel Tanya Kaidah: pencarian hibrida makna + kata kunci (BM25) atas
 // 2.851 potongan kaidah. Model dan berkas data hanya dimuat saat pencarian
 // pertama, bukan saat halaman dibuka. Pertanyaan diproses di browser.
@@ -5296,9 +5313,14 @@ function tkBm25Score(question, i) {
 async function tkEnsureLoaded() {
   if (tkEmbedder) return;
   tkStatus.textContent = 'Memuat indeks kaidah dan model pencarian…';
+  const ambilData = async (nama) => {
+    let res = await fetch('tanya-kaidah/data/' + nama);
+    if (!res.ok) res = await fetch('assets/tanya-kaidah/data/' + nama);
+    return res;
+  };
   const [vecRes, metaRes] = await Promise.all([
-    fetch('tanya-kaidah/data/vectors.b64'),
-    fetch('tanya-kaidah/data/metadata.json'),
+    ambilData('vectors.b64'),
+    ambilData('metadata.json'),
   ]);
   if (!vecRes.ok || !metaRes.ok) throw new Error('berkas indeks kaidah gagal dimuat');
   const b64 = (await vecRes.text()).replace(/\s/g, '');
@@ -5308,7 +5330,7 @@ async function tkEnsureLoaded() {
   tkMetadata = await metaRes.json();
   tkBuildBm25();
   const { pipeline } = await import(
-    'https://cdn.jsdelivr.net/npm/@huggingface/transformers@3/dist/transformers.min.js');
+    'https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.8.1/dist/transformers.min.js');
   tkEmbedder = await pipeline('feature-extraction', TK_MODEL, {
     dtype: 'q8',
     progress_callback: (p) => {
@@ -5362,7 +5384,8 @@ function tkIdf(token) {
   const d = tkBm25.df.get(token) || 0;
   return Math.log(1 + (tkMetadata.length - d + 0.5) / (d + 0.5));
 }
-function tkJawabanSingkat(question, results) {
+function tkJawabanSingkat(question, results, opsi) {
+  opsi = opsi || {};
   const qTokens = [...new Set(tkTokenize(question))];
   const aspek = qTokens.filter((t) => TK_ASPEK.has(t));
   const spesifik = qTokens.filter((t) => !TK_ASPEK.has(t) && !TK_UMUM.has(t));
@@ -5400,7 +5423,7 @@ function tkJawabanSingkat(question, results) {
         (t === 'kecil' && /nonkapital|huruf kecil|awal kecil/.test(k.rendah)) ||
         (t === 'digabung' && /serangkai|digabung/.test(k.rendah)) ||
         (t === 'dipisah' && /terpisah|dipisah/.test(k.rendah)))) return false;
-    if (spesifik.length && !spesifik.some((t) => k.tokens.has(t)) &&
+    if (!opsi.longgar && spesifik.length && !spesifik.some((t) => k.tokens.has(t)) &&
         !(spesifik.some((t) => new RegExp('\\b' + t + '\\b').test(k.m.x.toLowerCase())) &&
           aspek.some((t) => k.tokens.has(t)) && TK_SYARAT.test(k.kalimat))) return false;
     // Frasa khas pertanyaan (mis. "tanah air", "di atas") yang memang ada
@@ -5409,7 +5432,7 @@ function tkJawabanSingkat(question, results) {
     const frasaAda = frasa.filter((f) => kandidat.some((x) => x.rendah.includes(f)));
     const frasaKhas = frasaAda.filter((f) => f.split(' ').some((w) =>
       spesifik.includes(w)));
-    if (frasaKhas.length && !frasaKhas.some((f) => k.rendah.includes(f)) &&
+    if (!opsi.longgar && frasaKhas.length && !frasaKhas.some((f) => k.rendah.includes(f)) &&
         !(frasaKhas.some((f) => k.m.x.toLowerCase().includes(f.split(' ')[1] || f)) &&
           aspek.some((t) => k.tokens.has(t)) && TK_SYARAT.test(k.kalimat))) return false;
     return true;
@@ -5419,7 +5442,7 @@ function tkJawabanSingkat(question, results) {
     !/\b(sudah dinyatakan|telah dinyatakan|dapat dilihat|perhatikan contoh)\b/i.test(k.kalimat) &&
     !/\b(kalimat|contoh|kutipan|uraian) di atas\b/i.test(k.kalimat);
   const utama = kandidat.find((k) => lolos(k) && kalimatKaidah(k));
-  if (!utama || utama.skor < 1.1) return null;
+  if (!utama || utama.skor < (opsi.ambang != null ? opsi.ambang : 1.1)) return null;
   const terpilih = [utama];
   const tambah = (k) => {
     if (k && terpilih.length < 4 &&
@@ -5449,51 +5472,57 @@ function tkJawabanSingkat(question, results) {
   terpilih.sort((a, b) => a.rank - b.rank || a.pos - b.pos);
   return terpilih;
 }
-// Bingkai konteks: merumuskan ulang syarat yang tertulis pada kutipan
-// dengan pola "Kalau ..., sedangkan kalau ..." agar mudah dipahami.
-// Bingkai hanya memakai kata-kata dari kutipan itu sendiri; bila syaratnya
-// tidak terbaca jelas, tidak ada bingkai dan kutipannya tampil apa adanya.
+// Penjelasan ringkas: parafrasa deterministik dari slot syarat/tindakan
+// yang benar-benar terbaca pada kutipan, bukan karangan. Syarat dan pembeda
+// konteks wajib ikut; kaidah dua keadaan ditampilkan kedua sisinya. Bila
+// polanya tidak cukup jelas, hasilnya null dan panel meminta pembaca
+// membaca bukti aslinya langsung, tanpa memaksakan penalaran.
 function tkKecilAwal(s) {
   return s.charAt(0).toLowerCase() + s.slice(1);
 }
-function tkBingkaiSatu(kalimat) {
+function tkParafrasaSatu(kalimat) {
   const s = kalimat.replace(/\s+/g, ' ').trim()
-    .replace(/^(namun|sebaliknya|akan tetapi),?\s+/i, '')
+    .replace(/^(namun|sebaliknya|akan tetapi|oleh karena itu|jadi|dengan demikian),?\s+/i, '')
+    .replace(/^menurut kaidah yang tercantum di dalam [^,]+,\s*/i, '')
     .replace(/[.!?]$/, '');
   let m;
   // Pola khusus yang strukturnya jelas pada kaidah yang sering ditanyakan.
   if (/istilah yang masih merupakan istilah asing ditulis dengan huruf miring/i.test(s)) {
-    return 'Kalau istilahnya masih merupakan istilah asing, ditulis dengan huruf miring.';
+    return 'Kalau istilahnya masih terasa asing dan belum terserap, ' +
+      'tulis dengan huruf miring.';
   }
   if (/tidak ditulis dengan huruf miring/i.test(s) && /dipakai secara luas/i.test(s)) {
     return 'Sedangkan kalau istilah serapannya sudah dipakai secara luas dalam ' +
-      'kosakata umum, tidak ditulis dengan huruf miring (dicetak dengan huruf tegak).';
+      'kosakata umum, tulis tegak saja, tanpa huruf miring.';
   }
   if ((m = s.match(/tanda koma digunakan untuk memisahkan (.+?) yang mendahului (.+)$/i))) {
-    return 'Kalau ' + tkKecilAwal(m[1]) + ' mendahului ' + m[2] +
-      ', tanda koma digunakan untuk memisahkannya.';
+    return 'Kalau ' + tkKecilAwal(m[1]) + ' datang lebih dulu, mendahului ' + m[2] +
+      ', pisahkan keduanya dengan tanda koma.';
+  }
+  if ((m = s.match(/tanda koma tidak (?:digunakan|dipakai) jika (.+)$/i))) {
+    return 'Sedangkan kalau ' + tkKecilAwal(m[1]) + ', jangan pakai tanda koma.';
   }
   if ((m = s.match(/tanda koma tersebut tidak dipakai untuk memisahkan (.+?) dengan (.+?) jika (.+)$/i))) {
     return 'Sedangkan kalau ' + tkKecilAwal(m[3]) +
-      ', tanda koma tidak dipakai untuk memisahkan ' + m[1] + ' dengan ' + m[2] + '.';
+      ', jangan beri tanda koma di antara ' + m[1] + ' dan ' + m[2] + '.';
   }
   if (/huruf kapital digunakan sebagai huruf pertama unsur nama jabatan/i.test(s) &&
       /diikuti nama orang/i.test(s)) {
-    return 'Kalau nama jabatan atau pangkat diikuti nama orang, atau dipakai ' +
-      'sebagai pengganti nama orang, nama instansi, atau nama tempat, huruf ' +
-      'pertamanya ditulis kapital.';
+    return 'Kalau nama jabatan atau pangkatnya diikuti nama orang, atau dipakai ' +
+      'menggantikan nama orang, nama instansi, atau nama tempat, awali unsur ' +
+      'namanya dengan huruf kapital.';
   }
   if (/nama jabatan itu tidak diikuti nama orang/i.test(s)) {
-    return 'Sedangkan kalau nama jabatan tidak diikuti nama orang, instansi, ' +
-      'atau tempat dan bukan pengganti nama, huruf pertamanya tidak kapital.';
+    return 'Sedangkan kalau nama jabatan itu tidak diikuti nama orang, instansi, ' +
+      'atau tempat dan bukan pengganti nama, awalnya tidak kapital.';
   }
   if ((m = s.match(/^kata (.+?) ditulis terpisah$/i))) {
-    return 'Kalau menulis ' + m[1] + ', kata-katanya ditulis terpisah.';
+    return 'Kalau menulis ' + m[1] + ', pisahkan kata-katanya; jangan digabung.';
   }
   if ((m = s.match(/^kata (.+?) ditulis serangkai$/i))) {
-    return 'Kalau menulis ' + m[1] + ', kata-katanya ditulis serangkai.';
+    return 'Kalau menulis ' + m[1] + ', gabungkan kata-katanya menjadi satu.';
   }
-  // Pola umum: "... jika/bila/apabila/ketika ..." dan "Jika ..., ...".
+  // Pola umum bersyarat: "... jika/bila/apabila/ketika ..." dan sebaliknya.
   if ((m = s.match(/^(.+?)\s+(?:jika|bila|apabila|ketika)\s+(.+)$/i)) &&
       m[1].length >= 25 && m[2].length >= 15) {
     const negasi = /\btidak\b/i.test(m[1]);
@@ -5504,62 +5533,232 @@ function tkBingkaiSatu(kalimat) {
       m[1].length >= 15 && m[2].length >= 25) {
     return 'Kalau ' + tkKecilAwal(m[1]) + ', ' + tkKecilAwal(m[2]) + '.';
   }
+  // Pola umum tanpa syarat: ubah kalimat kaidah pasif menjadi petunjuk
+  // tindakan, dengan subjek dan keterangan yang sama persis dari kutipan.
+  if ((m = s.match(/^(.+?) tidak (?:digunakan|dipakai) (?:untuk|sebagai|pada|dalam|di) (.+)$/i)) &&
+      m[1].length <= 60) {
+    return 'Jangan gunakan ' + tkKecilAwal(m[1]) + ' untuk ' + m[2] + '.';
+  }
+  if ((m = s.match(/^(.+?) (?:digunakan|dipakai) (?:untuk|sebagai|pada|dalam|di) (.+)$/i)) &&
+      m[1].length <= 60) {
+    return 'Gunakan ' + tkKecilAwal(m[1]) + ' untuk ' + m[2] + '.';
+  }
+  if ((m = s.match(/^(.+?) (?:harus )?ditulis (terpisah|serangkai|rapat.*|dengan .+|tanpa .+)$/i)) &&
+      m[1].length <= 80) {
+    return 'Tulis ' + tkKecilAwal(m[1]) + ' ' + m[2] + '.';
+  }
+  if ((m = s.match(/^(.+?) tidak ditulis (.+)$/i)) && m[1].length <= 60) {
+    return 'Jangan tulis ' + tkKecilAwal(m[1]) + ' ' + m[2] + '.';
+  }
   return null;
 }
-function tkBingkaiKonteks(jawaban) {
+// Alasan pembeda hanya ditulis bila syarat/alasannya memang terbaca pada
+// kutipan atau potongan yang sama; selain itu cukup penalaran konteks umum.
+function tkAlasan(jawaban, butir) {
+  const gabung = jawaban.map((k) => k.kalimat + ' ' + k.m.x).join(' ');
+  if (/istilah asing/i.test(gabung) && /dipakai secara luas/i.test(gabung)) {
+    return 'Pembeda yang tertulis adalah status istilahnya: masih asing atau ' +
+      'sudah terserap dan dipakai luas. Jadi yang dilihat bukan asal bahasanya ' +
+      'semata, melainkan seberapa jauh istilah itu sudah menjadi kosakata umum.';
+  }
+  if (/anak kalimat/i.test(gabung) && /induk kalimat/i.test(gabung) &&
+      /tanda koma/i.test(gabung)) {
+    return 'Pembeda yang tertulis adalah urutannya: anak kalimat di depan atau ' +
+      'induk kalimat di depan. Jadi koma tidak ditentukan oleh kata ' +
+      'penghubungnya saja, tetapi oleh posisi bagian kalimatnya.';
+  }
+  if (/nama jabatan/i.test(gabung) && /pengganti nama/i.test(gabung)) {
+    return 'Pembeda yang tertulis adalah fungsinya: jabatan itu menunjuk orang ' +
+      'tertentu (diikuti nama atau menggantikan nama) atau hanya menyebut ' +
+      'jenis jabatan secara umum.';
+  }
+  if (/di atas/i.test(gabung) && /kata depan/i.test(gabung) &&
+      /ditulis terpisah/i.test(gabung)) {
+    return 'Alasan yang tertulis di potongan yang sama: di pada di atas adalah ' +
+      'kata depan, bisa dipasangkan dengan ke atau dari dan tidak bisa ' +
+      'dilawankan dengan meng-, dan kata depan ditulis terpisah dari kata ' +
+      'sesudahnya.';
+  }
+  if (butir.length > 1 && butir.some((b) => /^(kalau|sedangkan kalau)\b/i.test(b))) {
+    return 'Jadi, jangan putuskan dari katanya saja; periksa dulu syarat atau ' +
+      'konteks yang menyertainya, seperti yang tertulis pada bukti di bawah.';
+  }
+  return null;
+}
+function tkPenjelasan(jawaban) {
   const butir = [];
   for (const k of jawaban) {
-    const b = tkBingkaiSatu(k.kalimat);
+    const b = tkParafrasaSatu(k.kalimat);
     if (b && !butir.includes(b)) butir.push(b);
   }
   if (!butir.length) return null;
   // Butir pertama selalu diawali "Kalau", pembedanya "Sedangkan kalau".
   butir[0] = butir[0].replace(/^Sedangkan kalau /, 'Kalau ');
-  return butir.slice(0, 3);
+  const terpotong = butir.slice(0, 3);
+  return { butir: terpotong, alasan: tkAlasan(jawaban, terpotong) };
 }
-function tkRender(question, results) {
+// Pencarian lanjutan di dalam indeks sumber sendiri: kata terkait/sinonim
+// kaidah ditambahkan, ambang dilonggarkan, EYD V tetap berbobot tertinggi.
+// Hasilnya hanya kaidah terdekat, tidak diubah menjadi jawaban pasti.
+const TK_SINONIM = {
+  kapital: 'huruf besar huruf pertama', kecil: 'nonkapital huruf kecil',
+  miring: 'italik huruf miring', tegak: 'huruf tegak',
+  serapan: 'penyerapan istilah serapan', digabung: 'serangkai digabung',
+  dipisah: 'terpisah dipisah', jabatan: 'pangkat nama jabatan',
+  koma: 'tanda koma anak kalimat induk kalimat',
+  sehingga: 'anak kalimat induk kalimat tanda koma',
+  asing: 'istilah asing serapan', hubung: 'tanda hubung kata ulang',
+  singkatan: 'akronim singkatan', baku: 'bentuk baku',
+  atas: 'kata depan di atas terpisah', bawah: 'kata depan di bawah terpisah',
+};
+function tkQueryLanjutan(question) {
+  const tambahan = [];
+  for (const t of new Set(tkTokenize(question))) {
+    if (TK_SINONIM[t]) tambahan.push(TK_SINONIM[t]);
+  }
+  return tambahan.length ? question + ' ' + tambahan.join(' ') : question;
+}
+function tkKataKunci(question) {
+  const kata = [...new Set(tkTokenize(question))]
+    .filter((t) => !TK_ASPEK.has(t) && !TK_UMUM.has(t) &&
+      !['secara', 'telah', 'perlu', 'digunakan', 'ditulis', 'dipakai'].includes(t))
+    .slice(0, 3);
+  return kata.length ? kata.join(' ') : question.trim();
+}
+// Tombol sumber resmi. Pola KBBI /entri/<kata> terverifikasi membuka hasil
+// pencarian KBBI VI Daring; pencarian Badan Bahasa memakai formulir POST,
+// jadi tombolnya membuka laman layanan resmi dan kata kuncinya bisa disalin.
+function tkTombolResmi(question, kecil) {
+  const kunci = tkKataKunci(question);
+  const wadah = document.createElement('div');
+  wadah.className = 'tk-resmi' + (kecil ? ' tk-resmi-kecil' : '');
+  const badan = document.createElement('a');
+  badan.className = 'tk-resmi-btn';
+  badan.href = 'https://badanbahasa.kemendikdasmen.go.id/layanan';
+  badan.target = '_blank'; badan.rel = 'noopener';
+  badan.textContent = 'Cari di Badan Bahasa';
+  const kbbi = document.createElement('a');
+  kbbi.className = 'tk-resmi-btn';
+  kbbi.href = 'https://kbbi.kemendikdasmen.go.id/entri/' + encodeURIComponent(kunci);
+  kbbi.target = '_blank'; kbbi.rel = 'noopener';
+  kbbi.textContent = 'Cek di KBBI';
+  wadah.append(badan, kbbi);
+  if (!kecil) {
+    const salin = document.createElement('button');
+    salin.type = 'button';
+    salin.className = 'tk-salin';
+    salin.textContent = 'Salin kata kunci: “' + kunci + '”';
+    salin.addEventListener('click', () => {
+      const selesai = () => { salin.textContent = 'Kata kunci tersalin'; };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(kunci).then(selesai, selesai);
+      } else { selesai(); }
+    });
+    wadah.append(salin);
+  }
+  const note = document.createElement('p');
+  note.className = 'tk-resmi-note';
+  note.textContent = kecil
+    ? 'Mengeklik tombol membuka situs resmi di tab baru.'
+    : 'Mengeklik tombol membuka situs resmi di tab baru. KBBI langsung ' +
+      'mencari “' + kunci + '”; di Badan Bahasa, salin kata kuncinya lalu ' +
+      'pakai pencarian atau layanan EYD di laman resminya.';
+  wadah.append(note);
+  return wadah;
+}
+function tkBlokBukti(jawaban, judulBukti) {
+  const wadah = document.createElement('div');
+  wadah.className = 'tk-bukti';
+  const label = document.createElement('p');
+  label.className = 'tk-label';
+  label.textContent = judulBukti;
+  const isi = document.createElement('p');
+  isi.className = 'tk-kutipan-jawaban';
+  isi.textContent = jawaban.map((k) => /[.!?]$/.test(k.kalimat) ? k.kalimat : k.kalimat + ' …').join(' ');
+  const sumber = document.createElement('p');
+  sumber.className = 'tk-sumber-jawaban';
+  sumber.textContent = 'Dikutip apa adanya dari ' + [...new Set(jawaban.map((k) =>
+    k.m.s + (k.m.p != null ? ', hlm. ' + k.m.p : '')))].join('; ') +
+    '. Periksa potongan lengkapnya di bawah.';
+  wadah.append(label, isi, sumber);
+  return wadah;
+}
+function tkRender(question, results, jawaban, terdekat) {
   tkHasil.innerHTML = '';
-  const jawaban = tkJawabanSingkat(question, results);
   const kotak = document.createElement('article');
   kotak.className = 'tk-jawaban' + (jawaban ? '' : ' tk-jawaban-ragu');
   const judul = document.createElement('h3');
-  judul.textContent = 'Jawaban singkat';
+  judul.textContent = 'Penjelasan ringkas';
   kotak.append(judul);
   if (jawaban) {
-    const bingkai = tkBingkaiKonteks(jawaban);
-    if (bingkai) {
+    const penjelasan = tkPenjelasan(jawaban);
+    if (penjelasan) {
       const wadah = document.createElement('div');
       wadah.className = 'tk-bingkai';
       const pembuka = document.createElement('p');
-      pembuka.textContent = bingkai.length > 1
-        ? 'Tergantung konteksnya:' : 'Konteksnya:';
+      pembuka.textContent = penjelasan.butir.length > 1
+        ? 'Tergantung konteksnya:' : 'Intinya:';
       const daftar = document.createElement('ul');
-      for (const b of bingkai) {
+      for (const b of penjelasan.butir) {
         const li = document.createElement('li');
         li.textContent = b;
         daftar.append(li);
       }
       wadah.append(pembuka, daftar);
       kotak.append(wadah);
+      if (penjelasan.alasan) {
+        const alasan = document.createElement('p');
+        alasan.className = 'tk-alasan';
+        alasan.textContent = penjelasan.alasan;
+        kotak.append(alasan);
+      }
+      const label = document.createElement('p');
+      label.className = 'tk-sumber-jawaban';
+      label.textContent = 'Penjelasan di atas parafrasa dari bukti asli di ' +
+        'bawahnya; syarat dan pembedanya mengikuti kutipan itu.';
+      kotak.append(label);
+    } else {
+      const isi = document.createElement('p');
+      isi.textContent = 'Kaidah yang ditemukan tidak cukup jelas polanya untuk ' +
+        'diringkas dengan aman tanpa mengubah maknanya, jadi bacalah langsung ' +
+        'dari bukti asli di bawah.';
+      kotak.append(isi);
     }
-    const isi = document.createElement('p');
-    isi.className = 'tk-kutipan-jawaban';
-    isi.textContent = jawaban.map((k) => /[.!?]$/.test(k.kalimat) ? k.kalimat : k.kalimat + ' …').join(' ');
-    const sumber = document.createElement('p');
-    sumber.className = 'tk-sumber-jawaban';
-    sumber.textContent = 'Dikutip apa adanya dari ' + [...new Set(jawaban.map((k) =>
-      k.m.s + (k.m.p != null ? ', hlm. ' + k.m.p : '')))].join('; ') +
-      '. Periksa potongan lengkapnya di bawah.';
-    kotak.append(isi, sumber);
+    kotak.append(tkBlokBukti(jawaban, 'Bukti asli'));
+    kotak.append(tkTombolResmi(question, true));
   } else {
     const isi = document.createElement('p');
-    isi.textContent = 'Jawaban singkatnya belum cukup pasti: kaidah yang persis ' +
-      'menjawab pertanyaan ini tidak ditemukan pada potongan teratas, jadi panel ' +
-      'tidak memaksakan jawaban. Baca potongan kaidah di bawah dan periksa ' +
-      'konteksnya pada sumber yang tercantum.';
+    isi.textContent = 'Belum cukup pasti: sumber tidak menyatakan kasus ini ' +
+      'secara eksplisit pada potongan yang ditemukan, termasuk sesudah ' +
+      'pencarian lanjutan dengan kata terkait di dalam sumber yang sama. ' +
+      'Panel tidak memaksakan jawaban.';
     kotak.append(isi);
+    if (terdekat) {
+      const wadah = document.createElement('div');
+      wadah.className = 'tk-terdekat';
+      const label = document.createElement('p');
+      label.className = 'tk-label';
+      label.textContent = 'Kaidah terdekat dari sumber';
+      const note = document.createElement('p');
+      note.textContent = 'Ini kaidah terdekat yang benar-benar tertulis, bukan ' +
+        'jawaban pasti untuk kasusmu; periksa apakah syaratnya memang sama ' +
+        'dengan konteks pertanyaanmu.';
+      wadah.append(label, note);
+      kotak.append(wadah);
+      kotak.append(tkBlokBukti(terdekat, 'Bukti asli kaidah terdekat'));
+    } else {
+      const kosong = document.createElement('p');
+      kosong.textContent = 'Kaidah terdekat pun belum ditemukan di sumber. ' +
+        'Baca potongan di bawah, atau periksa sumber resmi berikut.';
+      kotak.append(kosong);
+    }
+    kotak.append(tkTombolResmi(question, false));
   }
   tkHasil.append(kotak);
+  const judulPotongan = document.createElement('h3');
+  judulPotongan.className = 'tk-potongan-judul';
+  judulPotongan.textContent = 'Potongan lengkap dari sumber';
+  tkHasil.append(judulPotongan);
   for (const r of results.slice(0, 8)) {
     const m = tkMetadata[r.i];
     const card = document.createElement('article');
@@ -5585,10 +5784,32 @@ async function tkRun() {
   if (!question) { tkStatus.textContent = 'Tulis pertanyaanmu dulu ya.'; return; }
   tkBtn.disabled = true;
   try {
-    const results = await tkSearch(question);
-    tkRender(question, results);
+    let results = await tkSearch(question);
+    const jawaban = tkJawabanSingkat(question, results);
+    let terdekat = null;
+    let lanjutan = false;
+    if (!jawaban) {
+      // Pencarian kedua di indeks yang sama dengan kata terkait/sinonim.
+      lanjutan = true;
+      tkStatus.textContent = 'Hasil pertama belum eksplisit; mencari lagi ' +
+        'dengan kata terkait di dalam sumber yang sama…';
+      const queryLanjutan = tkQueryLanjutan(question);
+      const hasilLanjutan = await tkSearch(queryLanjutan);
+      const gabung = new Map();
+      for (const r of results.concat(hasilLanjutan)) {
+        const lama = gabung.get(r.i);
+        if (!lama || r.weighted > lama.weighted) gabung.set(r.i, r);
+      }
+      results = [...gabung.values()].sort((a, b) => b.weighted - a.weighted)
+        .slice(0, 60);
+      terdekat = tkJawabanSingkat(queryLanjutan, results,
+        { ambang: 0.5, longgar: true });
+    }
+    tkRender(question, results, jawaban, terdekat);
     tkStatus.textContent = 'Menampilkan ' + Math.min(results.length, 8) +
-      ' potongan paling relevan. EYD Edisi V diutamakan bila skornya berdekatan.';
+      ' potongan paling relevan' +
+      (lanjutan ? ', termasuk hasil pencarian lanjutan dengan kata terkait' : '') +
+      '. EYD Edisi V diutamakan bila skornya berdekatan.';
   } catch (err) {
     tkStatus.textContent = 'Pencarian gagal: ' + (err && err.message ? err.message : err);
   } finally {
