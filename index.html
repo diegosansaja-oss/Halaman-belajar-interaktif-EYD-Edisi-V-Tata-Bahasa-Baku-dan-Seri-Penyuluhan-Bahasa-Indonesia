@@ -347,6 +347,28 @@ section.block>.sub{color:var(--muted);margin-top:6px;max-width:64ch}
 .resume-link:hover{text-decoration:underline}
 footer{margin-top:56px;border-top:1.5px solid var(--line);padding-top:22px;color:var(--muted);font-size:.95rem;display:grid;gap:10px}
 footer .hand{font-family:var(--font-playful);font-size:1.02rem;font-weight:600;letter-spacing:.01em;line-height:1.45;color:var(--accent)}
+
+/* panel Tanya Kaidah: pencarian semantik kaidah, model dimuat saat pertama mencari */
+.tk-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.tk-row input[type=text]{flex:1 1 320px;padding:12px 14px;font:inherit;color:var(--ink);
+  border:1.5px solid var(--line);border-radius:12px;background:var(--bg);min-height:48px}
+.tk-row input[type=text]:focus{outline:2px solid var(--teal2);outline-offset:1px}
+.tk-btn{background:var(--teal);color:var(--on-teal);border:0;border-radius:99px;
+  padding:12px 24px;font-weight:700;min-height:48px}
+.tk-btn:disabled{opacity:.55;cursor:wait}
+.tk-contoh{margin-top:14px;font-size:.92rem;color:var(--muted)}
+.tk-contoh button{background:var(--surface2);color:var(--teal2);border:1.5px solid var(--line);
+  padding:5px 13px;border-radius:99px;font-size:.88rem;font-weight:600;margin:3px 2px;min-height:36px}
+.tk-contoh button:hover{border-color:var(--teal2)}
+.tk-status{color:var(--muted);font-size:.93rem;margin-top:14px;min-height:1.5em}
+.tk-hasil{margin-top:22px;display:grid;gap:14px}
+.tk-kartu{background:var(--surface);border:1.5px solid var(--line);border-radius:14px;padding:16px 18px}
+.tk-atas{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  font-size:.9rem;color:var(--muted);margin-bottom:8px}
+.tk-sumber{font-weight:700;color:var(--teal2)}
+.tk-skor{color:var(--accent);font-weight:700}
+.tk-kutipan{font-size:.98rem}
+.tk-catatan{margin-top:22px;color:var(--muted);font-size:.92rem;max-width:64ch}
 @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}.progress-fill,.flip-inner{transition:none}}
 </style>
 </head>
@@ -396,6 +418,7 @@ footer .hand{font-family:var(--font-playful);font-size:1.02rem;font-weight:600;l
 </div>
 <nav class="page-nav tools-bar" aria-label="Latihan dan alat">
   <span class="tools-label">Latihan &amp; alat</span>
+  <a href="#tanya-kaidah" data-page-link="tanya-kaidah">Tanya Kaidah</a>
   <a href="#peta" data-page-link="peta">Peta cakupan</a>
   <a href="#glosarium" data-page-link="glosarium">Glosarium</a>
   <a href="#kuis" data-page-link="kuis">Kuis</a>
@@ -3498,6 +3521,38 @@ footer .hand{font-family:var(--font-playful);font-size:1.02rem;font-weight:600;l
   </div>
 </article>
 
+<!-- ============ TANYA KAIDAH ============ -->
+<section class="block" id="tanya-kaidah">
+  <h2>Tanya Kaidah</h2>
+  <p class="sub">Cari kaidah bahasa Indonesia dengan kalimat biasa. Hasilnya potongan
+  kaidah asli dari EYD Edisi V, Tata Bahasa Baku, dan Seri Penyuluhan, lengkap dengan
+  nama sumber dan nomor halamannya. Panel ini menemukan potongan yang paling relevan,
+  bukan mengarang jawaban.</p>
+  <div class="panel">
+    <label for="tk-q"><strong>Pertanyaanmu</strong></label>
+    <div class="tk-row">
+      <input type="text" id="tk-q" placeholder="mis. koma sebelum kata sehingga perlu atau tidak"
+        autocomplete="off">
+      <button class="tk-btn" id="tk-cari" type="button">Cari kaidah</button>
+    </div>
+    <div class="tk-contoh">Contoh:
+      <button type="button" data-tk-q="koma sebelum kata sehingga perlu atau tidak">koma sebelum sehingga</button>
+      <button type="button" data-tk-q="huruf miring untuk istilah asing">huruf miring istilah asing</button>
+      <button type="button" data-tk-q="penulisan di atas dan di bawah digabung atau dipisah">di atas / di bawah</button>
+      <button type="button" data-tk-q="tanda hubung pada kata ulang">tanda hubung kata ulang</button>
+      <button type="button" data-tk-q="huruf kapital nama jabatan">kapital nama jabatan</button>
+    </div>
+    <p class="tk-status" id="tk-status">Pertanyaanmu diproses sepenuhnya di browser ini
+    dan tidak dikirim ke server mana pun. Pencarian pertama mengunduh model pencarian
+    sekali, sekitar 135 MB, lalu tersimpan di browser; pencarian berikutnya jauh lebih cepat.
+    Bila kuotamu terbatas, pakai Wi-Fi untuk pencarian pertama.</p>
+  </div>
+  <div class="tk-hasil" id="tk-hasil" aria-live="polite"></div>
+  <p class="tk-catatan">Bila kaidah antar-sumber berbeda, <strong>EYD Edisi V adalah
+  rujukan tertinggi</strong> dan diutamakan dalam urutan hasil. Selalu periksa konteks
+  lengkapnya pada sumber dan halaman yang tercantum; buku aslinya tetap rujukan terakhir.</p>
+</section>
+
 <!-- ============ PETA CAKUPAN ============ -->
 <section class="block" id="peta">
   <h2>Peta cakupan: sudah sampai mana?</h2>
@@ -3699,13 +3754,15 @@ var MODULE_NAMES = { 'modul-1':'Modul 1 · Ejaan dan tanda baca', 'modul-2':'Mod
   'modul-6':'Modul 6 · Peta Tata Bahasa Baku', 'modul-7':'Modul 7 · Laboratorium Tanda Baca',
   'modul-8':'Modul 8 · Pendalaman EYD' };
 var PAGE_LABELS = { beranda:'Beranda', peta:'Peta cakupan', glosarium:'Glosarium',
-  kuis:'Kuis campuran', periksa:'Daftar periksa', sumber:'Jejak sumber' };
+  kuis:'Kuis campuran', periksa:'Daftar periksa', sumber:'Jejak sumber',
+  'tanya-kaidah':'Tanya Kaidah' };
 var PAGE_SHORT = { beranda:'Beranda', 'modul-1':'Modul 1 · Ejaan', 'modul-2':'Modul 2 · Bentuk kata',
   'modul-3':'Modul 3 · Tata istilah', 'modul-4':'Modul 4 · Kalimat', 'modul-5':'Modul 5 · Paragraf',
   'modul-6':'Modul 6 · Peta TBBI', 'modul-7':'Modul 7 · Lab tanda baca', 'modul-8':'Modul 8 · Pendalaman EYD',
-  peta:'Peta cakupan', glosarium:'Glosarium', kuis:'Kuis campuran', periksa:'Daftar periksa', sumber:'Jejak sumber' };
+  peta:'Peta cakupan', glosarium:'Glosarium', kuis:'Kuis campuran', periksa:'Daftar periksa', sumber:'Jejak sumber',
+  'tanya-kaidah':'Tanya Kaidah' };
 var PAGE_IDS = ['beranda','modul-1','modul-2','modul-3','modul-4','modul-5','modul-6','modul-7','modul-8',
-  'peta','glosarium','kuis','periksa','sumber'];
+  'tanya-kaidah','peta','glosarium','kuis','periksa','sumber'];
 function emptyState(){
   var quizzes = {};
   Object.keys(QUIZ_LENGTHS).forEach(function(k){ quizzes[k] = new Array(QUIZ_LENGTHS[k]).fill(null); });
@@ -5182,6 +5239,133 @@ if (!storageOK){
 } else {
   setStatus('Belum ada kemajuan tersimpan. Mulai belajar, kemajuanmu akan tersimpan otomatis di browser ini.');
 }
+</script>
+
+<script type="module">
+// Panel Tanya Kaidah: pencarian hibrida makna + kata kunci (BM25) atas
+// 2.851 potongan kaidah. Model dan berkas data hanya dimuat saat pencarian
+// pertama, bukan saat halaman dibuka. Pertanyaan diproses di browser.
+const TK_MODEL = 'Xenova/multilingual-e5-small';
+const TK_DIM = 384;
+const TK_TIER_WEIGHT = { 1: 1.12, 2: 1.0 };
+const tkQ = document.getElementById('tk-q');
+const tkBtn = document.getElementById('tk-cari');
+const tkStatus = document.getElementById('tk-status');
+const tkHasil = document.getElementById('tk-hasil');
+let tkEmbedder = null;
+let tkVectors = null;
+let tkMetadata = null;
+let tkBm25 = null;
+const TK_STOP = new Set('yang dan dari untuk pada dengan adalah ini itu atau tidak perlu apakah bagaimana'.split(' '));
+const tkTokenize = (s) => (s.toLowerCase().match(/[a-zà-ÿ0-9]+/g) || [])
+  .filter((t) => t.length > 1 && !TK_STOP.has(t));
+function tkBuildBm25() {
+  const docs = tkMetadata.map((m) => tkTokenize(m.x));
+  const df = new Map();
+  docs.forEach((d) => new Set(d).forEach((t) => df.set(t, (df.get(t) || 0) + 1)));
+  const avg = docs.reduce((a, d) => a + d.length, 0) / docs.length;
+  tkBm25 = { docs, df, avg };
+}
+function tkBm25Score(question, i) {
+  const { docs, df, avg } = tkBm25;
+  const tf = new Map();
+  docs[i].forEach((t) => tf.set(t, (tf.get(t) || 0) + 1));
+  let score = 0;
+  for (const t of new Set(tkTokenize(question))) {
+    const f = tf.get(t) || 0;
+    if (!f) continue;
+    const d = df.get(t) || 0;
+    const idf = Math.log(1 + (tkMetadata.length - d + 0.5) / (d + 0.5));
+    score += idf * (f * 2.2) / (f + 1.2 * (0.25 + 0.75 * docs[i].length / avg));
+  }
+  return score;
+}
+async function tkEnsureLoaded() {
+  if (tkEmbedder) return;
+  tkStatus.textContent = 'Memuat indeks kaidah dan model pencarian…';
+  const [vecRes, metaRes] = await Promise.all([
+    fetch('tanya-kaidah/data/vectors.b64'),
+    fetch('tanya-kaidah/data/metadata.json'),
+  ]);
+  if (!vecRes.ok || !metaRes.ok) throw new Error('berkas indeks kaidah gagal dimuat');
+  const b64 = (await vecRes.text()).replace(/\s/g, '');
+  const bin = atob(b64);
+  tkVectors = new Int8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) tkVectors[i] = bin.charCodeAt(i) << 24 >> 24;
+  tkMetadata = await metaRes.json();
+  tkBuildBm25();
+  const { pipeline } = await import(
+    'https://cdn.jsdelivr.net/npm/@huggingface/transformers@3/dist/transformers.min.js');
+  tkEmbedder = await pipeline('feature-extraction', TK_MODEL, {
+    dtype: 'q8',
+    progress_callback: (p) => {
+      if (p.status === 'progress' && p.file && p.file.endsWith('.onnx')) {
+        tkStatus.textContent = 'Mengunduh model pencarian (sekali saja, sekitar 135 MB)… ' +
+          Math.round(p.progress || 0) + '%';
+      }
+    },
+  });
+  tkStatus.textContent = 'Siap. Indeks berisi ' + tkMetadata.length.toLocaleString('id-ID') +
+    ' potongan kaidah. Pertanyaan diproses di browser ini.';
+}
+async function tkSearch(question) {
+  await tkEnsureLoaded();
+  const out = await tkEmbedder('query: ' + question, { pooling: 'mean', normalize: true });
+  const q = out.data;
+  const n = tkMetadata.length;
+  const scored = new Array(n);
+  for (let i = 0; i < n; i++) {
+    let dot = 0;
+    const base = i * TK_DIM;
+    for (let k = 0; k < TK_DIM; k++) dot += q[k] * (tkVectors[base + k] / 127);
+    const w = TK_TIER_WEIGHT[tkMetadata[i].t] || 1.0;
+    scored[i] = { i, score: dot, weighted: dot * w + 0.03 * tkBm25Score(question, i) };
+  }
+  scored.sort((a, b) => b.weighted - a.weighted);
+  return scored.slice(0, 8);
+}
+function tkRender(results) {
+  tkHasil.innerHTML = '';
+  for (const r of results) {
+    const m = tkMetadata[r.i];
+    const card = document.createElement('article');
+    card.className = 'tk-kartu';
+    const atas = document.createElement('div');
+    atas.className = 'tk-atas';
+    const sumber = document.createElement('span');
+    sumber.className = 'tk-sumber';
+    sumber.textContent = m.s + (m.p != null ? ', hlm. ' + m.p : '');
+    const skor = document.createElement('span');
+    skor.className = 'tk-skor';
+    skor.textContent = 'kemiripan ' + r.score.toFixed(3);
+    atas.append(sumber, skor);
+    const kutipan = document.createElement('p');
+    kutipan.className = 'tk-kutipan';
+    kutipan.textContent = m.x;
+    card.append(atas, kutipan);
+    tkHasil.append(card);
+  }
+}
+async function tkRun() {
+  const question = tkQ.value.trim();
+  if (!question) { tkStatus.textContent = 'Tulis pertanyaanmu dulu ya.'; return; }
+  tkBtn.disabled = true;
+  try {
+    const results = await tkSearch(question);
+    tkRender(results);
+    tkStatus.textContent = 'Menampilkan ' + results.length +
+      ' potongan paling relevan. EYD Edisi V diutamakan bila skornya berdekatan.';
+  } catch (err) {
+    tkStatus.textContent = 'Pencarian gagal: ' + (err && err.message ? err.message : err);
+  } finally {
+    tkBtn.disabled = false;
+  }
+}
+tkBtn.addEventListener('click', tkRun);
+tkQ.addEventListener('keydown', (e) => { if (e.key === 'Enter') tkRun(); });
+document.querySelectorAll('[data-tk-q]').forEach((b) => {
+  b.addEventListener('click', () => { tkQ.value = b.dataset.tkQ; tkRun(); });
+});
 </script>
 </body>
 </html>
