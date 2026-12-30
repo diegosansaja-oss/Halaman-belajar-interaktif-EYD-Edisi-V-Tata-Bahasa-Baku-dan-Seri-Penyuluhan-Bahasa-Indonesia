@@ -374,6 +374,11 @@ footer .hand{font-family:var(--font-playful);font-size:1.02rem;font-weight:600;l
 .tk-jawaban p{margin:0 0 8px}
 .tk-jawaban .tk-sumber-jawaban{font-size:.9rem;color:var(--muted);margin:0}
 .tk-jawaban-ragu{border-color:var(--line);background:var(--surface)}
+.tk-bingkai{margin:0 0 10px}
+.tk-bingkai p{margin:0 0 4px;font-weight:700;color:var(--teal2)}
+.tk-bingkai ul{margin:0;padding-left:20px}
+.tk-bingkai li{margin:2px 0}
+.tk-kutipan-jawaban{border-left:3px solid var(--line);padding-left:12px}
 .tk-catatan{margin-top:22px;color:var(--muted);font-size:.92rem;max-width:64ch}
 @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}.progress-fill,.flip-inner{transition:none}}
 </style>
@@ -5444,6 +5449,74 @@ function tkJawabanSingkat(question, results) {
   terpilih.sort((a, b) => a.rank - b.rank || a.pos - b.pos);
   return terpilih;
 }
+// Bingkai konteks: merumuskan ulang syarat yang tertulis pada kutipan
+// dengan pola "Kalau ..., sedangkan kalau ..." agar mudah dipahami.
+// Bingkai hanya memakai kata-kata dari kutipan itu sendiri; bila syaratnya
+// tidak terbaca jelas, tidak ada bingkai dan kutipannya tampil apa adanya.
+function tkKecilAwal(s) {
+  return s.charAt(0).toLowerCase() + s.slice(1);
+}
+function tkBingkaiSatu(kalimat) {
+  const s = kalimat.replace(/\s+/g, ' ').trim()
+    .replace(/^(namun|sebaliknya|akan tetapi),?\s+/i, '')
+    .replace(/[.!?]$/, '');
+  let m;
+  // Pola khusus yang strukturnya jelas pada kaidah yang sering ditanyakan.
+  if (/istilah yang masih merupakan istilah asing ditulis dengan huruf miring/i.test(s)) {
+    return 'Kalau istilahnya masih merupakan istilah asing, ditulis dengan huruf miring.';
+  }
+  if (/tidak ditulis dengan huruf miring/i.test(s) && /dipakai secara luas/i.test(s)) {
+    return 'Sedangkan kalau istilah serapannya sudah dipakai secara luas dalam ' +
+      'kosakata umum, tidak ditulis dengan huruf miring (dicetak dengan huruf tegak).';
+  }
+  if ((m = s.match(/tanda koma digunakan untuk memisahkan (.+?) yang mendahului (.+)$/i))) {
+    return 'Kalau ' + tkKecilAwal(m[1]) + ' mendahului ' + m[2] +
+      ', tanda koma digunakan untuk memisahkannya.';
+  }
+  if ((m = s.match(/tanda koma tersebut tidak dipakai untuk memisahkan (.+?) dengan (.+?) jika (.+)$/i))) {
+    return 'Sedangkan kalau ' + tkKecilAwal(m[3]) +
+      ', tanda koma tidak dipakai untuk memisahkan ' + m[1] + ' dengan ' + m[2] + '.';
+  }
+  if (/huruf kapital digunakan sebagai huruf pertama unsur nama jabatan/i.test(s) &&
+      /diikuti nama orang/i.test(s)) {
+    return 'Kalau nama jabatan atau pangkat diikuti nama orang, atau dipakai ' +
+      'sebagai pengganti nama orang, nama instansi, atau nama tempat, huruf ' +
+      'pertamanya ditulis kapital.';
+  }
+  if (/nama jabatan itu tidak diikuti nama orang/i.test(s)) {
+    return 'Sedangkan kalau nama jabatan tidak diikuti nama orang, instansi, ' +
+      'atau tempat dan bukan pengganti nama, huruf pertamanya tidak kapital.';
+  }
+  if ((m = s.match(/^kata (.+?) ditulis terpisah$/i))) {
+    return 'Kalau menulis ' + m[1] + ', kata-katanya ditulis terpisah.';
+  }
+  if ((m = s.match(/^kata (.+?) ditulis serangkai$/i))) {
+    return 'Kalau menulis ' + m[1] + ', kata-katanya ditulis serangkai.';
+  }
+  // Pola umum: "... jika/bila/apabila/ketika ..." dan "Jika ..., ...".
+  if ((m = s.match(/^(.+?)\s+(?:jika|bila|apabila|ketika)\s+(.+)$/i)) &&
+      m[1].length >= 25 && m[2].length >= 15) {
+    const negasi = /\btidak\b/i.test(m[1]);
+    return (negasi ? 'Sedangkan kalau ' : 'Kalau ') + tkKecilAwal(m[2]) +
+      ', ' + tkKecilAwal(m[1]) + '.';
+  }
+  if ((m = s.match(/^(?:jika|bila|apabila|ketika)\s+(.+?),\s+(.+)$/i)) &&
+      m[1].length >= 15 && m[2].length >= 25) {
+    return 'Kalau ' + tkKecilAwal(m[1]) + ', ' + tkKecilAwal(m[2]) + '.';
+  }
+  return null;
+}
+function tkBingkaiKonteks(jawaban) {
+  const butir = [];
+  for (const k of jawaban) {
+    const b = tkBingkaiSatu(k.kalimat);
+    if (b && !butir.includes(b)) butir.push(b);
+  }
+  if (!butir.length) return null;
+  // Butir pertama selalu diawali "Kalau", pembedanya "Sedangkan kalau".
+  butir[0] = butir[0].replace(/^Sedangkan kalau /, 'Kalau ');
+  return butir.slice(0, 3);
+}
 function tkRender(question, results) {
   tkHasil.innerHTML = '';
   const jawaban = tkJawabanSingkat(question, results);
@@ -5453,7 +5526,24 @@ function tkRender(question, results) {
   judul.textContent = 'Jawaban singkat';
   kotak.append(judul);
   if (jawaban) {
+    const bingkai = tkBingkaiKonteks(jawaban);
+    if (bingkai) {
+      const wadah = document.createElement('div');
+      wadah.className = 'tk-bingkai';
+      const pembuka = document.createElement('p');
+      pembuka.textContent = bingkai.length > 1
+        ? 'Tergantung konteksnya:' : 'Konteksnya:';
+      const daftar = document.createElement('ul');
+      for (const b of bingkai) {
+        const li = document.createElement('li');
+        li.textContent = b;
+        daftar.append(li);
+      }
+      wadah.append(pembuka, daftar);
+      kotak.append(wadah);
+    }
     const isi = document.createElement('p');
+    isi.className = 'tk-kutipan-jawaban';
     isi.textContent = jawaban.map((k) => /[.!?]$/.test(k.kalimat) ? k.kalimat : k.kalimat + ' …').join(' ');
     const sumber = document.createElement('p');
     sumber.className = 'tk-sumber-jawaban';
