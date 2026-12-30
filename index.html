@@ -368,6 +368,12 @@ footer .hand{font-family:var(--font-playful);font-size:1.02rem;font-weight:600;l
 .tk-sumber{font-weight:700;color:var(--teal2)}
 .tk-skor{color:var(--accent);font-weight:700}
 .tk-kutipan{font-size:.98rem}
+
+.tk-jawaban{background:var(--surface2);border:1.5px solid var(--teal2);border-radius:14px;padding:16px 18px}
+.tk-jawaban h3{margin:0 0 8px;font-size:1.05rem;color:var(--teal2)}
+.tk-jawaban p{margin:0 0 8px}
+.tk-jawaban .tk-sumber-jawaban{font-size:.9rem;color:var(--muted);margin:0}
+.tk-jawaban-ragu{border-color:var(--line);background:var(--surface)}
 .tk-catatan{margin-top:22px;color:var(--muted);font-size:.92rem;max-width:64ch}
 @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}.progress-fill,.flip-inner{transition:none}}
 </style>
@@ -3526,8 +3532,10 @@ footer .hand{font-family:var(--font-playful);font-size:1.02rem;font-weight:600;l
   <h2>Tanya Kaidah</h2>
   <p class="sub">Cari kaidah bahasa Indonesia dengan kalimat biasa. Hasilnya potongan
   kaidah asli dari EYD Edisi V, Tata Bahasa Baku, dan Seri Penyuluhan, lengkap dengan
-  nama sumber dan nomor halamannya. Panel ini menemukan potongan yang paling relevan,
-  bukan mengarang jawaban.</p>
+  nama sumber dan nomor halamannya. Di atas potongan itu ada jawaban singkat yang
+  dikutip apa adanya dari kalimat kaidahnya, termasuk syarat dan pembeda konteksnya;
+  panel ini tidak mengarang jawaban. Bila kaidah yang persis tidak ditemukan, jawaban
+  singkatnya dinyatakan belum cukup pasti.</p>
   <div class="panel">
     <label for="tk-q"><strong>Pertanyaanmu</strong></label>
     <div class="tk-row">
@@ -5322,11 +5330,147 @@ async function tkSearch(question) {
     scored[i] = { i, score: dot, weighted: dot * w + 0.03 * tkBm25Score(question, i) };
   }
   scored.sort((a, b) => b.weighted - a.weighted);
-  return scored.slice(0, 8);
+  return scored.slice(0, 60);
 }
-function tkRender(results) {
+
+// --- Jawaban singkat ekstraktif ---
+// Kalimat dikutip apa adanya dari potongan kaidah, tanpa parafrase.
+// Syarat dan pembeda konteks wajib ikut: kalimat bersyarat tidak boleh
+// berdiri seolah berlaku mutlak, dan kaidah yang membedakan dua keadaan
+// (mis. kapital vs nonkapital) ditampilkan kedua sisinya. Bila kalimat
+// yang benar-benar menjawab tidak ditemukan, hasilnya dinyatakan ragu.
+const TK_ASPEK = new Set(('kapital nonkapital kecil miring tegak koma titik hubung ' +
+  'terpisah serangkai digabung dipisah ditulis digunakan dipakai singkatan akronim ' +
+  'serapan baku').split(' '));
+const TK_UMUM = new Set(('huruf kata penulisan menuliskan penggunaan memakai ' +
+  'sebutan nama orang umum khusus contoh kaidah aturan bahasa indonesia kalimat ' +
+  'unsur bentuk sebelum sesudah antara awal akhir juga sudah di ke').split(' '));
+const TK_SYARAT = /\b(bila|apabila|jika|ketika|kecuali|dalam hal|sebagai|menggantikan|pengganti|diikuti|tidak diikuti|hanya|sepanjang|asalkan)\b/i;
+const TK_LANJUTAN = /^(oleh karena itu|jadi|namun|sebaliknya|akan tetapi|dengan demikian|selain itu|artinya|maksudnya)\b/i;
+const TK_KONTRAS = /\b(namun|sebaliknya|akan tetapi|kecuali|sedangkan|berbeda)\b/i;
+function tkKalimat(text) {
+  return text.replace(/\s+/g, ' ').trim()
+    .split(/(?<=[.!?])\s+(?=[A-Z0-9"“(])/)
+    .map((x) => x.trim()).filter((x) => x.length >= 25);
+}
+function tkIdf(token) {
+  const d = tkBm25.df.get(token) || 0;
+  return Math.log(1 + (tkMetadata.length - d + 0.5) / (d + 0.5));
+}
+function tkJawabanSingkat(question, results) {
+  const qTokens = [...new Set(tkTokenize(question))];
+  const aspek = qTokens.filter((t) => TK_ASPEK.has(t));
+  const spesifik = qTokens.filter((t) => !TK_ASPEK.has(t) && !TK_UMUM.has(t));
+  const frasa = [];
+  const mentah = question.toLowerCase().match(/[a-zà-ÿ0-9]+/g) || [];
+  for (let i = 0; i + 1 < mentah.length; i++) {
+    if (!TK_STOP.has(mentah[i]) && !TK_STOP.has(mentah[i + 1])) {
+      frasa.push(mentah[i] + ' ' + mentah[i + 1]);
+    }
+  }
+  const kandidat = [];
+  results.forEach((r, rank) => {
+    const m = tkMetadata[r.i];
+    tkKalimat(m.x).forEach((kalimat, pos) => {
+      if (kalimat.length > 340) return;
+      const rendah = kalimat.toLowerCase();
+      const tokens = new Set(tkTokenize(kalimat));
+      let skor = 0;
+      for (const t of qTokens) if (tokens.has(t)) skor += tkIdf(t);
+      skor /= Math.sqrt(Math.max(tokens.size, 1));
+      for (const f of frasa) if (rendah.includes(f)) skor += 2.5;
+      if (/\b(digunakan|ditulis|dipakai|tidak digunakan|tidak dipakai|harus|wajib)\b/i.test(kalimat)) skor += 0.8;
+      if (/^(misalnya|contoh|salah|benar)\b/i.test(kalimat)) skor -= 1.2;
+      if (/\batau tidak\b|\bdigabung atau dipisah\b|\bkapital atau kecil\b/i.test(question) &&
+          /\b(tidak|nonkapital)\b/i.test(kalimat) && TK_SYARAT.test(kalimat)) skor += 1.5;
+      const subjek = kalimat.toLowerCase().match(/^kata (tetapi|namun|sedangkan|melainkan)\b/);
+      if (subjek && !question.toLowerCase().includes(subjek[1])) skor -= 2;
+      skor += (m.t === 1 ? 0.35 : 0) + Math.max(0, 0.5 - rank * 0.03);
+      kandidat.push({ kalimat, m, rank, pos, skor, rendah, tokens });
+    });
+  });
+  kandidat.sort((a, b) => b.skor - a.skor);
+  const lolos = (k, longgarAspek) => {
+    if (!longgarAspek && aspek.length && !aspek.some((t) => k.tokens.has(t) ||
+        (t === 'kecil' && /nonkapital|huruf kecil|awal kecil/.test(k.rendah)) ||
+        (t === 'digabung' && /serangkai|digabung/.test(k.rendah)) ||
+        (t === 'dipisah' && /terpisah|dipisah/.test(k.rendah)))) return false;
+    if (spesifik.length && !spesifik.some((t) => k.tokens.has(t)) &&
+        !(spesifik.some((t) => new RegExp('\\b' + t + '\\b').test(k.m.x.toLowerCase())) &&
+          aspek.some((t) => k.tokens.has(t)) && TK_SYARAT.test(k.kalimat))) return false;
+    // Frasa khas pertanyaan (mis. "tanah air", "di atas") yang memang ada
+    // di indeks wajib muncul pada kalimat jawaban; tanpa itu jawabannya
+    // hanya kaidah tetangga, bukan kaidah yang ditanyakan.
+    const frasaAda = frasa.filter((f) => kandidat.some((x) => x.rendah.includes(f)));
+    const frasaKhas = frasaAda.filter((f) => f.split(' ').some((w) =>
+      spesifik.includes(w)));
+    if (frasaKhas.length && !frasaKhas.some((f) => k.rendah.includes(f)) &&
+        !(frasaKhas.some((f) => k.m.x.toLowerCase().includes(f.split(' ')[1] || f)) &&
+          aspek.some((t) => k.tokens.has(t)) && TK_SYARAT.test(k.kalimat))) return false;
+    return true;
+  };
+  const kalimatKaidah = (k) => /\b(digunakan|ditulis|dipakai|tidak digunakan|tidak dipakai|tidak ditulis|harus|wajib|seharusnya|tidak benar|tidak diikuti|bukan pengganti)\b/i.test(k.kalimat) &&
+    !/^(di atas|di bawah) (juga|sudah|telah)\b/i.test(k.kalimat) &&
+    !/\b(sudah dinyatakan|telah dinyatakan|dapat dilihat|perhatikan contoh)\b/i.test(k.kalimat) &&
+    !/\b(kalimat|contoh|kutipan|uraian) di atas\b/i.test(k.kalimat);
+  const utama = kandidat.find((k) => lolos(k) && kalimatKaidah(k));
+  if (!utama || utama.skor < 1.1) return null;
+  const terpilih = [utama];
+  const tambah = (k) => {
+    if (k && terpilih.length < 4 &&
+        !terpilih.some((x) => x.kalimat === k.kalimat)) terpilih.push(k);
+  };
+  // Kalimat lanjutan/syarat di potongan yang sama wajib ikut.
+  const sepotong = kandidat.filter((k) => k.m === utama.m)
+    .sort((a, b) => a.pos - b.pos);
+  if (TK_LANJUTAN.test(utama.kalimat)) {
+    const sebelum = sepotong.find((k) => k.pos === utama.pos - 1);
+    if (sebelum && sebelum.kalimat.length >= 45) tambah(sebelum);
+  }
+  tambah(sepotong.find((k) => k.pos === utama.pos + 1 && k.kalimat.length >= 45 &&
+    kalimatKaidah(k) && (TK_KONTRAS.test(k.kalimat) || TK_SYARAT.test(k.kalimat))));
+  // Pembeda dua keadaan: sisi berlawanan (negasi vs positif, nonkapital
+  // vs kapital) dari kandidat lain yang topiknya sama wajib ikut.
+  const negatif = (k) => /\b(tidak|nonkapital|huruf kecil|awal kecil)\b/i.test(k.kalimat);
+  const topikSama = (k) => spesifik.length
+    ? spesifik.some((t) => k.tokens.has(t))
+    : aspek.some((t) => k.tokens.has(t));
+  if (!terpilih.some((k) => negatif(k) !== negatif(utama))) {
+    tambah(kandidat.find((k) => k !== utama && lolos(k, true) && kalimatKaidah(k) &&
+      k.kalimat.length >= 45 && topikSama(k) &&
+      negatif(k) !== negatif(utama) &&
+      (TK_SYARAT.test(k.kalimat) || TK_SYARAT.test(k.m.x))));
+  }
+  terpilih.sort((a, b) => a.rank - b.rank || a.pos - b.pos);
+  return terpilih;
+}
+function tkRender(question, results) {
   tkHasil.innerHTML = '';
-  for (const r of results) {
+  const jawaban = tkJawabanSingkat(question, results);
+  const kotak = document.createElement('article');
+  kotak.className = 'tk-jawaban' + (jawaban ? '' : ' tk-jawaban-ragu');
+  const judul = document.createElement('h3');
+  judul.textContent = 'Jawaban singkat';
+  kotak.append(judul);
+  if (jawaban) {
+    const isi = document.createElement('p');
+    isi.textContent = jawaban.map((k) => /[.!?]$/.test(k.kalimat) ? k.kalimat : k.kalimat + ' …').join(' ');
+    const sumber = document.createElement('p');
+    sumber.className = 'tk-sumber-jawaban';
+    sumber.textContent = 'Dikutip apa adanya dari ' + [...new Set(jawaban.map((k) =>
+      k.m.s + (k.m.p != null ? ', hlm. ' + k.m.p : '')))].join('; ') +
+      '. Periksa potongan lengkapnya di bawah.';
+    kotak.append(isi, sumber);
+  } else {
+    const isi = document.createElement('p');
+    isi.textContent = 'Jawaban singkatnya belum cukup pasti: kaidah yang persis ' +
+      'menjawab pertanyaan ini tidak ditemukan pada potongan teratas, jadi panel ' +
+      'tidak memaksakan jawaban. Baca potongan kaidah di bawah dan periksa ' +
+      'konteksnya pada sumber yang tercantum.';
+    kotak.append(isi);
+  }
+  tkHasil.append(kotak);
+  for (const r of results.slice(0, 8)) {
     const m = tkMetadata[r.i];
     const card = document.createElement('article');
     card.className = 'tk-kartu';
@@ -5352,8 +5496,8 @@ async function tkRun() {
   tkBtn.disabled = true;
   try {
     const results = await tkSearch(question);
-    tkRender(results);
-    tkStatus.textContent = 'Menampilkan ' + results.length +
+    tkRender(question, results);
+    tkStatus.textContent = 'Menampilkan ' + Math.min(results.length, 8) +
       ' potongan paling relevan. EYD Edisi V diutamakan bila skornya berdekatan.';
   } catch (err) {
     tkStatus.textContent = 'Pencarian gagal: ' + (err && err.message ? err.message : err);
